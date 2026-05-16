@@ -1,4 +1,6 @@
 "use client"; // Deve estar sempre na primeira linha, ele ativa o recurso do react no navergador, sem ele o código é interpretado como html e não funciona
+import "./login.css";
+import { CalendarDays, LogIn } from "lucide-react";
 import { useState } from "react"; // É o gancho (hook) que permite o componente "lembrar" das informações que o usuário digita, ou seja, o estado do componente
 export default function LoginPage() {
   const [login, setLogin] = useState(""); // O estado do login, inicialmente vazio
@@ -35,40 +37,43 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <section>
-        <div>
-          <h2>TimeOff</h2>
-          <p>Sistema de Controle de Férias</p>
+    <main className="login-page">
+      <section className="login-card">
+        <div className="login-header">
+          <h2 className="login-title">
+            <CalendarDays size={28} />
+            TimeOff
+          </h2>
+
+          <p className="login-subtitle">Sistema de Controle de Férias</p>
         </div>
-        <form onSubmit={handleSubmit}>
-          <div>
+        <form onSubmit={handleSubmit} className="login-form">
+          <div className="form-group">
             <label htmlFor="login">Login</label>
             <input
               type="text"
               id="login"
               value={login}
+              placeholder="seu@email.com"
               onChange={(e) => setLogin(e.target.value)} // Atualiza o estado do login quando o usuário digita
             />
           </div>
-          <div>
+          <div className="form-group">
             <label htmlFor="password">Senha</label>
             <input
               type="password"
               id="password"
               value={password}
+              placeholder="••••••••"
               onChange={(e) => setPassword(e.target.value)} // Atualiza o estado da senha quando o usuário digita
             />
           </div>
-          {error && <p>{error}</p>} {/* Exibe a mensagem de erro, se houver */}
-          <div>
-            <button type="submit" disabled={loading}>
-              {" "}
-              {
-                // Desabilita o botão enquanto estiver carregando
-                renderButtonText() // Exibe o texto do botão, que muda para "Carregando..." quando estiver carregando
-              }
-            </button>
+          {error && <p className="login-error">{error}</p>} 
+          <div className="form-group">
+              <button className="login-button" type="submit" disabled={loading}>
+                <LogIn size={18} />
+                {renderButtonText()}
+              </button>
           </div>
         </form>
       </section>

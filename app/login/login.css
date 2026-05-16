@@ -1,0 +1,117 @@
+/* Layout geral da página */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fc;
+}
+
+/* Card do formulário */
+.login-card {
+  background-color: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 12px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Cabeçalho com título e subtítulo */
+.login-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* Título "TimeOff" com ícone */
+.login-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 6px 0;
+}
+
+/* Subtítulo abaixo do título */
+.login-subtitle {
+  font-size: 0.875rem;
+  color: #9095a0;
+  margin: 0;
+}
+
+/* Espaçamento entre cada campo */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Grupo label + input */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a4e5a;
+}
+
+.form-group input {
+  padding: 10px 14px;
+  border: 1px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  background-color: #fdfdfd;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: rgba(26, 86, 219, 0.5);
+}
+
+/* Botão de entrar */
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 20px;
+  background-color: rgba(26, 86, 219, 1);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.login-button:hover {
+  background-color: rgba(26, 86, 219, 0.88);
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Mensagem de erro */
+.login-error {
+  font-size: 0.8rem;
+  color: #d93025;
+  margin: 0;
+  padding: 8px 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
