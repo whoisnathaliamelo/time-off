@@ -2,33 +2,51 @@
 import "./login.css";
 import { CalendarDays, LogIn } from "lucide-react";
 import { useState } from "react"; // É o gancho (hook) que permite o componente "lembrar" das informações que o usuário digita, ou seja, o estado do componente
+import {useRouter} from 'next/navigation'
 export default function LoginPage() {
+  const router = useRouter()
   const [login, setLogin] = useState(""); // O estado do login, inicialmente vazio
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    // Função que é chamada quando o formulário é enviado
-    e.preventDefault(); // Impede o comportamento padrão do formulário, que é recarregar a página
-    setLoading(true); // Define o estado de carregamento como verdadeiro
-    setError(""); // Limpa o estado de erro
+    const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
 
     if (!login.trim() || !password.trim()) {
       setError("Preencha todos os campos");
-      setLoading(false); // Define o estado de carregamento como falso
-      return; // Sai da função
+      setLoading(false);
+      return;
     }
-    setTimeout(() => {
-      // Simula uma requisição assíncrona, como uma chamada a uma API
-      if (login === "admin" && password === "password") {
-        alert("Login feito com sucesso!");
+
+    try {
+      // Chama a nossa API de autenticação
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ login, password }),
+      });
+
+      if (response.ok) {
+        // Deu certo! O cookie já foi criado pelo backend.
+        // Redireciona para o dashboard
+        router.push('/dashboard');
       } else {
-        setError("Login ou senha incorretos");
+        // Se a API retornou erro (ex: 401), pegamos a mensagem
+        const data = await response.json();
+        setError(data.error || "Erro ao fazer login");
+        setLoading(false);
       }
-      setLoading(false); // Define o estado de carregamento como falso
-    }, 1000);
+    } catch (err) {
+      setError("Ocorreu um erro ao conectar com o servidor");
+      setLoading(false);
+    }
   };
+
   function renderButtonText() {
     if (loading) {
       return "Carregando...";

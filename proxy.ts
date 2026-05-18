@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server"
 import type { NextRequest } from "next/server"
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
     //  Pega o cookie da sessão do navegador 
     const sessionCookie = request.cookies.get('timeoff_session')
 
@@ -26,7 +26,7 @@ export function middleware(request: NextRequest) {
         if (sessionCookie) {
          return NextResponse.redirect(new URL ('/dashboard', request.url))
         } else {
-            return NextResponse.redirect(new URL ('login', request.url))
+            return NextResponse.redirect(new URL ('/login', request.url))
      }
     }
 
