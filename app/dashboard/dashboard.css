@@ -1,0 +1,161 @@
+/* ============================
+   Variáveis — Modo Claro
+   ============================ */
+:root {
+  --bg-page: #f4f6fb;
+  --bg-sidebar: #ffffff;
+  --bg-topbar: #ffffff;
+  --bg-card: #ffffff;
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+
+  --border: #e8eaf0;
+  --accent: #1a56db;
+  --accent-light: #eff4ff;
+
+  --shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================
+   Variáveis — Modo Escuro
+   ============================ */
+[data-theme="dark"] {
+  --bg-page: #0f1117;
+  --bg-sidebar: #161b27;
+  --bg-topbar: #161b27;
+  --bg-card: #1e2535;
+
+  --text-primary: #e8eaf0;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --border: #2a3347;
+  --accent: #4f7cef;
+  --accent-light: #1e2d50;
+
+  --shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================
+   Shell principal
+   ============================ */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* ============================
+   Sidebar
+   ============================ */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0 20px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+.nav-item--active {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ============================
+   Área principal
+   ============================ */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ============================
+   Topbar
+   ============================ */
+.topbar {
+  height: 56px;
+  background-color: var(--bg-topbar);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  flex-shrink: 0;
+}
+
+.topbar-greeting {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================
+   Conteúdo da página
+   ============================ */
+.page-content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
