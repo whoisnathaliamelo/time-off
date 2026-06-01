@@ -1,0 +1,268 @@
+/* ============================
+   Dashboard container
+   ============================ */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ============================
+   Card base
+   ============================ */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+/* ============================
+   Grid de métricas (4 cards)
+   ============================ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metric-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin: 4px 0 0 0;
+}
+
+/* Cores dos ícones */
+.metric-card--blue .metric-icon   { background-color: #eff4ff; color: #1a56db; }
+.metric-card--orange .metric-icon { background-color: #fff7ed; color: #ea6c00; }
+.metric-card--purple .metric-icon { background-color: #f5f3ff; color: #7c3aed; }
+.metric-card--green .metric-icon  { background-color: #f0fdf4; color: #16a34a; }
+
+/* Cores no modo escuro */
+[data-theme="dark"] .metric-card--blue .metric-icon   { background-color: #1e2d50; color: #4f7cef; }
+[data-theme="dark"] .metric-card--orange .metric-icon { background-color: #2d1f0a; color: #f59e0b; }
+[data-theme="dark"] .metric-card--purple .metric-icon { background-color: #1e1535; color: #a78bfa; }
+[data-theme="dark"] .metric-card--green .metric-icon  { background-color: #0f2b1a; color: #4ade80; }
+
+/* ============================
+   Linha do meio: gráfico + aniversariantes
+   ============================ */
+.middle-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.chart-card {
+  /* herda .card */
+}
+
+.birthdays-card {
+  /* herda .card */
+}
+
+/* ============================
+   Lista de aniversariantes
+   ============================ */
+.birthday-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.birthday-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.birthday-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.birthday-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.birthday-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* ============================
+   Tabela simples
+   ============================ */
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.simple-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.simple-table td {
+  padding: 12px 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.simple-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================
+   Badges (Férias / Folga)
+   ============================ */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge--vacation {
+  background-color: #eff4ff;
+  color: #1a56db;
+}
+
+.badge--day-off {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .badge--vacation {
+  background-color: #1e2d50;
+  color: #4f7cef;
+}
+
+[data-theme="dark"] .badge--day-off {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+/* ============================
+   Botões de ação (Aprovar / Recusar)
+   ============================ */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-approve,
+.btn-reject {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-approve {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+.btn-approve:hover {
+  opacity: 0.8;
+}
+
+.btn-reject {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.btn-reject:hover {
+  opacity: 0.8;
+}
+
+[data-theme="dark"] .btn-approve {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+[data-theme="dark"] .btn-reject {
+  background-color: #2b0f0f;
+  color: #f87171;
+}
+
+/* ============================
+   Estado vazio
+   ============================ */
+.empty-state {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px 0;
+  margin: 0;
+}
