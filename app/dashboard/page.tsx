@@ -157,13 +157,20 @@ export default function DashboardPage() {
                 tickLine={false}
               />
               <Tooltip
+                cursor={{ fill: "rgba(255, 255, 255, 0.05)" }}
                 contentStyle={{
                   borderRadius: "8px",
-                  border: "none",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                  border: "1px solid var(--border)",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                   fontSize: "0.8rem",
+                  backgroundColor: "var(--bg-card)",
+                  color: "var(--text-primary)",
+                }}
+                labelStyle={{
+                  color: "var(--text-secondary)",
                 }}
               />
+
               <Bar dataKey="ausencias" fill="#1a56db" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
