@@ -1,0 +1,118 @@
+/* ============================
+   Título da página
+   ============================ */
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+}
+
+/* ============================
+   Grid de resumo (3 cards no topo)
+   ============================ */
+
+/* O grid de 3 colunas iguais, com espaço de 16px entre elas */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Cada card de resumo fica centralizado */
+.summary-card {
+  text-align: center;
+  padding: 20px;
+}
+
+/* O número grande dentro do card */
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+/* O texto descritivo abaixo do número */
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 8px 0 0 0;
+}
+
+/* --- Cores dos números (Light mode) --- */
+.summary-card--pending .summary-value  { color: #ea6c00; }
+.summary-card--approved .summary-value { color: #16a34a; }
+.summary-card--rejected .summary-value { color: #dc2626; }
+
+/* --- Cores dos números (Dark mode) --- */
+[data-theme="dark"] .summary-card--pending .summary-value  { color: #f59e0b; }
+[data-theme="dark"] .summary-card--approved .summary-value { color: #4ade80; }
+[data-theme="dark"] .summary-card--rejected .summary-value { color: #f87171; }
+
+/* ============================
+   Abas de filtro
+   ============================ */
+
+/* Container das abas — fica em linha */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Cada botão de filtro */
+.filter-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+/* Hover nos botões */
+.filter-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Aba ativa — fundo azul com texto branco */
+.filter-tab--active {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* ============================
+   Badge de status (Pendente / Aprovada / Recusada)
+   ============================ */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- Light mode --- */
+.status-badge--pendente  { background-color: #fff7ed; color: #ea6c00; }
+.status-badge--aprovada  { background-color: #f0fdf4; color: #16a34a; }
+.status-badge--recusada  { background-color: #fef2f2; color: #dc2626; }
+
+/* --- Dark mode --- */
+[data-theme="dark"] .status-badge--pendente  { background-color: #2d1f0a; color: #f59e0b; }
+[data-theme="dark"] .status-badge--aprovada  { background-color: #0f2b1a; color: #4ade80; }
+[data-theme="dark"] .status-badge--recusada  { background-color: #2b0f0f; color: #f87171; }
+
+/* ============================
+   Texto quando não tem ação (o "—" nas já aprovadas/recusadas)
+   ============================ */
+.no-action {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
