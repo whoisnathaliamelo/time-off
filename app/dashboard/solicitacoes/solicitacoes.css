@@ -78,7 +78,7 @@
 /* Hover nos botões */
 .filter-tab:hover {
   border-color: var(--accent);
-  color: var(--accent);
+
 }
 
 /* Aba ativa — fundo azul com texto branco */

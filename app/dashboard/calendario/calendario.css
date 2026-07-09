@@ -1,0 +1,352 @@
+/* ============================
+   Título da página (reaproveitamos o mesmo padrão de Solicitações)
+   ============================ */
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+}
+
+/* ============================
+   Cabeçalho do calendário (← Julho 2026 →)
+   ============================ */
+
+/* Container flex: setas nas pontas, mês no meio */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* Nome do mês + ano */
+.calendar-month-label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Botões de seta (← →) */
+.calendar-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.calendar-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================
+   Grid do calendário
+   ============================ */
+
+/* O calendário é um grid de 7 colunas (Dom–Sáb) */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+/* Nomes dos dias da semana (Dom, Seg, Ter...) */
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+}
+
+/* ============================
+   Cada célula (dia) do calendário
+   ============================ */
+.calendar-day {
+  min-height: 80px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Hover no dia */
+.calendar-day:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Dia vazio (espaço antes do dia 1 ou depois do último dia) */
+.calendar-day--empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.calendar-day--empty:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Dia selecionado pelo clique */
+.calendar-day--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Dia de HOJE — borda diferenciada */
+.calendar-day--today .day-number {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Número do dia */
+.day-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* ============================
+   Indicadores de eventos dentro do dia
+   ============================ */
+
+/* Container dos indicadores */
+.day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+/* Cada indicador (bolinha colorida + nome) */
+.day-event-dot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bolinha de cor */
+.day-event-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Férias = azul */
+.day-event-dot--vacation::before {
+  background-color: #1a56db;
+}
+
+/* Folga = verde */
+.day-event-dot--day-off::before {
+  background-color: #16a34a;
+}
+
+/* Quando tem mais eventos do que cabe na célula */
+.day-event-more {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ============================
+   Painel de detalhes (aparece ao clicar num dia)
+   ============================ */
+.detail-panel {
+  margin-top: 4px;
+}
+
+.detail-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.detail-panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.detail-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.detail-panel-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Lista de eventos do dia */
+.detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+/* Avatar (primeira letra do nome) */
+.detail-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Avatar azul para férias */
+.detail-avatar--vacation {
+  background-color: #eff4ff;
+  color: #1a56db;
+}
+
+/* Avatar verde para folga */
+.detail-avatar--day-off {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .detail-avatar--vacation {
+  background-color: #1e2d50;
+  color: #4f7cef;
+}
+
+[data-theme="dark"] .detail-avatar--day-off {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+.detail-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.detail-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* Mensagem quando não tem eventos no dia */
+.detail-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px 0;
+  margin: 0;
+}
+
+/* ============================
+   Legenda (🔵 Férias · 🟢 Folga)
+   ============================ */
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Bolinha da legenda */
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot--vacation {
+  background-color: #1a56db;
+}
+
+.legend-dot--day-off {
+  background-color: #16a34a;
+}
+
+/* ============================
+   Dark mode — indicadores
+   ============================ */
+[data-theme="dark"] .day-event-dot--vacation::before {
+  background-color: #4f7cef;
+}
+
+[data-theme="dark"] .day-event-dot--day-off::before {
+  background-color: #4ade80;
+}
+
+[data-theme="dark"] .legend-dot--vacation {
+  background-color: #4f7cef;
+}
+
+[data-theme="dark"] .legend-dot--day-off {
+  background-color: #4ade80;
+}
