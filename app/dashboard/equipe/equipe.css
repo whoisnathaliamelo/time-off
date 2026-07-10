@@ -1,0 +1,167 @@
+/* ============================
+   Grid de resumo (4 cards no topo)
+   ============================ */
+.team-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* ============================
+   Barra de Ações (Pesquisa)
+   ============================ */
+.team-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Container do input de busca */
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Ícone de lupa dentro do input */
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* O input em si */
+.search-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .search-input:focus {
+  box-shadow: 0 0 0 3px rgba(79, 124, 239, 0.2);
+}
+
+/* ============================
+   Tabela e Avatares
+   ============================ */
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .team-avatar {
+  background-color: var(--accent-light); /* Escuro já configurado no dashboard.css */
+}
+
+.team-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.team-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* ============================
+   Badges de Status da Equipe
+   ============================ */
+.team-status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Ativo (Verde) */
+.team-status-badge--ativo {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+/* Férias (Azul) */
+.team-status-badge--férias {
+  background-color: #eff4ff;
+  color: #1a56db;
+}
+
+/* Folga (Laranja) */
+.team-status-badge--folga {
+  background-color: #fff7ed;
+  color: #ea6c00;
+}
+
+/* --- Dark mode badges --- */
+[data-theme="dark"] .team-status-badge--ativo {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+[data-theme="dark"] .team-status-badge--férias {
+  background-color: #1e2d50;
+  color: #4f7cef;
+}
+
+[data-theme="dark"] .team-status-badge--folga {
+  background-color: #2d1f0a;
+  color: #f59e0b;
+}
+
+/* Botão de ação na tabela (ex: Ver Perfil) */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-icon:hover {
+  background-color: var(--bg-page);
+  color: var(--accent);
+  border-color: var(--accent);
+}
