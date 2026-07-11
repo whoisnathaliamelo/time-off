@@ -4,7 +4,7 @@ import "../dashboard-content.css";
 // Reaproveitamos .card, .simple-table, .empty-state do dashboard-content.css
 
 import { useState, useRef, useEffect } from "react";
-import { Search, MoreHorizontal, Plus, UserPlus, Pencil, Trash2, X } from "lucide-react";
+import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
 
 // ============================================================
 // TIPOS
@@ -152,16 +152,16 @@ export default function EquipePage() {
           <p className="summary-value">{total}</p>
           <p className="summary-label">Total de Funcionários</p>
         </div>
-        <div className="card summary-card">
-          <p className="summary-value" style={{ color: "var(--accent)" }}>{ativos}</p>
+        <div className="card summary-card summary-card--active">
+          <p className="summary-value">{ativos}</p>
           <p className="summary-label">Ativos Hoje</p>
         </div>
-        <div className="card summary-card">
-          <p className="summary-value" style={{ color: "#16a34a" }}>{emFerias}</p>
+        <div className="card summary-card summary-card--vacation">
+          <p className="summary-value">{emFerias}</p>
           <p className="summary-label">Em Férias</p>
         </div>
-        <div className="card summary-card">
-          <p className="summary-value" style={{ color: "#ea6c00" }}>{deFolga}</p>
+        <div className="card summary-card summary-card--dayoff">
+          <p className="summary-value">{deFolga}</p>
           <p className="summary-label">De Folga</p>
         </div>
       </div>

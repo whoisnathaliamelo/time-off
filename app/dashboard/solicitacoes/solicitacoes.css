@@ -20,27 +20,6 @@
   margin-bottom: 24px;
 }
 
-/* Cada card de resumo fica centralizado */
-.summary-card {
-  text-align: center;
-  padding: 20px;
-}
-
-/* O número grande dentro do card */
-.summary-value {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1;
-}
-
-/* O texto descritivo abaixo do número */
-.summary-label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin: 8px 0 0 0;
-}
-
 /* --- Cores dos números (Light mode) --- */
 .summary-card--pending .summary-value  { color: #ea6c00; }
 .summary-card--approved .summary-value { color: #16a34a; }

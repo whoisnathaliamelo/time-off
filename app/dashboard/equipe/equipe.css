@@ -41,26 +41,14 @@
   gap: 16px;
 }
 
-/* Cada card de resumo fica centralizado */
-.summary-card {
-  text-align: center;
-  padding: 20px;
-}
+/* --- Cores dos cards de resumo (Light mode) --- */
+.summary-card--active .summary-value   { color: var(--accent); }
+.summary-card--vacation .summary-value { color: #16a34a; }
+.summary-card--dayoff .summary-value   { color: #ea6c00; }
 
-/* O número grande dentro do card */
-.summary-value {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1;
-}
-
-/* O texto descritivo abaixo do número */
-.summary-label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin: 8px 0 0 0;
-}
+/* --- Cores dos cards de resumo (Dark mode) --- */
+[data-theme="dark"] .summary-card--vacation .summary-value { color: #4ade80; }
+[data-theme="dark"] .summary-card--dayoff .summary-value   { color: #f59e0b; }
 
 /* ============================
    Barra de Ações (Pesquisa)
