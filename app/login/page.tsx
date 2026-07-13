@@ -32,9 +32,13 @@ export default function LoginPage() {
       });
 
       if (response.ok) {
-        // Deu certo! O cookie já foi criado pelo backend.
-        // Redireciona para o dashboard
-        router.push('/dashboard');
+        const data = await response.json();
+        // Redireciona conforme o papel do usuário
+        if (data.role === "admin") {
+          router.push('/dashboard');
+        } else {
+          router.push('/painel');
+        }
       } else {
         // Se a API retornou erro (ex: 401), pegamos a mensagem
         const data = await response.json();
