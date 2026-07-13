@@ -1,0 +1,135 @@
+/* ============================
+   Grid de resumo (3 cards)
+   ============================ */
+.painel-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Ícone decorativo dentro dos summary cards */
+.painel-metric-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+.painel-metric-icon--used {
+  background-color: #fff7ed;
+  color: #ea6c00;
+}
+
+.painel-metric-icon--available {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .painel-metric-icon--used {
+  background-color: #2d1f0a;
+  color: #f59e0b;
+}
+
+[data-theme="dark"] .painel-metric-icon--available {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+/* --- Cores dos valores --- */
+.summary-card--total .summary-value     { color: var(--accent); }
+.summary-card--used .summary-value      { color: #ea6c00; }
+.summary-card--available .summary-value { color: #16a34a; }
+
+[data-theme="dark"] .summary-card--used .summary-value      { color: #f59e0b; }
+[data-theme="dark"] .summary-card--available .summary-value { color: #4ade80; }
+
+/* ============================
+   Card de próximas férias
+   ============================ */
+.painel-next-vacation {
+  padding: 24px;
+}
+
+.next-vacation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.next-vacation-header .card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.next-vacation-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .next-vacation-badge {
+  background-color: #0f2b1a;
+  color: #4ade80;
+}
+
+.next-vacation-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.next-vacation-range {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.next-vacation-days {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 6px 0 0 0;
+}
+
+/* ============================
+   Botão de ação rápida
+   ============================ */
+.painel-quick-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.btn-quick-action:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-quick-action:active {
+  transform: translateY(0);
+}
