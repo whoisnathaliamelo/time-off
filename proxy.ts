@@ -1,45 +1,57 @@
-import {NextResponse} from "next/server"
+import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 export function proxy(request: NextRequest) {
-    //  Pega o cookie da sessão do navegador 
+    //  Pega o cookie da sessão do navegador
     const sessionCookie = request.cookies.get('timeoff_session')
+    
+// Rota atual que o usuário está tentando acessar 
+  const { pathname } = request.nextUrl
 
-    // Rota atual que o usuário está tentando acessar 
-    const { pathname } = request.nextUrl
+  // O valor do cookie agora é o papel: "admin" ou "funcionario"
+  const role = sessionCookie?.value
 
-    // Se o usuário está tentando acessar o /dashboard (ou subrotas) e NÃO tem o cookie, redireciona ele para o login
+  // ---- Rotas protegidas: sem cookie → login ----
+  if ((pathname.startsWith("/dashboard") || pathname.startsWith("/painel")) && !sessionCookie) {
+    return NextResponse.redirect(new URL("/login", request.url))
+  }
 
-    if (pathname.startsWith("/dashboard") && !sessionCookie) {
-        return NextResponse.redirect(new URL("/login", request.url))
+  // ---- Impede acesso cruzado entre papéis ----
+  // Admin tentando acessar /painel → volta pro dashboard
+  if (pathname.startsWith("/painel") && role === "admin") {
+    return NextResponse.redirect(new URL("/dashboard", request.url))
+  }
+
+  // Funcionário tentando acessar /dashboard → volta pro painel
+  if (pathname.startsWith("/dashboard") && role === "funcionario") {
+    return NextResponse.redirect(new URL("/painel", request.url))
+  }
+
+  // ---- Usuário logado tentando acessar /login → redireciona ----
+  if (pathname === '/login' && sessionCookie) {
+    const destino = role === "admin" ? "/dashboard" : "/painel"
+    return NextResponse.redirect(new URL(destino, request.url))
+  }
+
+  // Se o usuario está acessando a raiz "/" e já está logado, vai pro dashboard, se não, vai para o login
+  if (pathname === '/') {
+    if (sessionCookie) {
+      const destino = role === "admin" ? "/dashboard" : "/painel"
+      return NextResponse.redirect(new URL(destino, request.url))
+    } else {
+      return NextResponse.redirect(new URL('/login', request.url))
     }
-
-    // Se o usuário já está logado (tem o cookie) e tenta acessar a pagina de login, redireciona ele para o dashboard
-
-    if (pathname === '/login' && sessionCookie) {
-        return NextResponse.redirect(new URL ('/dashboard', request.url))
-    }
-
-    // Se o usuario está acessando a raiz "/" e já está logado, vai pro dashboard, se não, vai para o login
-
-    if (pathname === '/') {
-        if (sessionCookie) {
-         return NextResponse.redirect(new URL ('/dashboard', request.url))
-        } else {
-            return NextResponse.redirect(new URL ('/login', request.url))
-     }
-    }
-
-    // Permite que a requisão continue normalmente 
-    return NextResponse.next()
+  }
+// Permite que a requisão continue normalmente 
+  return NextResponse.next()
 }
-
 // Configura em quais rotas esse "segurança" deve atuar
 
 export const config = {
-    matcher: [
-        '/',
-        '/login',
-        '/dashboard/:path*' // aplica ao /dashboard e tudo que vier depois dele
-    ]
+  matcher: [
+    '/',
+    '/login',
+    '/dashboard/:path*',
+    '/painel/:path*', // Nova rota protegida
+  ]
 }
