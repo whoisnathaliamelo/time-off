@@ -1,146 +1,93 @@
 "use client";
-// ↑ Precisa estar na primeira linha!
-// Diz ao Next.js que este componente roda no navegador (porque usa useState, cliques, etc.)
-
 import "./calendario.css";
 import "../dashboard-content.css";
-// ↑ Importamos os dois CSS:
-//   - calendario.css → estilos NOVOS desta página
-//   - dashboard-content.css → para reutilizar .card, .badge, etc.
 
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useState, useMemo } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // ============================================================
-// TIPO — Define a "forma" de cada evento no calendário
+// TIPOS
 // ============================================================
-// Um evento é uma férias ou folga APROVADA de um funcionário.
 
 type Evento = {
   id: number;
   nome: string;
-  cargo: string;
+  departamento: string;
   tipo: "Férias" | "Folga";
-  inicio: string; // formato "YYYY-MM-DD" (padrão que o JS entende nativamente)
-  fim: string;    // formato "YYYY-MM-DD"
+  inicio: string; // "YYYY-MM-DD"
+  fim: string;    // "YYYY-MM-DD"
 };
 
 // ============================================================
-// DADOS MOCKADOS — Substitua por fetch() quando tiver a API
+// DADOS MOCKADOS — GET /api/eventos?status=aprovada
 // ============================================================
-// Aqui ficam APENAS as solicitações já APROVADAS.
-// Quando tiver backend, esses dados virão de:
-//   GET /api/eventos?status=aprovada&mes=07&ano=2026
 
 const eventosMock: Evento[] = [
-  {
-    id: 1,
-    nome: "Camila Ramos",
-    cargo: "Dev",
-    tipo: "Férias",
-    inicio: "2026-07-15",
-    fim: "2026-07-28",
-  },
-  {
-    id: 2,
-    nome: "Pedro Alves",
-    cargo: "Dev",
-    tipo: "Férias",
-    inicio: "2026-07-01",
-    fim: "2026-07-15",
-  },
-  {
-    id: 3,
-    nome: "Fernanda Lima",
-    cargo: "QA",
-    tipo: "Folga",
-    inicio: "2026-07-10",
-    fim: "2026-07-10",
-  },
-  {
-    id: 4,
-    nome: "Ana Silva",
-    cargo: "QA",
-    tipo: "Folga",
-    inicio: "2026-07-22",
-    fim: "2026-07-22",
-  },
-  {
-    id: 5,
-    nome: "Lucas Oliveira",
-    cargo: "Designer",
-    tipo: "Férias",
-    inicio: "2026-08-04",
-    fim: "2026-08-18",
-  },
-  {
-    id: 6,
-    nome: "Mariana Torres",
-    cargo: "Dev",
-    tipo: "Férias",
-    inicio: "2026-08-10",
-    fim: "2026-08-24",
-  },
-  {
-    id: 7,
-    nome: "Bruno Farias",
-    cargo: "QA",
-    tipo: "Folga",
-    inicio: "2026-06-25",
-    fim: "2026-06-25",
-  },
-  {
-    id: 8,
-    nome: "Ricardo Souza",
-    cargo: "Dev",
-    tipo: "Férias",
-    inicio: "2026-06-20",
-    fim: "2026-07-03",
-  },
+  { id: 1, nome: "Camila Ramos",    departamento: "Desenvolvimento", tipo: "Férias", inicio: "2026-07-15", fim: "2026-07-28" },
+  { id: 2, nome: "Pedro Alves",     departamento: "Desenvolvimento", tipo: "Férias", inicio: "2026-07-01", fim: "2026-07-15" },
+  { id: 3, nome: "Fernanda Lima",   departamento: "QA",              tipo: "Folga",  inicio: "2026-07-10", fim: "2026-07-10" },
+  { id: 4, nome: "Ana Silva",       departamento: "QA",              tipo: "Folga",  inicio: "2026-07-22", fim: "2026-07-22" },
+  { id: 5, nome: "Lucas Oliveira",  departamento: "Design",          tipo: "Férias", inicio: "2026-08-04", fim: "2026-08-18" },
+  { id: 6, nome: "Mariana Torres",  departamento: "Desenvolvimento", tipo: "Férias", inicio: "2026-08-10", fim: "2026-08-24" },
+  { id: 7, nome: "Bruno Farias",    departamento: "QA",              tipo: "Folga",  inicio: "2026-06-25", fim: "2026-06-25" },
+  { id: 8, nome: "Ricardo Souza",   departamento: "Desenvolvimento", tipo: "Férias", inicio: "2026-06-20", fim: "2026-07-03" },
+  { id: 9, nome: "Sofia Mendes",    departamento: "Design",          tipo: "Férias", inicio: "2026-07-07", fim: "2026-07-18" },
 ];
 
 // ============================================================
-// NOMES DOS MESES E DIAS — em português
+// CONSTANTES
 // ============================================================
 
 const MESES = [
-  "Janeiro", "Fevereiro", "Março", "Abril",
-  "Maio", "Junho", "Julho", "Agosto",
-  "Setembro", "Outubro", "Novembro", "Dezembro",
+  "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+  "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro",
 ];
 
-const DIAS_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-
 // ============================================================
-// FUNÇÕES AUXILIARES — Lógica de datas
+// HELPERS
 // ============================================================
 
-// Quantos dias tem no mês? Ex: Julho/2026 = 31
 function diasNoMes(ano: number, mes: number): number {
-  // O truque: new Date(2026, 7, 0) retorna o ÚLTIMO dia de julho (31)
-  // Porque mês 7 = agosto, e dia 0 = "um dia antes do dia 1 de agosto" = 31/07
   return new Date(ano, mes + 1, 0).getDate();
 }
 
-// Em que dia da semana começa o mês? (0=Dom, 1=Seg, ..., 6=Sáb)
-// Ex: 01/07/2026 cai numa quarta (3)
-function primeiroDiaDaSemana(ano: number, mes: number): number {
-  return new Date(ano, mes, 1).getDay();
+function ehFimDeSemana(ano: number, mes: number, dia: number): boolean {
+  const dow = new Date(ano, mes, dia).getDay();
+  return dow === 0 || dow === 6;
 }
 
-// Verifica se uma data (string "YYYY-MM-DD") cai dentro de um período
-// Usamos para saber se um evento "pega" determinado dia do calendário
-function dataEstaDentro(dataStr: string, inicio: string, fim: string): boolean {
-  const data = new Date(dataStr + "T00:00:00");
-  const ini = new Date(inicio + "T00:00:00");
-  const end = new Date(fim + "T00:00:00");
-  return data >= ini && data <= end;
-}
-
-// Formata "YYYY-MM-DD" para "DD/MM" (ex: "2026-07-15" → "15/07")
 function formatarData(dataStr: string): string {
-  const [, mes, dia] = dataStr.split("-");
-  return `${dia}/${mes}`;
+  const [ano, mes, dia] = dataStr.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
+/**
+ * Calcula a posição (left %) e largura (width %) da barra de um evento
+ * dentro do mês visível. Retorna null se o evento não ocorre neste mês.
+ */
+function calcularBarra(
+  evento: Evento,
+  ano: number,
+  mes: number,
+  totalDias: number
+): { left: number; width: number } | null {
+  const inicioMes    = new Date(ano, mes, 1);
+  const fimMes       = new Date(ano, mes, totalDias);
+  const inicioEvento = new Date(evento.inicio + "T00:00:00");
+  const fimEvento    = new Date(evento.fim    + "T00:00:00");
+
+  if (inicioEvento > fimMes || fimEvento < inicioMes) return null;
+
+  const inicioVisivel = inicioEvento < inicioMes ? inicioMes : inicioEvento;
+  const fimVisivel    = fimEvento    > fimMes    ? fimMes    : fimEvento;
+
+  const diaInicio = inicioVisivel.getDate();
+  const diaFim    = fimVisivel.getDate();
+
+  return {
+    left:  ((diaInicio - 1) / totalDias) * 100,
+    width: ((diaFim - diaInicio + 1) / totalDias) * 100,
+  };
 }
 
 // ============================================================
@@ -148,169 +95,187 @@ function formatarData(dataStr: string): string {
 // ============================================================
 
 export default function CalendarioPage() {
-  // ---- ESTADOS ----
-
-  // Mês e ano sendo exibidos (começa no mês atual)
   const hoje = new Date();
-  const [mesAtual, setMesAtual] = useState(hoje.getMonth());     // 0-11
-  const [anoAtual, setAnoAtual] = useState(hoje.getFullYear());  // ex: 2026
 
-  // Dia selecionado pelo clique (null = nenhum selecionado)
-  const [diaSelecionado, setDiaSelecionado] = useState<number | null>(null);
+  const [mesAtual, setMesAtual] = useState(hoje.getMonth());
+  const [anoAtual, setAnoAtual] = useState(hoje.getFullYear());
+  const [filtroDept, setFiltroDept] = useState("todos");
 
-  // ---- NAVEGAÇÃO ENTRE MESES ----
-
-  function irParaMesAnterior() {
-    setDiaSelecionado(null); // Limpa seleção ao trocar mês
-    if (mesAtual === 0) {
-      // Se estiver em Janeiro, volta para Dezembro do ano anterior
-      setMesAtual(11);
-      setAnoAtual(anoAtual - 1);
-    } else {
-      setMesAtual(mesAtual - 1);
-    }
+  // Navegação
+  function irAntes() {
+    if (mesAtual === 0) { setMesAtual(11); setAnoAtual(a => a - 1); }
+    else setMesAtual(m => m - 1);
   }
-
-  function irParaProximoMes() {
-    setDiaSelecionado(null);
-    if (mesAtual === 11) {
-      // Se estiver em Dezembro, avança para Janeiro do próximo ano
-      setMesAtual(0);
-      setAnoAtual(anoAtual + 1);
-    } else {
-      setMesAtual(mesAtual + 1);
-    }
+  function irDepois() {
+    if (mesAtual === 11) { setMesAtual(0); setAnoAtual(a => a + 1); }
+    else setMesAtual(m => m + 1);
   }
-
-  // ---- DADOS DERIVADOS ----
 
   const totalDias = diasNoMes(anoAtual, mesAtual);
-  const offsetInicio = primeiroDiaDaSemana(anoAtual, mesAtual);
+  const dias = Array.from({ length: totalDias }, (_, i) => i + 1);
 
-  // Para cada dia do mês, descobre quais eventos caem naquele dia
-  // Retorna um array tipo: [{ dia: 1, eventos: [...] }, { dia: 2, eventos: [] }, ...]
-  function eventosNoDia(dia: number): Evento[] {
-    // Monta a string da data no formato "YYYY-MM-DD"
-    // O padStart garante que o mês e dia sempre tenham 2 dígitos (07, não 7)
-    const dataStr = `${anoAtual}-${String(mesAtual + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-    return eventosMock.filter((e) => dataEstaDentro(dataStr, e.inicio, e.fim));
-  }
+  // Lista de departamentos para o select
+  const departamentos = useMemo(() => {
+    const deps = Array.from(new Set(eventosMock.map(e => e.departamento))).sort();
+    return ["todos", ...deps];
+  }, []);
 
-  // Verifica se é o dia de hoje
-  function ehHoje(dia: number): boolean {
-    return (
-      dia === hoje.getDate() &&
-      mesAtual === hoje.getMonth() &&
-      anoAtual === hoje.getFullYear()
+  // Eventos filtrados pelo departamento selecionado
+  const eventosFiltrados = useMemo(
+    () => filtroDept === "todos"
+      ? eventosMock
+      : eventosMock.filter(e => e.departamento === filtroDept),
+    [filtroDept]
+  );
+
+  // Agrupa eventos por pessoa (apenas as que têm eventos neste mês)
+  const linhas = useMemo(() => {
+    const mapa = new Map<string, { nome: string; departamento: string; eventos: Evento[] }>();
+
+    for (const evento of eventosFiltrados) {
+      if (!calcularBarra(evento, anoAtual, mesAtual, totalDias)) continue;
+      if (!mapa.has(evento.nome)) {
+        mapa.set(evento.nome, { nome: evento.nome, departamento: evento.departamento, eventos: [] });
+      }
+      mapa.get(evento.nome)!.eventos.push(evento);
+    }
+
+    return Array.from(mapa.values()).sort(
+      (a, b) => a.departamento.localeCompare(b.departamento) || a.nome.localeCompare(b.nome)
     );
-  }
+  }, [eventosFiltrados, anoAtual, mesAtual, totalDias]);
 
-  // Eventos do dia selecionado (para o painel de detalhes)
-  const eventosDoSelecionado = diaSelecionado
-    ? eventosNoDia(diaSelecionado)
-    : [];
-
-  // ---- RENDERIZAÇÃO ----
+  const ehHoje = (dia: number) =>
+    dia === hoje.getDate() &&
+    mesAtual === hoje.getMonth() &&
+    anoAtual === hoje.getFullYear();
 
   return (
     <div>
-      {/* ---- Título da página ---- */}
-      <h1 className="page-title">Calendário</h1>
+      <h1 className="page-title">Calendário da Equipe</h1>
 
-      {/* ---- Card do calendário ---- */}
-      <div className="card">
-        {/* Cabeçalho: ← Julho 2026 → */}
-        <div className="calendar-header">
-          <button
-            className="calendar-nav-btn"
-            onClick={irParaMesAnterior}
-            title="Mês anterior"
+      <div className="card gantt-card">
+
+        {/* ---- Controles ---- */}
+        <div className="gantt-controls">
+          <select
+            id="filtro-departamento"
+            className="gantt-dept-select"
+            value={filtroDept}
+            onChange={e => setFiltroDept(e.target.value)}
+            aria-label="Filtrar por departamento"
           >
-            <ChevronLeft size={18} />
-          </button>
+            {departamentos.map(dep => (
+              <option key={dep} value={dep}>
+                {dep === "todos" ? "Todos os departamentos" : dep}
+              </option>
+            ))}
+          </select>
 
-          <span className="calendar-month-label">
-            {MESES[mesAtual]} {anoAtual}
-          </span>
-
-          <button
-            className="calendar-nav-btn"
-            onClick={irParaProximoMes}
-            title="Próximo mês"
-          >
-            <ChevronRight size={18} />
-          </button>
+          <div className="gantt-nav">
+            <button className="calendar-nav-btn" onClick={irAntes} title="Mês anterior">
+              <ChevronLeft size={18} />
+            </button>
+            <span className="calendar-month-label">{MESES[mesAtual]} {anoAtual}</span>
+            <button className="calendar-nav-btn" onClick={irDepois} title="Próximo mês">
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
-        {/* Grid do calendário */}
-        <div className="calendar-grid">
-          {/* Linha dos dias da semana (Dom, Seg, Ter...) */}
-          {DIAS_SEMANA.map((d) => (
-            <div key={d} className="calendar-weekday">
-              {d}
-            </div>
-          ))}
+        {/* ---- Gantt ---- */}
+        <div className="gantt-scroll-wrapper">
+          <div className="gantt-table">
 
-          {/* Células vazias ANTES do dia 1 */}
-          {/* Se o mês começa na quarta (3), precisamos de 3 células vazias */}
-          {Array.from({ length: offsetInicio }).map((_, i) => (
-            <div key={`empty-start-${i}`} className="calendar-day calendar-day--empty" />
-          ))}
-
-          {/* Os dias do mês (1, 2, 3, ..., 31) */}
-          {Array.from({ length: totalDias }).map((_, i) => {
-            const dia = i + 1;
-            const eventos = eventosNoDia(dia);
-            const isHoje = ehHoje(dia);
-            const isSelecionado = diaSelecionado === dia;
-
-            // Mostra no máximo 2 eventos na célula; se tiver mais, mostra "+N"
-            const MAX_VISIVEIS = 2;
-            const eventosVisiveis = eventos.slice(0, MAX_VISIVEIS);
-            const eventosRestantes = eventos.length - MAX_VISIVEIS;
-
-            return (
-              <div
-                key={dia}
-                className={`calendar-day ${isHoje ? "calendar-day--today" : ""} ${isSelecionado ? "calendar-day--selected" : ""}`}
-                onClick={() => setDiaSelecionado(dia)}
-              >
-                {/* Número do dia */}
-                <span className="day-number">{dia}</span>
-
-                {/* Indicadores de eventos */}
-                {eventos.length > 0 && (
-                  <div className="day-events">
-                    {eventosVisiveis.map((e) => (
-                      <span
-                        key={e.id}
-                        className={`day-event-dot day-event-dot--${e.tipo === "Férias" ? "vacation" : "day-off"}`}
-                      >
-                        {e.nome.split(" ")[0]}
-                      </span>
-                    ))}
-                    {eventosRestantes > 0 && (
-                      <span className="day-event-more">
-                        +{eventosRestantes} mais
-                      </span>
-                    )}
+            {/* Cabeçalho de dias */}
+            <div className="gantt-row gantt-row--header">
+              <div className="gantt-label-cell gantt-label-cell--header">Pessoa</div>
+              <div className="gantt-track-cell">
+                {dias.map(dia => (
+                  <div
+                    key={dia}
+                    className={[
+                      "gantt-day-header",
+                      ehFimDeSemana(anoAtual, mesAtual, dia) ? "gantt-day-header--weekend" : "",
+                      ehHoje(dia) ? "gantt-day-header--today" : "",
+                    ].join(" ")}
+                    style={{
+                      left:  `${((dia - 1) / totalDias) * 100}%`,
+                      width: `${(1 / totalDias) * 100}%`,
+                    }}
+                  >
+                    {dia}
                   </div>
-                )}
+                ))}
               </div>
-            );
-          })}
+            </div>
 
-          {/* Células vazias DEPOIS do último dia (para completar a última linha) */}
-          {(() => {
-            const totalCelulas = offsetInicio + totalDias;
-            const celulasRestantes = totalCelulas % 7 === 0 ? 0 : 7 - (totalCelulas % 7);
-            return Array.from({ length: celulasRestantes }).map((_, i) => (
-              <div key={`empty-end-${i}`} className="calendar-day calendar-day--empty" />
-            ));
-          })()}
+            {/* Estado vazio */}
+            {linhas.length === 0 && (
+              <p className="gantt-empty">Nenhuma férias ou folga aprovada neste período.</p>
+            )}
+
+            {/* Linhas por pessoa */}
+            {linhas.map(linha => (
+              <div key={linha.nome} className="gantt-row">
+                {/* Rótulo */}
+                <div className="gantt-label-cell">
+                  <div className="gantt-avatar">{linha.nome[0]}</div>
+                  <div className="gantt-person-info">
+                    <p className="gantt-person-name">{linha.nome}</p>
+                    <p className="gantt-person-dept">{linha.departamento}</p>
+                  </div>
+                </div>
+
+                {/* Trilha */}
+                <div className="gantt-track-cell">
+                  {/* Colunas de fim de semana */}
+                  {dias.map(dia =>
+                    ehFimDeSemana(anoAtual, mesAtual, dia) ? (
+                      <div
+                        key={`wk-${dia}`}
+                        className="gantt-col-weekend"
+                        style={{
+                          left:  `${((dia - 1) / totalDias) * 100}%`,
+                          width: `${(1 / totalDias) * 100}%`,
+                        }}
+                      />
+                    ) : null
+                  )}
+
+                  {/* Coluna de hoje */}
+                  {mesAtual === hoje.getMonth() && anoAtual === hoje.getFullYear() && (
+                    <div
+                      className="gantt-col-today"
+                      style={{
+                        left:  `${((hoje.getDate() - 1) / totalDias) * 100}%`,
+                        width: `${(1 / totalDias) * 100}%`,
+                      }}
+                    />
+                  )}
+
+                  {/* Barras de evento */}
+                  {linha.eventos.map(evento => {
+                    const barra = calcularBarra(evento, anoAtual, mesAtual, totalDias);
+                    if (!barra) return null;
+                    return (
+                      <div
+                        key={evento.id}
+                        className={`gantt-bar gantt-bar--${evento.tipo === "Férias" ? "vacation" : "day-off"}`}
+                        style={{ left: `${barra.left}%`, width: `${barra.width}%` }}
+                        title={`${evento.nome} · ${evento.tipo} · ${formatarData(evento.inicio)} → ${formatarData(evento.fim)}`}
+                      >
+                        <span className="gantt-bar-label">{evento.tipo}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Legenda */}
+        {/* ---- Legenda ---- */}
         <div className="calendar-legend">
           <div className="legend-item">
             <span className="legend-dot legend-dot--vacation" />
@@ -320,50 +285,12 @@ export default function CalendarioPage() {
             <span className="legend-dot legend-dot--day-off" />
             Folga
           </div>
+          <div className="legend-item">
+            <span className="gantt-legend-weekend" />
+            Fim de semana
+          </div>
         </div>
       </div>
-
-      {/* ---- Painel de detalhes (aparece ao clicar num dia) ---- */}
-      {diaSelecionado !== null && (
-        <div className="card detail-panel">
-          <div className="detail-panel-header">
-            <h2 className="detail-panel-title">
-              {/* Mostra "15 de Julho de 2026" */}
-              {diaSelecionado} de {MESES[mesAtual]} de {anoAtual}
-            </h2>
-            <button
-              className="detail-panel-close"
-              onClick={() => setDiaSelecionado(null)}
-              title="Fechar"
-            >
-              <X size={16} />
-            </button>
-          </div>
-
-          {eventosDoSelecionado.length === 0 ? (
-            <p className="detail-empty">Nenhuma férias ou folga neste dia.</p>
-          ) : (
-            <ul className="detail-list">
-              {eventosDoSelecionado.map((e) => (
-                <li key={e.id} className="detail-item">
-                  {/* Avatar com a primeira letra do nome */}
-                  <div
-                    className={`detail-avatar detail-avatar--${e.tipo === "Férias" ? "vacation" : "day-off"}`}
-                  >
-                    {e.nome[0]}
-                  </div>
-                  <div>
-                    <p className="detail-name">{e.nome}</p>
-                    <p className="detail-meta">
-                      {e.cargo} · {e.tipo} · {formatarData(e.inicio)} → {formatarData(e.fim)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
     </div>
   );
 }

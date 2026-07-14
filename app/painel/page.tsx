@@ -3,7 +3,10 @@ import "./painel-home.css";
 import "../dashboard/dashboard-content.css";
 
 import { CalendarPlus, CalendarCheck, CalendarClock, Plane } from "lucide-react";
-import Link from "next/link";
+import { useState } from "react";
+import SolicitacaoFeriasModal, {
+  type DadosSolicitacao,
+} from "./solicitacao-ferias-modal";
 
 // ============================================================
 // DADOS MOCKADOS — substitua por fetch() quando tiver a API
@@ -27,6 +30,14 @@ const proximasFerias = {
 // ============================================================
 
 export default function PainelPage() {
+  const [modalAberto, setModalAberto] = useState(false);
+
+  function handleEnviarSolicitacao(dados: DadosSolicitacao) {
+    // TODO: envie os dados para a API aqui
+    // await fetch("/api/solicitacoes", { method: "POST", body: JSON.stringify(dados) });
+    console.log("Solicitação enviada:", dados);
+    setModalAberto(false);
+  }
   return (
     <div className="dashboard">
       <h1 className="dashboard-title">Início</h1>
@@ -79,11 +90,22 @@ export default function PainelPage() {
 
       {/* ---- Ação Rápida ---- */}
       <div className="painel-quick-actions">
-        <Link href="/painel/solicitacoes" className="btn-quick-action">
+        <button
+          id="btn-solicitar-ferias"
+          className="btn-quick-action"
+          onClick={() => setModalAberto(true)}
+        >
           <CalendarPlus size={18} />
           Solicitar Férias
-        </Link>
+        </button>
       </div>
+
+      {/* ---- Modal de Solicitação ---- */}
+      <SolicitacaoFeriasModal
+        aberto={modalAberto}
+        onFechar={() => setModalAberto(false)}
+        onEnviar={handleEnviarSolicitacao}
+      />
     </div>
   );
 }

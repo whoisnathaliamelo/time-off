@@ -1,33 +1,57 @@
-/* ============================
-   Título da página (reaproveitamos o mesmo padrão de Solicitações)
-   ============================ */
+/* ============================================================
+   Gantt Calendar — classes gantt-*
+   Compartilhado com painel/calendario via import
+   ============================================================ */
+
+/* ---- Título da página ---- */
 .page-title {
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 24px 0;
+  margin: 0 0 20px 0;
 }
 
-/* ============================
-   Cabeçalho do calendário (← Julho 2026 →)
-   ============================ */
+/* ---- Card container ---- */
+.gantt-card {
+  padding: 20px 24px;
+  overflow: hidden;
+}
 
-/* Container flex: setas nas pontas, mês no meio */
-.calendar-header {
+/* ---- Controles (filtro + navegação) ---- */
+.gantt-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
-/* Nome do mês + ano */
-.calendar-month-label {
-  font-size: 1.15rem;
-  font-weight: 600;
+.gantt-dept-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
   color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 200px;
 }
 
-/* Botões de seta (← →) */
+.gantt-dept-select:focus {
+  border-color: var(--accent);
+}
+
+.gantt-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Botões de seta — reutiliza .calendar-nav-btn de dashboard-content.css */
 .calendar-nav-btn {
   display: flex;
   align-items: center;
@@ -39,274 +63,231 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: border-color 0.15s, color 0.15s;
 }
-
 .calendar-nav-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-/* ============================
-   Grid do calendário
-   ============================ */
-
-/* O calendário é um grid de 7 colunas (Dom–Sáb) */
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-bottom: 20px;
-}
-
-/* Nomes dos dias da semana (Dom, Seg, Ter...) */
-.calendar-weekday {
-  text-align: center;
-  font-size: 0.75rem;
+.calendar-month-label {
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 8px 0;
+  color: var(--text-primary);
+  min-width: 140px;
+  text-align: center;
 }
 
-/* ============================
-   Cada célula (dia) do calendário
-   ============================ */
-.calendar-day {
-  min-height: 80px;
-  padding: 6px;
-  border-radius: 8px;
+/* ---- Wrapper de scroll horizontal ---- */
+.gantt-scroll-wrapper {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+/* ---- Tabela do Gantt ---- */
+.gantt-table {
+  min-width: 640px;
   border: 1px solid var(--border);
-  background-color: var(--bg-card);
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* ---- Linha base ---- */
+.gantt-row {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+.gantt-row:last-child {
+  border-bottom: none;
 }
 
-/* Hover no dia */
-.calendar-day:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+/* ---- Linha de cabeçalho ---- */
+.gantt-row--header {
+  background-color: var(--bg-page);
 }
 
-/* Dia vazio (espaço antes do dia 1 ou depois do último dia) */
-.calendar-day--empty {
-  background: transparent;
-  border-color: transparent;
-  cursor: default;
+/* ---- Célula de rótulo (coluna esquerda) ---- */
+.gantt-label-cell {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-right: 1px solid var(--border);
 }
 
-.calendar-day--empty:hover {
-  border-color: transparent;
-  box-shadow: none;
+.gantt-label-cell--header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
-/* Dia selecionado pelo clique */
-.calendar-day--selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
+/* ---- Célula de trilha (coluna direita, onde ficam as barras) ---- */
+.gantt-track-cell {
+  flex: 1;
+  position: relative;
+  height: 56px;
 }
 
-/* Dia de HOJE — borda diferenciada */
-.calendar-day--today .day-number {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-radius: 50%;
-  width: 26px;
-  height: 26px;
+.gantt-row--header .gantt-track-cell {
+  height: 36px;
+}
+
+/* ---- Números dos dias no cabeçalho ---- */
+.gantt-day-header {
+  position: absolute;
+  top: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
-/* Número do dia */
-.day-number {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1;
+.gantt-day-header--weekend {
+  color: var(--text-muted);
+  opacity: 0.55;
 }
 
-/* ============================
-   Indicadores de eventos dentro do dia
-   ============================ */
-
-/* Container dos indicadores */
-.day-events {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 2px;
+.gantt-day-header--today {
+  font-weight: 800;
+  color: var(--accent);
 }
 
-/* Cada indicador (bolinha colorida + nome) */
-.day-event-dot {
+/* ---- Colunas de fundo (fim de semana e hoje) ---- */
+.gantt-col-weekend {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--border);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.gantt-col-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--accent);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ---- Avatar da pessoa ---- */
+.gantt-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.65rem;
-  color: var(--text-secondary);
-  line-height: 1.2;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gantt-person-info {
+  min-width: 0;
+}
+
+.gantt-person-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Bolinha de cor */
-.day-event-dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.gantt-person-dept {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Férias = azul */
-.day-event-dot--vacation::before {
+/* ---- Barras de evento ---- */
+.gantt-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  cursor: default;
+  transition: filter 0.15s, transform 0.15s;
+  min-width: 4px;
+  overflow: hidden;
+}
+
+.gantt-bar:hover {
+  filter: brightness(1.08);
+  transform: translateY(-50%) scaleY(1.06);
+  z-index: 2;
+}
+
+.gantt-bar--vacation {
   background-color: #1a56db;
 }
 
-/* Folga = verde */
-.day-event-dot--day-off::before {
+.gantt-bar--day-off {
   background-color: #16a34a;
 }
 
-/* Quando tem mais eventos do que cabe na célula */
-.day-event-more {
-  font-size: 0.6rem;
-  color: var(--text-muted);
+[data-theme="dark"] .gantt-bar--vacation {
+  background-color: #4f7cef;
+}
+
+[data-theme="dark"] .gantt-bar--day-off {
+  background-color: #4ade80;
+}
+
+.gantt-bar-label {
+  font-size: 0.68rem;
   font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
-/* ============================
-   Painel de detalhes (aparece ao clicar num dia)
-   ============================ */
-.detail-panel {
-  margin-top: 4px;
+[data-theme="dark"] .gantt-bar--day-off .gantt-bar-label {
+  color: #0f2b1a;
 }
 
-.detail-panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.detail-panel-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.detail-panel-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.detail-panel-close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Lista de eventos do dia */
-.detail-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.detail-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background-color: var(--bg-page);
-  border: 1px solid var(--border);
-}
-
-/* Avatar (primeira letra do nome) */
-.detail-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* Avatar azul para férias */
-.detail-avatar--vacation {
-  background-color: #eff4ff;
-  color: #1a56db;
-}
-
-/* Avatar verde para folga */
-.detail-avatar--day-off {
-  background-color: #f0fdf4;
-  color: #16a34a;
-}
-
-[data-theme="dark"] .detail-avatar--vacation {
-  background-color: #1e2d50;
-  color: #4f7cef;
-}
-
-[data-theme="dark"] .detail-avatar--day-off {
-  background-color: #0f2b1a;
-  color: #4ade80;
-}
-
-.detail-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.detail-meta {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin: 2px 0 0 0;
-}
-
-/* Mensagem quando não tem eventos no dia */
-.detail-empty {
-  font-size: 0.85rem;
-  color: var(--text-muted);
+/* ---- Estado vazio ---- */
+.gantt-empty {
+  padding: 32px;
   text-align: center;
-  padding: 16px 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
   margin: 0;
 }
 
-/* ============================
-   Legenda (🔵 Férias · 🟢 Folga)
-   ============================ */
+/* ---- Legenda ---- */
 .calendar-legend {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 12px 0 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
+  flex-wrap: wrap;
 }
 
 .legend-item {
@@ -317,36 +298,22 @@
   color: var(--text-secondary);
 }
 
-/* Bolinha da legenda */
 .legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
 }
 
-.legend-dot--vacation {
-  background-color: #1a56db;
-}
+.legend-dot--vacation  { background-color: #1a56db; }
+.legend-dot--day-off   { background-color: #16a34a; }
 
-.legend-dot--day-off {
-  background-color: #16a34a;
-}
+[data-theme="dark"] .legend-dot--vacation { background-color: #4f7cef; }
+[data-theme="dark"] .legend-dot--day-off  { background-color: #4ade80; }
 
-/* ============================
-   Dark mode — indicadores
-   ============================ */
-[data-theme="dark"] .day-event-dot--vacation::before {
-  background-color: #4f7cef;
-}
-
-[data-theme="dark"] .day-event-dot--day-off::before {
-  background-color: #4ade80;
-}
-
-[data-theme="dark"] .legend-dot--vacation {
-  background-color: #4f7cef;
-}
-
-[data-theme="dark"] .legend-dot--day-off {
-  background-color: #4ade80;
+.gantt-legend-weekend {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--border);
+  display: inline-block;
 }
