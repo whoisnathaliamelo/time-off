@@ -1,30 +1,10 @@
 "use client";
-
-// Importamos o CSS do dashboard para reutilizar:
-// - Variáveis de tema (:root, [data-theme="dark"])
-// - Classes de layout (.app-shell, .sidebar, .topbar, etc.)
 import "../dashboard/dashboard.css";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import {
-  Home,
-  Calendar,
-  FileText,
-  Moon,
-  Sun,
-  CalendarDays,
-} from "lucide-react";
-
-const navItems = [
-  { href: "/painel", label: "Início", icon: Home },
-  { href: "/painel/calendario", label: "Calendário", icon: Calendar },
-  { href: "/painel/solicitacoes", label: "Minhas Solicitações", icon: FileText },
-];
+import { Moon, Sun } from "lucide-react";
 
 export default function PainelLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
@@ -44,26 +24,6 @@ export default function PainelLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <div className="sidebar-logo">
-          <CalendarDays size={22} />
-          <span>TimeOff</span>
-        </div>
-
-        <nav className="sidebar-nav">
-          {navItems.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`nav-item ${pathname === href ? "nav-item--active" : ""}`}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-            </Link>
-          ))}
-        </nav>
-      </aside>
-
       <div className="main-area">
         <header className="topbar">
           <p className="topbar-greeting">Olá, Ana! 👋</p>
