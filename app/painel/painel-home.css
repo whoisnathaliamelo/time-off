@@ -133,3 +133,14 @@
 .btn-quick-action:active {
   transform: translateY(0);
 }
+/* Badge de status pendente */
+.badge--pending {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+
+[data-theme="dark"] .badge--pending {
+  background-color: #2d1f00;
+  color: #fbbf24;
+}
+
