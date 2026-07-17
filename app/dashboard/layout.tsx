@@ -1,11 +1,7 @@
-// Avisa ao Next.js que este componente precisa rodar no navegador do usuário 
-// (pois usa interações como cliques e hooks do React).
-"use client"; 
+"use client";
 
 import "./dashboard.css";
-// useState guarda informações na memória do componente.
-// useEffect executa uma ação assim que o componente aparece na tela.
-import { useState, useEffect } from "react"; 
+import { useDarkMode } from "../../hooks/useDarkMode";
 // Hook do Next.js para descobrir em qual URL o usuário está agora (ex: "/dashboard/equipe").
 import { usePathname } from "next/navigation"; 
 // O Link substitui a tag <a> do HTML para fazer a navegação ser instantânea.
@@ -33,30 +29,8 @@ const navItems = [
 // O Layout recebe uma propriedade especial chamada "children" (filhos).
 // O "children" é a página específica que o usuário quer ver no momento.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  // Pega a URL atual do navegador.
-  const pathname = usePathname(); 
-  // Cria um estado para lembrar se o Modo Escuro está ligado ou não (começa falso).
-  const [darkMode, setDarkMode] = useState(false);
-
-  // O useEffect com "[]" no final significa: "Faça isso UMA ÚNICA VEZ, 
-  // assim que a tela terminar de carregar".
-  useEffect(() => {
-    // Procura na memória do navegador (localStorage) se o usuário já escolheu o tema escuro antes.
-    const saved = localStorage.getItem("darkMode");
-    if (saved === "true") {
-      setDarkMode(true); // Atualiza o estado do React
-      // Injeta um atributo direto no HTML da página para o CSS saber que deve pintar tudo de escuro.
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-  }, []);
-
-  // Função disparada quando o usuário clica no botão de trocar tema.
-  function toggleDark() {
-    const next = !darkMode; // Inverte o valor (se era falso, vira verdadeiro, e vice-versa)
-    setDarkMode(next); // Atualiza a tela
-    localStorage.setItem("darkMode", String(next)); // Salva a nova escolha no navegador
-    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
-  }
+  const pathname = usePathname();
+  const { darkMode, toggleDark } = useDarkMode();
 
   return (
     <div className="app-shell">

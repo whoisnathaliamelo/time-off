@@ -1,16 +1,13 @@
 "use client";
 import "./painel-home.css";
 import "../dashboard/dashboard-content.css";
-import "../dashboard/calendario/calendario.css";
 
-import { useState, useMemo } from "react";
-import {
-  CalendarPlus, CalendarCheck, CalendarClock,
-  ChevronLeft, ChevronRight, Clock,
-} from "lucide-react";
+import { useState } from "react";
+import { CalendarPlus, Clock } from "lucide-react";
 import SolicitacaoFeriasModal, {
   type DadosSolicitacao,
 } from "./solicitacao-ferias-modal";
+import GanttChart, { type Evento } from "../../components/GanttChart";
 
 // ============================================================
 // TIPOS
@@ -41,11 +38,7 @@ type Solicitacao = {
 // DADOS MOCKADOS
 // ============================================================
 
-const saldoFerias = {
-  totalAnual: 30,
-  diasUsados: 16,
-  diasDisponiveis: 14,
-};
+// TODO: buscar saldo de férias via GET /api/funcionario/saldo quando a API estiver pronta
 
 // GET /api/eventos?status=aprovada
 const eventosMock: Evento[] = [
@@ -66,55 +59,6 @@ const solicitacoesMock: Solicitacao[] = [
 ];
 
 // ============================================================
-// CONSTANTES DO GANTT
-// ============================================================
-
-const MESES = [
-  "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
-  "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro",
-];
-
-// ============================================================
-// HELPERS DO GANTT
-// ============================================================
-
-function diasNoMes(ano: number, mes: number): number {
-  return new Date(ano, mes + 1, 0).getDate();
-}
-
-function ehFimDeSemana(ano: number, mes: number, dia: number): boolean {
-  const dow = new Date(ano, mes, dia).getDay();
-  return dow === 0 || dow === 6;
-}
-
-function formatarData(dataStr: string): string {
-  const [ano, mes, dia] = dataStr.split("-");
-  return `${dia}/${mes}/${ano}`;
-}
-
-function calcularBarra(
-  evento: Evento,
-  ano: number,
-  mes: number,
-  totalDias: number
-): { left: number; width: number } | null {
-  const inicioMes    = new Date(ano, mes, 1);
-  const fimMes       = new Date(ano, mes, totalDias);
-  const inicioEvento = new Date(evento.inicio + "T00:00:00");
-  const fimEvento    = new Date(evento.fim    + "T00:00:00");
-
-  if (inicioEvento > fimMes || fimEvento < inicioMes) return null;
-
-  const inicioVisivel = inicioEvento < inicioMes ? inicioMes : inicioEvento;
-  const fimVisivel    = fimEvento    > fimMes    ? fimMes    : fimEvento;
-
-  return {
-    left:  ((inicioVisivel.getDate() - 1) / totalDias) * 100,
-    width: ((fimVisivel.getDate() - inicioVisivel.getDate() + 1) / totalDias) * 100,
-  };
-}
-
-// ============================================================
 // COMPONENTE PRINCIPAL
 // ============================================================
 
@@ -124,60 +68,11 @@ export default function PainelPage() {
   // Estado do modal
   const [modalAberto, setModalAberto] = useState(false);
 
-  // Estado do Gantt
-  const [mesAtual, setMesAtual] = useState(hoje.getMonth());
-  const [anoAtual, setAnoAtual] = useState(hoje.getFullYear());
-  const [filtroDept, setFiltroDept] = useState("todos");
-
   function handleEnviarSolicitacao(dados: DadosSolicitacao) {
     // TODO: POST /api/solicitacoes
     console.log("Solicitação enviada:", dados);
     setModalAberto(false);
   }
-
-  // Navegação do Gantt
-  function irAntes() {
-    if (mesAtual === 0) { setMesAtual(11); setAnoAtual(a => a - 1); }
-    else setMesAtual(m => m - 1);
-  }
-  function irDepois() {
-    if (mesAtual === 11) { setMesAtual(0); setAnoAtual(a => a + 1); }
-    else setMesAtual(m => m + 1);
-  }
-
-  const totalDias = diasNoMes(anoAtual, mesAtual);
-  const dias = Array.from({ length: totalDias }, (_, i) => i + 1);
-
-  const departamentos = useMemo(() => {
-    const deps = Array.from(new Set(eventosMock.map(e => e.departamento))).sort();
-    return ["todos", ...deps];
-  }, []);
-
-  const eventosFiltrados = useMemo(
-    () => filtroDept === "todos"
-      ? eventosMock
-      : eventosMock.filter(e => e.departamento === filtroDept),
-    [filtroDept]
-  );
-
-  const linhasGantt = useMemo(() => {
-    const mapa = new Map<string, { nome: string; departamento: string; eventos: Evento[] }>();
-    for (const evento of eventosFiltrados) {
-      if (!calcularBarra(evento, anoAtual, mesAtual, totalDias)) continue;
-      if (!mapa.has(evento.nome)) {
-        mapa.set(evento.nome, { nome: evento.nome, departamento: evento.departamento, eventos: [] });
-      }
-      mapa.get(evento.nome)!.eventos.push(evento);
-    }
-    return Array.from(mapa.values()).sort(
-      (a, b) => a.departamento.localeCompare(b.departamento) || a.nome.localeCompare(b.nome)
-    );
-  }, [eventosFiltrados, anoAtual, mesAtual, totalDias]);
-
-  const ehHoje = (dia: number) =>
-    dia === hoje.getDate() &&
-    mesAtual === hoje.getMonth() &&
-    anoAtual === hoje.getFullYear();
 
   // Solicitações pendentes do funcionário
   const solicitacoesPendentes = solicitacoesMock.filter(s => s.status === "Pendente");
@@ -189,31 +84,6 @@ export default function PainelPage() {
       {/* ======================================================
           SEÇÃO 1 — Solicitar Férias
       ====================================================== */}
-      <div className="painel-summary-grid">
-        <div className="card summary-card summary-card--total">
-          <div className="painel-metric-icon">
-            <CalendarCheck size={20} />
-          </div>
-          <p className="summary-value">{saldoFerias.totalAnual}</p>
-          <p className="summary-label">Dias Totais no Ano</p>
-        </div>
-
-        <div className="card summary-card summary-card--used">
-          <div className="painel-metric-icon painel-metric-icon--used">
-            <CalendarClock size={20} />
-          </div>
-          <p className="summary-value">{saldoFerias.diasUsados}</p>
-          <p className="summary-label">Dias Utilizados</p>
-        </div>
-
-        <div className="card summary-card summary-card--available">
-          <div className="painel-metric-icon painel-metric-icon--available">
-            <CalendarPlus size={20} />
-          </div>
-          <p className="summary-value">{saldoFerias.diasDisponiveis}</p>
-          <p className="summary-label">Dias Disponíveis</p>
-        </div>
-      </div>
 
       <div className="painel-quick-actions">
         <button
@@ -229,124 +99,7 @@ export default function PainelPage() {
       {/* ======================================================
           SEÇÃO 2 — Gantt da equipe
       ====================================================== */}
-      <div className="card gantt-card">
-        <div className="gantt-controls">
-          <select
-            id="filtro-dept-painel"
-            className="gantt-dept-select"
-            value={filtroDept}
-            onChange={e => setFiltroDept(e.target.value)}
-            aria-label="Filtrar por departamento"
-          >
-            {departamentos.map(dep => (
-              <option key={dep} value={dep}>
-                {dep === "todos" ? "Todos os departamentos" : dep}
-              </option>
-            ))}
-          </select>
-
-          <div className="gantt-nav">
-            <button className="calendar-nav-btn" onClick={irAntes} title="Mês anterior">
-              <ChevronLeft size={18} />
-            </button>
-            <span className="calendar-month-label">{MESES[mesAtual]} {anoAtual}</span>
-            <button className="calendar-nav-btn" onClick={irDepois} title="Próximo mês">
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div className="gantt-scroll-wrapper">
-          <div className="gantt-table">
-            <div className="gantt-row gantt-row--header">
-              <div className="gantt-label-cell gantt-label-cell--header">Pessoa</div>
-              <div className="gantt-track-cell">
-                {dias.map(dia => (
-                  <div
-                    key={dia}
-                    className={[
-                      "gantt-day-header",
-                      ehFimDeSemana(anoAtual, mesAtual, dia) ? "gantt-day-header--weekend" : "",
-                      ehHoje(dia) ? "gantt-day-header--today" : "",
-                    ].join(" ")}
-                    style={{
-                      left:  `${((dia - 1) / totalDias) * 100}%`,
-                      width: `${(1 / totalDias) * 100}%`,
-                    }}
-                  >
-                    {dia}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {linhasGantt.length === 0 && (
-              <p className="gantt-empty">Nenhuma férias ou folga aprovada neste período.</p>
-            )}
-
-            {linhasGantt.map(linha => (
-              <div key={linha.nome} className="gantt-row">
-                <div className="gantt-label-cell">
-                  <div className="gantt-avatar">{linha.nome[0]}</div>
-                  <div className="gantt-person-info">
-                    <p className="gantt-person-name">{linha.nome}</p>
-                    <p className="gantt-person-dept">{linha.departamento}</p>
-                  </div>
-                </div>
-                <div className="gantt-track-cell">
-                  {dias.map(dia =>
-                    ehFimDeSemana(anoAtual, mesAtual, dia) ? (
-                      <div
-                        key={`wk-${dia}`}
-                        className="gantt-col-weekend"
-                        style={{
-                          left:  `${((dia - 1) / totalDias) * 100}%`,
-                          width: `${(1 / totalDias) * 100}%`,
-                        }}
-                      />
-                    ) : null
-                  )}
-                  {mesAtual === hoje.getMonth() && anoAtual === hoje.getFullYear() && (
-                    <div
-                      className="gantt-col-today"
-                      style={{
-                        left:  `${((hoje.getDate() - 1) / totalDias) * 100}%`,
-                        width: `${(1 / totalDias) * 100}%`,
-                      }}
-                    />
-                  )}
-                  {linha.eventos.map(evento => {
-                    const barra = calcularBarra(evento, anoAtual, mesAtual, totalDias);
-                    if (!barra) return null;
-                    return (
-                      <div
-                        key={evento.id}
-                        className={`gantt-bar gantt-bar--${evento.tipo === "Férias" ? "vacation" : "day-off"}`}
-                        style={{ left: `${barra.left}%`, width: `${barra.width}%` }}
-                        title={`${evento.nome} · ${evento.tipo} · ${formatarData(evento.inicio)} → ${formatarData(evento.fim)}`}
-                      >
-                        <span className="gantt-bar-label">{evento.tipo}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="calendar-legend">
-          <div className="legend-item">
-            <span className="legend-dot legend-dot--vacation" />Férias
-          </div>
-          <div className="legend-item">
-            <span className="legend-dot legend-dot--day-off" />Folga
-          </div>
-          <div className="legend-item">
-            <span className="gantt-legend-weekend" />Fim de semana
-          </div>
-        </div>
-      </div>
+      <GanttChart eventos={eventosMock} />
 
       {/* ======================================================
           SEÇÃO 3 — Solicitações pendentes

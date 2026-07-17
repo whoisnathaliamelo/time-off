@@ -25,11 +25,6 @@
 
 .btn-add-employee:hover {
   opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.btn-add-employee:active {
-  transform: translateY(0);
 }
 
 /* ============================
@@ -275,7 +270,8 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(10, 14, 26, 0.55);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
