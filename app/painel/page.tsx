@@ -9,19 +9,6 @@ import SolicitacaoFeriasModal, {
 } from "./solicitacao-ferias-modal";
 import GanttChart, { type Evento } from "../../components/GanttChart";
 
-// ============================================================
-// TIPOS
-// ============================================================
-
-type Evento = {
-  id: number;
-  nome: string;
-  departamento: string;
-  tipo: "Férias" | "Folga";
-  inicio: string;
-  fim: string;
-};
-
 type StatusSolicitacao = "Pendente" | "Aprovada" | "Recusada";
 
 type Solicitacao = {
