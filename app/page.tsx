@@ -1,5 +1,5 @@
-import Image from "next/image";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  <h1>TimeOff</h1>
+  redirect("/login");
 }
