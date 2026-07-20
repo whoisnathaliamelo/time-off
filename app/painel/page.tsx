@@ -25,8 +25,6 @@ type Solicitacao = {
 // DADOS MOCKADOS
 // ============================================================
 
-// TODO: buscar saldo de férias via GET /api/funcionario/saldo quando a API estiver pronta
-
 // GET /api/eventos?status=aprovada
 const eventosMock: Evento[] = [
   { id: 1, nome: "Camila Ramos",   departamento: "Desenvolvimento", tipo: "Férias", inicio: "2026-07-15", fim: "2026-07-28" },
