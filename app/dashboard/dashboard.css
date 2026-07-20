@@ -150,6 +150,12 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 
 /* ============================
    Conteúdo da página
