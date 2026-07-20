@@ -3,7 +3,7 @@
 import "./dashboard.css";
 import { useDarkMode } from "../../hooks/useDarkMode";
 // Hook do Next.js para descobrir em qual URL o usuário está agora (ex: "/dashboard/equipe").
-import { usePathname } from "next/navigation"; 
+import { usePathname, useRouter } from "next/navigation";
 // O Link substitui a tag <a> do HTML para fazer a navegação ser instantânea.
 import Link from "next/link"; 
 // Importando ícones da biblioteca lucide-react.
@@ -15,6 +15,7 @@ import {
   Moon,
   Sun,
   CalendarDays,
+  LogOut, 
 } from "lucide-react";
 
 // Criamos uma lista (array) com as informações do nosso menu.
@@ -31,6 +32,13 @@ const navItems = [
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { darkMode, toggleDark } = useDarkMode();
+  const router = useRouter();
+
+  async function handleLogout() {
+  await fetch("/api/auth/logout", { method: "POST" });
+  router.push("/login");
+}
+
 
   return (
     <div className="app-shell">
@@ -62,12 +70,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="main-area">
         {/* CABEÇALHO (Topbar) */}
         <header className="topbar">
-          <p className="topbar-greeting">Olá, Admin 👋</p>
-          <button className="theme-toggle" onClick={toggleDark} title="Alternar tema">
-            {/* Se darkMode for verdadeiro, mostra o ícone de Sol. Se falso, Lua. */}
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </header>
+  <p className="topbar-greeting">Olá, Admin 👋</p>
+  <div className="topbar-actions">
+    <button className="theme-toggle" onClick={toggleDark} title="Alternar tema">
+      {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
+    <button className="theme-toggle" onClick={handleLogout} title="Sair">
+      <LogOut size={18} />
+    </button>
+  </div>
+</header>
 
         {/* PÁGINA ATUAL */}
         <main className="page-content">
