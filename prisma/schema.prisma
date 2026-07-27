@@ -1,7 +1,4 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// prisma/schema.prisma
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +7,59 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum RequestType {
+  FERIAS   // Férias
+  FOLGA    // Folga / day-off
+}
+
+enum RequestStatus {
+  PENDENTE
+  APROVADA
+  RECUSADA
+}
+
+// ─── Modelos ─────────────────────────────────────────────
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(EMPLOYEE)
+  department   String?   // Ex: "Dev", "QA", "Design"
+  birthday     DateTime? // Para aniversariantes do mês
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  requests     TimeOffRequest[]
+
+  @@map("users")
+}
+
+model TimeOffRequest {
+  id          String        @id @default(cuid())
+  type        RequestType
+  startDate   DateTime
+  endDate     DateTime
+  days        Int
+  note        String?       // Observação (opcional)
+  status      RequestStatus @default(PENDENTE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+
+  @@map("time_off_requests")
 }
