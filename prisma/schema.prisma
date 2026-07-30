@@ -1,65 +1,124 @@
+// ─────────────────────────────────────────────────────────────────────────────
 // prisma/schema.prisma
+//
+// Este é o arquivo central do Prisma. Aqui você:
+//   1. Configura como o client será gerado (bloco generator)
+//   2. Diz qual banco de dados está usando (bloco datasource)
+//   3. Define os "modelos" — que são as tabelas do banco (model)
+//   4. Define os "enums" — listas de valores fixos permitidos
+// ─────────────────────────────────────────────────────────────────────────────
 
+// ─── GENERATOR ───────────────────────────────────────────────────────────────
+// O generator diz ao Prisma como ele deve gerar o "Prisma Client" —
+// o objeto que você usa no código TypeScript para fazer queries no banco.
 generator client {
+  // "prisma-client" é o provider padrão do Prisma v7
   provider     = "prisma-client"
+
+  // Onde o código gerado vai ficar. Aqui vai para app/generated/prisma/
+  // Isso é o que você importa nos seus arquivos: import { PrismaClient } from "../app/generated/prisma/client"
   output       = "../app/generated/prisma"
+
+  // "cjs" = CommonJS, necessário para funcionar com ts-node (que roda o seed.ts)
+  // Sem isso, daria conflito de formato de módulo (ESM vs CJS)
   moduleFormat = "cjs"
 }
 
+// ─── DATASOURCE ──────────────────────────────────────────────────────────────
+// Diz ao Prisma qual tipo de banco de dados você está usando.
+// No Prisma v7, a URL de conexão fica no prisma.config.ts — não aqui.
 datasource db {
-  provider = "postgresql"
+  provider = "postgresql" // estamos usando PostgreSQL
 }
 
-// ─── Enums ───────────────────────────────────────────────
+// ─── ENUMS ───────────────────────────────────────────────────────────────────
+// Enums são listas de valores fixos. Em vez de salvar texto livre no banco
+// (o que pode gerar erros de digitação), você define as opções aceitas.
+// O banco rejeita qualquer valor fora da lista.
 
+// Papel do usuário no sistema
 enum Role {
-  ADMIN
-  EMPLOYEE
+  ADMIN     // pode aprovar/recusar pedidos
+  EMPLOYEE  // funcionário comum
 }
 
+// Tipo do pedido de folga
 enum RequestType {
-  FERIAS   // Férias
-  FOLGA    // Folga / day-off
+  FERIAS  // Férias anuais
+  FOLGA   // Folga / day-off
 }
 
+// Status atual de um pedido
 enum RequestStatus {
-  PENDENTE
-  APROVADA
-  RECUSADA
+  PENDENTE  // aguardando decisão
+  APROVADA  // aprovado pelo admin
+  RECUSADA  // recusado pelo admin
 }
 
-// ─── Modelos ─────────────────────────────────────────────
+// ─── MODELOS (TABELAS) ───────────────────────────────────────────────────────
+// Cada "model" vira uma tabela no PostgreSQL.
+// Cada campo do model vira uma coluna dessa tabela.
+// Os atributos com @ são "decorators" que definem regras da coluna.
 
+// Tabela de usuários (nome real no banco: "users", definido pelo @@map)
 model User {
   id           String    @id @default(cuid())
-  name         String
-  email        String    @unique
-  passwordHash String
-  role         Role      @default(EMPLOYEE)
-  department   String?   // Ex: "Dev", "QA", "Design"
-  birthday     DateTime? // Para aniversariantes do mês
-  active       Boolean   @default(true)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  // @id      → esta coluna é a chave primária da tabela
+  // @default(cuid()) → gera um ID único automaticamente (ex: "clx2abc123...")
 
+  name         String    // obrigatório, sem valor padrão
+
+  email        String    @unique
+  // @unique → não pode existir dois usuários com o mesmo email
+
+  passwordHash String    // guardamos o hash da senha, nunca a senha em texto puro
+
+  role         Role      @default(EMPLOYEE)
+  // usa o enum Role; se não informado, será EMPLOYEE por padrão
+
+  department   String?
+  // O "?" torna o campo opcional (pode ser null no banco)
+
+  birthday     DateTime? // opcional — usado para exibir aniversariantes do mês
+
+  active       Boolean   @default(true) // conta ativa por padrão
+
+  createdAt    DateTime  @default(now())
+  // @default(now()) → registra a data/hora exata de criação automaticamente
+
+  updatedAt    DateTime  @updatedAt
+  // @updatedAt → atualizado automaticamente toda vez que o registro for editado
+
+  // Relação: um usuário pode ter vários pedidos de folga
+  // Isso NÃO vira uma coluna — é apenas uma referência virtual para fazer joins
   requests     TimeOffRequest[]
 
-  @@map("users")
+  @@map("users") // nome real da tabela no banco de dados
 }
 
+// Tabela de pedidos de folga/férias (nome real: "time_off_requests")
 model TimeOffRequest {
   id          String        @id @default(cuid())
-  type        RequestType
-  startDate   DateTime
-  endDate     DateTime
-  days        Int
-  note        String?       // Observação (opcional)
+
+  type        RequestType   // FERIAS ou FOLGA (enum)
+
+  startDate   DateTime      // data de início do afastamento
+  endDate     DateTime      // data de término do afastamento
+  days        Int           // quantidade de dias
+
+  note        String?       // observação opcional do funcionário
+
   status      RequestStatus @default(PENDENTE)
+  // começa como PENDENTE e o admin muda para APROVADA ou RECUSADA
+
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
+  // Chave estrangeira: referencia qual usuário fez o pedido
   userId      String
   user        User          @relation(fields: [userId], references: [id])
+  // "fields: [userId]" → a coluna local que guarda o ID
+  // "references: [id]" → qual coluna da tabela User ela aponta
 
   @@map("time_off_requests")
 }
