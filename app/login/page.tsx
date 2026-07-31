@@ -34,7 +34,7 @@ export default function LoginPage() {
       if (response.ok) {
         const data = await response.json();
         // Redireciona conforme o papel do usuário
-        if (data.role === "admin") {
+        if (data.role === "ADMIN") {
           router.push('/dashboard');
         } else {
           router.push('/painel');
