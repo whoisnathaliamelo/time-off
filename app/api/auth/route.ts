@@ -44,6 +44,14 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: 60 * 60 * 24, // expira em 24 horas
     });
+    
+    cookieStore.set({
+  name: "timeoff_user_id",
+  value: usuario.id,   // o ID único do usuário no banco
+  httpOnly: true,
+  path: "/",
+  maxAge: 60 * 60 * 24,
+});
 
     return NextResponse.json(
       { message: "Login efetuado com sucesso!", role: usuario.role },

@@ -93,7 +93,7 @@ export default function SolicitacaoFeriasModal({
     [dataInicio, dataFim]
   );
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     if (!dataInicio || !dataFim) {
@@ -110,18 +110,40 @@ export default function SolicitacaoFeriasModal({
       return;
     }
 
-    setErro("");
-    setEnviando(true);
+setErro("");
+setEnviando(true);
 
-    // TODO: substitua por um POST real à sua API antes de chamar onEnviar
-    // await fetch("/api/solicitacoes", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ tipo, dataInicio, dataFim, dias: diasSelecionados, observacao }),
-    // });
+try {
+  // Chama a API que acabamos de criar
+  const response = await fetch("/api/auth/solicitacoes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tipo,
+      dataInicio,
+      dataFim,
+      dias:       diasSelecionados,
+      observacao,
+    }),
+  });
 
-    onEnviar({ tipo, dataInicio, dataFim, dias: diasSelecionados, observacao });
+  if (!response.ok) {
+    // Se a API retornou erro, mostra a mensagem
+    const data = await response.json();
+    setErro(data.error || "Erro ao enviar solicitação.");
     setEnviando(false);
+    return; // para aqui, não fecha o modal
+  }
+
+  // Sucesso! Avisa o componente pai (PainelPage) que deu certo
+  onEnviar({ tipo, dataInicio, dataFim, dias: diasSelecionados, observacao });
+
+} catch {
+  setErro("Erro de conexão. Tente novamente.");
+} finally {
+  setEnviando(false);
+}
+
   }
 
   // Fecha ao clicar no backdrop (área fora do dialog)
