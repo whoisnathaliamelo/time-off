@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { prisma } from "../../../../lib/prisma"
+import bcrypt from "bcryptjs";  
+
+export async function GET() {
+  try {
+    const cookieStore = await cookies();
+    const session = cookieStore.get("timeoff_session")?.value;
+
+    // Somente ADMIN pode ver todas as solicitações
+    if (session !== "ADMIN") {
+      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
+    }
+
+    // Busca todas as solicitações de todos os funcionários,
+    // incluindo os dados do usuário (nome e departamento)
+    const funcionarios = await prisma.user.findMany({
+      orderBy: { createdAt: "desc" },
+        where: {
+            active: true 
+      },
+        select: {
+            id: true,
+            name: true,
+            email: true,
+            cargo: true,
+            department: true,
+            role: true
+      }
+    });
+
+    return NextResponse.json({ funcionarios }, { status: 200 });
+
+  } catch (error) {
+    console.error("Erro ao buscar funcionarios:", error);
+    return NextResponse.json({ error: "Erro interno." }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const cookieStore = await cookies();
+    const session = cookieStore.get("timeoff_session")?.value;
+
+    if (session !== "ADMIN") {
+      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
+    }
+      const body = await request.json();
+      const { name, email, department, cargo, password } = body;
+      const hash = await bcrypt.hash(password, 10);
+      const novoFuncionario = await prisma.user.create({
+        data:{ name, email, department, cargo, passwordHash: hash
+        }
+      }) 
+      return NextResponse.json({novoFuncionario}, { status: 201 });
+    
+  } catch (error) {
+    console.error("Erro no login:", error);
+    return NextResponse.json(
+      { error: "Erro interno no servidor" },
+      { status: 500 }
+    );
+  }
+}
