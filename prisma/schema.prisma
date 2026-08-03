@@ -78,6 +78,7 @@ model User {
 
   department   String?
   // O "?" torna o campo opcional (pode ser null no banco)
+  cargo        String?
 
   birthday     DateTime? // opcional — usado para exibir aniversariantes do mês
 
