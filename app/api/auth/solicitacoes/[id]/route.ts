@@ -4,8 +4,9 @@ import { prisma } from "../../../../../lib/prisma";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const cookieStore = await cookies();
     const session = cookieStore.get("timeoff_session")?.value;
@@ -22,7 +23,7 @@ export async function PATCH(
     }
 
     const solicitacao = await prisma.timeOffRequest.update({
-      where: { id: params.id },
+      where: { id },
       data: { status },
     });
 

@@ -49,6 +49,7 @@ export default function PainelPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [modalAberto, setModalAberto] = useState(false);
+  const [eventosGantt, setEventosGantt] = useState<Evento[]>([]);
 
   // --- busca as solicitações do banco ao carregar a página ---
   async function buscarSolicitacoes() {
@@ -64,8 +65,20 @@ export default function PainelPage() {
     }
   }
 
+  // --- busca os eventos aprovados para o Gantt ---
+  async function buscarEventos() {
+    try {
+      const res = await fetch("/api/auth/eventos");
+      const data = await res.json();
+      setEventosGantt(data.eventos);
+    } catch {
+      console.error("Erro ao carregar eventos do Gantt.");
+    }
+  }
+
   useEffect(() => {
     buscarSolicitacoes();
+    buscarEventos();
   }, []);
 
   // --- chamada ao confirmar o modal ---
@@ -80,8 +93,7 @@ export default function PainelPage() {
     (s) => s.status === "Pendente"
   );
 
-  // Gantt: por enquanto array vazio (Passo 3 vai conectar ao banco)
-  const eventosGantt: Evento[] = [];
+
 
   return (
     <div className="dashboard">
