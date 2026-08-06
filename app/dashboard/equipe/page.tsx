@@ -11,7 +11,7 @@ import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-reac
 // ============================================================
 
 type Funcionario = {
-  id: number;
+  id: string;
   nome: string;
   email: string;
   cargo: string;
@@ -19,22 +19,6 @@ type Funcionario = {
   status: "Ativo" | "Férias" | "Folga";
 };
 
-// ============================================================
-// DADOS MOCKADOS — substitua por fetch() quando tiver a API
-// ============================================================
-
-const equipeMock: Funcionario[] = [
-  { id: 1, nome: "Ana Silva", email: "ana.silva@timeoff.com", cargo: "QA", departamento: "Engenharia", status: "Folga" },
-  { id: 2, nome: "Bruno Farias", email: "bruno.farias@timeoff.com", cargo: "QA", departamento: "Engenharia", status: "Ativo" },
-  { id: 3, nome: "Camila Ramos", email: "camila.ramos@timeoff.com", cargo: "Dev Backend", departamento: "Engenharia", status: "Férias" },
-  { id: 4, nome: "Daniel Costa", email: "daniel.costa@timeoff.com", cargo: "Dev Frontend", departamento: "Engenharia", status: "Ativo" },
-  { id: 5, nome: "Eduarda Lima", email: "eduarda.lima@timeoff.com", cargo: "Tech Lead", departamento: "Engenharia", status: "Ativo" },
-  { id: 6, nome: "Fernanda Lima", email: "fernanda.lima@timeoff.com", cargo: "Product Manager", departamento: "Produto", status: "Ativo" },
-  { id: 7, nome: "Gabriel Silva", email: "gabriel.silva@timeoff.com", cargo: "Designer", departamento: "Produto", status: "Ativo" },
-  { id: 8, nome: "Helena Souza", email: "helena.souza@timeoff.com", cargo: "Recrutadora", departamento: "RH", status: "Ativo" },
-  { id: 9, nome: "Igor Martins", email: "igor.martins@timeoff.com", cargo: "Dev Mobile", departamento: "Engenharia", status: "Ativo" },
-  { id: 10, nome: "Juliana Costa", email: "juliana.costa@timeoff.com", cargo: "Designer", departamento: "Produto", status: "Férias" },
-];
 
 // ============================================================
 // COMPONENTE PRINCIPAL
@@ -42,11 +26,12 @@ const equipeMock: Funcionario[] = [
 
 export default function EquipePage() {
   // ---- ESTADOS ----
-  const [funcionarios, setFuncionarios] = useState(equipeMock);
+  const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
+  const [carregando, setCarregando] = useState(true);
   const [busca, setBusca] = useState("");
 
   // Controla qual dropdown de ações está aberto (pelo id do funcionário)
-  const [menuAbertoId, setMenuAbertoId] = useState<number | null>(null);
+  const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
 
   // Controla o modal de adicionar/editar
   const [modalAberto, setModalAberto] = useState(false);
