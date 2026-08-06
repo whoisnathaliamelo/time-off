@@ -57,6 +57,11 @@ export default function EquipePage() {
     return () => document.removeEventListener("mousedown", handleClickFora);
   }, [menuAbertoId]);
 
+  // ---- BUSCAR FUNCIONÁRIOS AO CARREGAR ----
+  useEffect(() => {
+    buscarFuncionarios();
+  }, []);
+
   // ---- CÁLCULO DAS MÉTRICAS ----
   const total = funcionarios.length;
   const ativos = funcionarios.filter((f) => f.status === "Ativo").length;
@@ -89,11 +94,18 @@ export default function EquipePage() {
   }
 
   // Confirma a exclusão e remove da lista
-  function handleConfirmarExclusao() {
-    if (excluindoFunc) {
-      setFuncionarios((prev) => prev.filter((f) => f.id !== excluindoFunc.id));
-      setExcluindoFunc(null);
-    }
+  async function deleteEmployee(employeeId: string) {
+    //chamar api para deletar funcionario
+    const res = await
+    fetch(`/api/auth/equipe/${employeeId}`, {
+      method: "DELETE",
+
+    });
+    if(res.ok) {
+        setFuncionarios((prev) => prev.filter((f) => f.id !== employeeId));
+        setExcluindoFunc(null);
+      }
+    
   }
 
   // Abre o modal para ADICIONAR um novo funcionário (sem dados pré-preenchidos)
@@ -103,20 +115,58 @@ export default function EquipePage() {
   }
 
   // Salva os dados do modal (adicionar ou editar)
-  function handleSalvar(dados: Omit<Funcionario, "id">) {
+  async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string }) {
     if (editandoFunc) {
       // EDITANDO — atualiza o funcionário existente
-      setFuncionarios((prev) =>
-        prev.map((f) => (f.id === editandoFunc.id ? { ...f, ...dados } : f))
-      );
+      await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados),
+      });
+      buscarFuncionarios();
     } else {
-      // ADICIONANDO — cria um novo com id incremental
-      const novoId = Math.max(...funcionarios.map((f) => f.id), 0) + 1;
-      setFuncionarios((prev) => [...prev, { id: novoId, ...dados }]);
+      // ADICIONANDO — cria novo funcionário com senha
+      await fetch("/api/auth/equipe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: dados.nome,
+          email: dados.email,
+          password: dados.senha,
+          cargo: dados.cargo,
+          department: dados.departamento,
+        }),
+      });
+      buscarFuncionarios();
     }
     setModalAberto(false);
     setEditandoFunc(null);
   }
+
+  async function buscarFuncionarios() {
+  setCarregando(true);
+  try {
+    const res = await fetch("/api/auth/equipe");
+    const data = await res.json();
+
+    // Converte cada item do banco para o formato da UI
+    const lista = data.funcionarios.map((f: any) => ({
+      id: f.id,               // string (cuid do banco)
+      nome: f.name,           // "name" do banco → "nome" da UI
+      email: f.email,
+      cargo: f.cargo ?? "",   // ?? "" = se vier null, usa string vazia
+      departamento: f.department ?? "",  // "department" → "departamento"
+      status: "Ativo" as const,          // fixo por enquanto
+    }));
+
+    setFuncionarios(lista);
+  } catch {
+    console.error("Erro ao carregar funcionários.");
+  } finally {
+    setCarregando(false);
+  }
+}
+
 
   // ---- RENDERIZAÇÃO ----
 
@@ -272,7 +322,7 @@ export default function EquipePage() {
               </button>
               <button
                 className="btn-danger"
-                onClick={handleConfirmarExclusao}
+                onClick={() => deleteEmployee(excluindoFunc.id)}
               >
                 <Trash2 size={14} />
                 Excluir
@@ -297,11 +347,12 @@ function FuncionarioModal({
   onFechar,
 }: {
   funcionario: Funcionario | null;
-  onSalvar: (dados: Omit<Funcionario, "id">) => void;
+  onSalvar: (dados: Omit<Funcionario, "id"> & { senha?: string }) => void;
   onFechar: () => void;
 }) {
   const [nome, setNome] = useState(funcionario?.nome ?? "");
   const [email, setEmail] = useState(funcionario?.email ?? "");
+  const [senha, setSenha] = useState("");
   const [cargo, setCargo] = useState(funcionario?.cargo ?? "");
   const [departamento, setDepartamento] = useState(funcionario?.departamento ?? "");
   const [status, setStatus] = useState<Funcionario["status"]>(funcionario?.status ?? "Ativo");
@@ -310,7 +361,8 @@ function FuncionarioModal({
     e.preventDefault();
     // Validação simples — garante que os campos obrigatórios estão preenchidos
     if (!nome.trim() || !email.trim() || !cargo.trim() || !departamento.trim()) return;
-    onSalvar({ nome, email, cargo, departamento, status });
+    if (!funcionario && !senha.trim()) return;
+    onSalvar({ nome, email, cargo, departamento, status, senha });
   }
 
   return (
@@ -376,9 +428,24 @@ function FuncionarioModal({
                 value={departamento}
                 onChange={(e) => setDepartamento(e.target.value)}
                 required
-              />
+              />   
             </div>
           </div>
+
+          {!funcionario && (
+            <div className="form-group">
+              <label className="form-label" htmlFor="campo-senha">Senha inicial</label>
+              <input
+                id="campo-senha"
+                className="form-input"
+                type="password"
+                placeholder="Senha provisória"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                required
+              />
+            </div>
+          )}
 
           <div className="form-group">
             <label className="form-label" htmlFor="campo-status">Status</label>
