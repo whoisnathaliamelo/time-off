@@ -11,16 +11,11 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// ============================================================
-// DADOS MOCKADOS — substitua por fetch() quando tiver a API
-// ============================================================
-
-const metricsData = {
-  funcionariosAtivos: 48,
-  ausencias: 5,
-  qasFerias: 3,
-  devsFerias: 7,
-};
+async function fetchDashboardMetrics() {
+  const response = await fetch('/api/auth/dashboard')
+  const data = await response.json()
+  return data
+}
 
 const absenceChartData = [
   { mes: "Jan", ausencias: 4 },
@@ -83,19 +78,21 @@ const solicitacoes = [
 // COMPONENTE PRINCIPAL
 // ============================================================
 
+type DashboardMetrics = {
+  funcionariosAtivos: number;
+  funcionariosInativos: number;
+  totalFuncionarios: number;
+  ausenciasHoje: number;
+  qasInativos: number;
+  devsInativos: number;
+}
 export default function DashboardPage() {
-  // Simula atualização em tempo real das métricas a cada 30 segundos
-  // Troque o setInterval por um fetch real quando tiver a API
-  const [metrics, setMetrics] = useState(metricsData);
+  const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [requests, setRequests] = useState(solicitacoes);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      // Aqui você fará: fetch('/api/metrics').then(r => r.json()).then(setMetrics)
-      // Por enquanto, apenas mantemos os dados mockados
-    }, 30000);
-    return () => clearInterval(interval);
-  }, []);
+  fetchDashboardMetrics().then(setMetrics);
+}, []);
 
   function handleApprove(id: number) {
     setRequests((prev) => prev.filter((r) => r.id !== id));
@@ -115,25 +112,25 @@ export default function DashboardPage() {
         <MetricCard
           icon={<Users size={20} />}
           label="Funcionários Ativos"
-          value={metrics.funcionariosAtivos}
+          value={metrics?.funcionariosAtivos ?? 0}
           color="blue"
         />
         <MetricCard
           icon={<UserMinus size={20} />}
           label="Ausências Hoje"
-          value={metrics.ausencias}
+          value={metrics?.ausenciasHoje ?? 0}
           color="orange"
         />
         <MetricCard
           icon={<Umbrella size={20} />}
-          label="QAs de Férias"
-          value={metrics.qasFerias}
+          label="QAs Inativos"
+          value={metrics?.qasInativos ?? 0}
           color="purple"
         />
         <MetricCard
           icon={<Code size={20} />}
-          label="Devs de Férias"
-          value={metrics.devsFerias}
+          label="Devs Inativos"
+          value={metrics?.devsInativos ?? 0}
           color="green"
         />
       </div>

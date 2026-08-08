@@ -11,6 +11,19 @@ export async function GET() {
             active: false,
         }
     })
+    const devsInativos = await prisma.user.count({
+        where:{
+            active: false,
+            cargo: "DEV",
+            
+            }
+        })
+        const qasInativos = await prisma.user.count({
+            where:{
+                active: false,
+                cargo: "QA",
+            }
+        })
     const totalFuncionarios = await prisma.user.count()
     const hoje = new Date();
     const ausenciasHoje = await prisma.timeOffRequest.count({
@@ -20,4 +33,6 @@ export async function GET() {
             endDate: { gte: hoje },
         },
     })
-    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje })
+
+    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos })
+}
