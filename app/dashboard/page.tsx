@@ -38,11 +38,13 @@ const aniversariantes = [
   { nome: "Juliana Costa", data: "29/05", cargo: "Dev" },
 ];
 
-const folgasEFerias = [
-  { nome: "Pedro Alves", tipo: "Férias", inicio: "20/05", fim: "03/06" },
-  { nome: "Fernanda Lima", tipo: "Folga", inicio: "21/05", fim: "21/05" },
-  { nome: "Ricardo Souza", tipo: "Férias", inicio: "23/05", fim: "06/06" },
-];
+type FolgaOuFerias = {
+  id: string;
+  nome: string;
+  tipo: string;
+  inicio: string;
+  fim: string;
+}
 
 type SolicitacaoPendente = {
   id: string;
@@ -68,6 +70,25 @@ type DashboardMetrics = {
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
+  const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
+  
+  useEffect(() => {
+  fetchDashboardMetrics().then((data) => {
+    setMetrics(data);  // ← atualiza as métricas
+    setFolgasEFerias(  // ← aproveita o mesmo retorno para folgas
+      data.folgasEFeriasDoMes.map((f: any) => ({
+        id: f.id,
+        nome: f.user?.name ?? "—",
+        tipo: f.type === "FERIAS" ? "Férias" : "Folga",
+        inicio: new Date(f.startDate).toLocaleDateString("pt-BR"),
+        fim: new Date(f.endDate).toLocaleDateString("pt-BR"),
+      }))
+    );
+  });
+  fetchSolicitacoesPendentes().then(setRequests);
+}, []);
+
+
   async function fetchSolicitacoesPendentes() {
     const res = await fetch("/api/auth/solicitacoes/todas");
     const data = await res.json();
@@ -83,12 +104,6 @@ export default function DashboardPage() {
     }));
   return pendentes;
 }
-
-
-  useEffect(() => {
-    fetchDashboardMetrics().then(setMetrics)
-    fetchSolicitacoesPendentes().then(setRequests)
-}, []);
 
   function handleApprove(id: string) {
     setRequests((prev) => prev.filter((r) => r.id !== id));
@@ -202,7 +217,7 @@ export default function DashboardPage() {
           </thead>
           <tbody>
             {folgasEFerias.map((f) => (
-              <tr key={f.nome}>
+              <tr key={f.id}>
                 <td>{f.nome}</td>
                 <td>
                   <span className={`badge badge--${f.tipo === "Férias" ? "vacation" : "day-off"}`}>

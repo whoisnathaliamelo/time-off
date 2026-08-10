@@ -34,5 +34,20 @@ export async function GET() {
         },
     })
 
-    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos })
+    const agora = new Date();
+    const inicioMes = new Date(agora.getFullYear(), agora.getMonth(), 1);
+    const fimMes = new Date(agora.getFullYear(), agora.getMonth() + 1, 0, 23, 59, 59)
+    const folgasEFeriasDoMes = await prisma.timeOffRequest.findMany({
+        where: {
+            status: "APROVADA",
+            startDate: { lte: fimMes },
+            endDate: { gte: inicioMes },
+        },
+        include: {
+            user: {select: {name: true}},
+        },
+    })
+    
+
+    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes })
 }
