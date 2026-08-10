@@ -44,35 +44,14 @@ const folgasEFerias = [
   { nome: "Ricardo Souza", tipo: "Férias", inicio: "23/05", fim: "06/06" },
 ];
 
-const solicitacoes = [
-  {
-    id: 1,
-    nome: "Mariana Torres",
-    cargo: "Dev",
-    inicio: "01/06/2026",
-    fim: "14/06/2026",
-    dias: 14,
-    status: "pendente",
-  },
-  {
-    id: 2,
-    nome: "Bruno Farias",
-    cargo: "QA",
-    inicio: "10/06/2026",
-    fim: "19/06/2026",
-    dias: 10,
-    status: "pendente",
-  },
-  {
-    id: 3,
-    nome: "Camila Ramos",
-    cargo: "Dev",
-    inicio: "15/06/2026",
-    fim: "28/06/2026",
-    dias: 14,
-    status: "pendente",
-  },
-];
+type SolicitacaoPendente = {
+  id: string;
+  nome: string;
+  cargo: string;
+  inicio: string;
+  fim: string;
+  dias: number;
+}
 
 // ============================================================
 // COMPONENTE PRINCIPAL
@@ -88,17 +67,34 @@ type DashboardMetrics = {
 }
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
-  const [requests, setRequests] = useState(solicitacoes);
+  const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
+  async function fetchSolicitacoesPendentes() {
+    const res = await fetch("/api/auth/solicitacoes/todas");
+    const data = await res.json();
+    const pendentes = data.solicitacoes
+    .filter((s: any) => s.status === "PENDENTE")
+    .map((s: any) => ({
+      id: s.id,
+      nome: s.user?.name ?? "—",
+      cargo: s.user?.department ?? "—",
+      inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
+      fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
+      dias: s.days,
+    }));
+  return pendentes;
+}
+
 
   useEffect(() => {
-  fetchDashboardMetrics().then(setMetrics);
+    fetchDashboardMetrics().then(setMetrics)
+    fetchSolicitacoesPendentes().then(setRequests)
 }, []);
 
-  function handleApprove(id: number) {
+  function handleApprove(id: string) {
     setRequests((prev) => prev.filter((r) => r.id !== id));
   }
 
-  function handleReject(id: number) {
+  function handleReject(id: string) {
     setRequests((prev) => prev.filter((r) => r.id !== id));
   }
 
