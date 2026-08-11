@@ -105,12 +105,26 @@ export default function DashboardPage() {
   return pendentes;
 }
 
-  function handleApprove(id: string) {
-    setRequests((prev) => prev.filter((r) => r.id !== id));
+  async function handleApprove(id: string) {
+    await fetch(`/api/auth/solicitacoes/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        status: "APROVADA"
+      }),
+    });
+    fetchSolicitacoesPendentes().then(setRequests);
   }
 
-  function handleReject(id: string) {
-    setRequests((prev) => prev.filter((r) => r.id !== id));
+  async function handleReject(id: string) {
+    await fetch(`/api/auth/solicitacoes/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        status: "RECUSADA"
+      }),
+    });
+    fetchSolicitacoesPendentes().then(setRequests);
   }
 
   return (
