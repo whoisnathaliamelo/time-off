@@ -35,6 +35,7 @@ export async function GET() {
     })
 
     const agora = new Date();
+    const mesAtual = agora.getMonth() + 1;
     const inicioMes = new Date(agora.getFullYear(), agora.getMonth(), 1);
     const fimMes = new Date(agora.getFullYear(), agora.getMonth() + 1, 0, 23, 59, 59)
     const folgasEFeriasDoMes = await prisma.timeOffRequest.findMany({
@@ -47,7 +48,25 @@ export async function GET() {
             user: {select: {name: true}},
         },
     })
-    
+    const todosComAniversario = await prisma.user.findMany({
+        where: {
+            active: true,
+            birthday: { not: null },
+        },
+        select: {
+            name: true,
+            birthday: true,
+            cargo: true,
+        },
+    });
 
-    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes })
+    const aniversariantesDoMes = todosComAniversario
+    .filter((u) => u.birthday && u.birthday.getMonth() + 1 === mesAtual)
+    .map((u) => ({
+        nome: u.name,
+        cargo: u.cargo ?? "—",
+        data: u.birthday!.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }),
+    }));
+    
+    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes, aniversariantesDoMes })
 }
