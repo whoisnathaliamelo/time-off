@@ -32,12 +32,6 @@ const absenceChartData = [
   { mes: "Dez", ausencias: 11 },
 ];
 
-const aniversariantes = [
-  { nome: "Ana Silva", data: "21/05", cargo: "QA" },
-  { nome: "Carlos Mendes", data: "24/05", cargo: "Dev" },
-  { nome: "Juliana Costa", data: "29/05", cargo: "Dev" },
-];
-
 type FolgaOuFerias = {
   id: string;
   nome: string;
@@ -67,15 +61,28 @@ type DashboardMetrics = {
   qasInativos: number;
   devsInativos: number;
 }
+type Aniversariante = {
+  nome: string;
+  data: string;
+  cargo: string;
+}
+
+type AusenciasPorMes = {
+  mes: string;
+  ausencias: number;
+}
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
+  const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   
   useEffect(() => {
   fetchDashboardMetrics().then((data) => {
     setMetrics(data);  // ← atualiza as métricas
+    setAniversariantes(data.aniversariantesDoMes)
     setFolgasEFerias(  // ← aproveita o mesmo retorno para folgas
+      
       data.folgasEFeriasDoMes.map((f: any) => ({
         id: f.id,
         nome: f.user?.name ?? "—",
