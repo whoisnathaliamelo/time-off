@@ -67,6 +67,25 @@ export async function GET() {
         cargo: u.cargo ?? "—",
         data: u.birthday!.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }),
     }));
+    const anoAtual = agora.getFullYear();
+    const inicioAno = new Date(anoAtual, 0, 1);
+    const fimAno = new Date(anoAtual, 11, 31, 23, 59, 59);
+    const ausenciasPorMesRaw = await prisma.timeOffRequest.findMany({
+        where: {
+            status: "APROVADA",
+            startDate: { lte: fimAno },
+            endDate: { gte: inicioAno },
+        },
+        select: {
+            startDate: true,
+        } 
+    })
+    const meses = ["Jan","Fev","Mar","Abr","Mai","Jun", "Jul","Ago","Set","Out","Nov","Dez"];
+    const ausenciasPorMes = meses.map((mes, i) => ({
+        mes,
+        ausencias:
+        ausenciasPorMesRaw.filter( a => a.startDate.getMonth() === i).length,
+    }))
     
-    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes, aniversariantesDoMes })
+    return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes, aniversariantesDoMes, ausenciasPorMes })
 }
