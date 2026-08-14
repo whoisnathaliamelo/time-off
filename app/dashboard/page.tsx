@@ -17,21 +17,6 @@ async function fetchDashboardMetrics() {
   return data
 }
 
-const absenceChartData = [
-  { mes: "Jan", ausencias: 4 },
-  { mes: "Fev", ausencias: 6 },
-  { mes: "Mar", ausencias: 3 },
-  { mes: "Abr", ausencias: 8 },
-  { mes: "Mai", ausencias: 5 },
-  { mes: "Jun", ausencias: 9 },
-  { mes: "Jul", ausencias: 12 },
-  { mes: "Ago", ausencias: 7 },
-  { mes: "Set", ausencias: 4 },
-  { mes: "Out", ausencias: 6 },
-  { mes: "Nov", ausencias: 3 },
-  { mes: "Dez", ausencias: 11 },
-];
-
 type FolgaOuFerias = {
   id: string;
   nome: string;
@@ -73,15 +58,17 @@ type AusenciasPorMes = {
 }
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
+  const [ausenciasPorMes, setAusenciasPorMes] = useState<AusenciasPorMes[]>([]);
   const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   
   useEffect(() => {
   fetchDashboardMetrics().then((data) => {
-    setMetrics(data);  // ← atualiza as métricas
+    setMetrics(data);  
+    setAusenciasPorMes(data.ausenciasPorMes ?? [])
     setAniversariantes(data.aniversariantesDoMes)
-    setFolgasEFerias(  // ← aproveita o mesmo retorno para folgas
+    setFolgasEFerias(  
       
       data.folgasEFeriasDoMes.map((f: any) => ({
         id: f.id,
@@ -173,7 +160,7 @@ export default function DashboardPage() {
         <div className="card chart-card">
           <h2 className="card-title">Ausências por Mês</h2>
           <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={absenceChartData} barSize={20}>
+            <BarChart data={ausenciasPorMes} barSize={20}>
               <XAxis
                 dataKey="mes"
                 tick={{ fontSize: 12 }}
