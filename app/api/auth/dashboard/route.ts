@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 export async function GET() {
+    try {
     const funcionariosAtivos = await prisma.user.count({
         where: {
             active: true,
@@ -88,4 +89,8 @@ export async function GET() {
     }))
     
     return NextResponse.json({ funcionariosAtivos, funcionariosInativos, totalFuncionarios, ausenciasHoje, devsInativos, qasInativos, folgasEFeriasDoMes, aniversariantesDoMes, ausenciasPorMes })
+    } catch (error) {
+        console.error("Erro ao buscar métricas do Dashboard", error)
+        return NextResponse.json({ error: "Erro interno do servidor" }, { status: 500 })
+    }
 }
