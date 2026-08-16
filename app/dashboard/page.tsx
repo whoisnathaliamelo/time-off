@@ -34,10 +34,6 @@ type SolicitacaoPendente = {
   dias: number;
 }
 
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
-
 type DashboardMetrics = {
   funcionariosAtivos: number;
   funcionariosInativos: number;
@@ -64,64 +60,84 @@ export default function DashboardPage() {
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   
   async function
-  fetchSolicitacoesPendentes() {
-    const res = await fetch("/api/auth/solicitacoes/todas");
-    const data = await res.json();
-    const pendentes = data.solicitacoes
-    .filter((s: any) => s.status === "PENDENTE")
-    .map((s: any) => ({
-      id: s.id,
-      nome: s.user?.name ?? "—",
-      cargo: s.user?.department ?? "—",
-      inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
-      fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
-      dias: s.days,
-    }));
-  return pendentes;
-}
+    fetchSolicitacoesPendentes() {
+    try {
+      const res = await fetch("/api/auth/solicitacoes/todas");
+      const data = await res.json();
+      const pendentes = data.solicitacoes
+        .filter((s: any) => s.status === "PENDENTE")
+        .map((s: any) => ({
+          id: s.id,
+          nome: s.user?.name ?? "—",
+          cargo: s.user?.department ?? "—",
+          inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
+          fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
+          dias: s.days,
+        }));
+      return pendentes;
+    } catch(error) {
+      console.error("Erro ao buscar solicitações pendentes", error)
+      return []
+    }
+  }
 
   useEffect(() => {
-  fetchDashboardMetrics().then((data) => {
-    setMetrics(data);  
-    setAusenciasPorMes(data.ausenciasPorMes ?? [])
-    setAniversariantes(data.aniversariantesDoMes)
-    setFolgasEFerias(  
-      
-      data.folgasEFeriasDoMes.map((f: any) => ({
-        id: f.id,
-        nome: f.user?.name ?? "—",
-        tipo: f.type === "FERIAS" ? "Férias" : "Folga",
-        inicio: new Date(f.startDate).toLocaleDateString("pt-BR"),
-        fim: new Date(f.endDate).toLocaleDateString("pt-BR"),
-      }))
-    );
-  });
-    
-    
-  fetchSolicitacoesPendentes().then(setRequests);
+  async function carregarDados() {
+    try {
+      const data = await fetchDashboardMetrics();
+      setMetrics(data);
+      setAusenciasPorMes(data.ausenciasPorMes ?? []);
+      setAniversariantes(data.aniversariantesDoMes);
+      setFolgasEFerias(
+        data.folgasEFeriasDoMes.map((f: any) => ({
+          id: f.id,
+          nome: f.user?.name ?? "—",
+          tipo: f.type === "FERIAS" ? "Férias" : "Folga",
+          inicio: new Date(f.startDate).toLocaleDateString("pt-BR"),
+          fim: new Date(f.endDate).toLocaleDateString("pt-BR"),
+        }))
+      );
+
+      const requests = await fetchSolicitacoesPendentes();
+      setRequests(requests);
+    } catch (error) {
+      console.error("Erro ao carregar dados do dashboard", error);
+    }
+  }
+
+  carregarDados();
 }, []);
 
 
+
   async function handleApprove(id: string) {
-    await fetch(`/api/auth/solicitacoes/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        status: "APROVADA"
-      }),
-    });
-    fetchSolicitacoesPendentes().then(setRequests);
+    try {
+      await fetch(`/api/auth/solicitacoes/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: "APROVADA"
+        }),
+      });
+      fetchSolicitacoesPendentes().then(setRequests);
+    } catch(error) {
+      console.error("Erro ao aprovar solicitação", error)
+    }
   }
 
   async function handleReject(id: string) {
-    await fetch(`/api/auth/solicitacoes/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        status: "RECUSADA"
-      }),
-    });
-    fetchSolicitacoesPendentes().then(setRequests);
+    try {
+      await fetch(`/api/auth/solicitacoes/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: "RECUSADA"
+        }),
+      });
+      fetchSolicitacoesPendentes().then(setRequests);
+    }catch(error) {
+      console.error("Erro ao recusar solicitação", error)
+    }
   }
 
   return (
