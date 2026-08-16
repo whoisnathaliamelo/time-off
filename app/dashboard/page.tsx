@@ -63,6 +63,23 @@ export default function DashboardPage() {
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   
+  async function
+  fetchSolicitacoesPendentes() {
+    const res = await fetch("/api/auth/solicitacoes/todas");
+    const data = await res.json();
+    const pendentes = data.solicitacoes
+    .filter((s: any) => s.status === "PENDENTE")
+    .map((s: any) => ({
+      id: s.id,
+      nome: s.user?.name ?? "—",
+      cargo: s.user?.department ?? "—",
+      inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
+      fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
+      dias: s.days,
+    }));
+  return pendentes;
+}
+
   useEffect(() => {
   fetchDashboardMetrics().then((data) => {
     setMetrics(data);  
@@ -79,25 +96,11 @@ export default function DashboardPage() {
       }))
     );
   });
+    
+    
   fetchSolicitacoesPendentes().then(setRequests);
 }, []);
 
-
-  async function fetchSolicitacoesPendentes() {
-    const res = await fetch("/api/auth/solicitacoes/todas");
-    const data = await res.json();
-    const pendentes = data.solicitacoes
-    .filter((s: any) => s.status === "PENDENTE")
-    .map((s: any) => ({
-      id: s.id,
-      nome: s.user?.name ?? "—",
-      cargo: s.user?.department ?? "—",
-      inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
-      fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
-      dias: s.days,
-    }));
-  return pendentes;
-}
 
   async function handleApprove(id: string) {
     await fetch(`/api/auth/solicitacoes/${id}`, {
