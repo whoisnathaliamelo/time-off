@@ -95,6 +95,7 @@ export default function EquipePage() {
 
   // Confirma a exclusão e remove da lista
   async function deleteEmployee(employeeId: string) {
+    try {
     //chamar api para deletar funcionario
     const res = await
     fetch(`/api/auth/equipe/${employeeId}`, {
@@ -105,7 +106,9 @@ export default function EquipePage() {
         setFuncionarios((prev) => prev.filter((f) => f.id !== employeeId));
         setExcluindoFunc(null);
       }
-    
+  } catch (error) {
+    console.error("Erro ao deletar funcionário", error)
+  }
   }
 
   // Abre o modal para ADICIONAR um novo funcionário (sem dados pré-preenchidos)
@@ -116,6 +119,7 @@ export default function EquipePage() {
 
   // Salva os dados do modal (adicionar ou editar)
   async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string }) {
+    try {
     if (editandoFunc) {
       // EDITANDO — atualiza o funcionário existente
       await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
@@ -141,6 +145,9 @@ export default function EquipePage() {
     }
     setModalAberto(false);
     setEditandoFunc(null);
+  }catch(error) {
+    console.error("Erro ao salvar funcionário", error)
+  }
   }
 
   async function buscarFuncionarios() {
