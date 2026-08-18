@@ -74,6 +74,7 @@ export default function SolicitacoesPage() {
 
   // ---- APROVAR / RECUSAR (chama a API e recarrega a lista) ----
   async function atualizarStatus(id: string, novoStatus: "APROVADA" | "RECUSADA") {
+    try {
     const res = await fetch(`/api/auth/solicitacoes/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -83,8 +84,12 @@ export default function SolicitacoesPage() {
     if (res.ok) {
       buscarSolicitacoes(); // recarrega a lista atualizada do banco
     } else {
-      console.error("Erro ao atualizar status.");
+      console.error("Erro HTTP ao atualizar status:", res.status)
     }
+  } catch(error) {
+    console.error("Erro de rede ao atualizar status.", error)
+    
+  }
   }
 
   // ---- DADOS DERIVADOS ----
