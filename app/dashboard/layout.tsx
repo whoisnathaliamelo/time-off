@@ -35,9 +35,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router = useRouter();
 
   async function handleLogout() {
-  await fetch("/api/auth/logout", { method: "POST" });
-  router.push("/login");
-}
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+    }
+  }
 
 
   return (
