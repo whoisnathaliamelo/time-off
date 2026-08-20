@@ -9,10 +9,14 @@ export default function PainelLayout({ children }: { children: React.ReactNode }
   const { darkMode, toggleDark } = useDarkMode();
   const router = useRouter();
 
-async function handleLogout() {
-  await fetch("/api/auth/logout", { method: "POST" });
-  router.push("/login");
-}
+  async function handleLogout() {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+    }
+  }
 
   return (
     <div className="app-shell">
