@@ -37,21 +37,31 @@ export async function POST(request: Request) {
     // 4. Se chegou aqui, login e senha estão corretos!
     //    Salva o papel do usuário no cookie de sessão
     const cookieStore = await cookies();
+
+    // 1. Gera um token aleatório
+    const token = crypto.randomUUID();
+
+    // 2. Define quando expira (24 horas a partir de agora)
+    const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24);
+
+    // 3. Salva a sessão no banco
+    await prisma.session.create({
+      data: {
+        token,
+        userId: usuario.id,
+        role: usuario.role,
+        expiresAt,
+      },
+    });
+
+    // 4. Guarda só o token no cookie (não o papel!)
     cookieStore.set({
       name: "timeoff_session",
-      value: usuario.role, // "ADMIN" ou "EMPLOYEE" — vem do banco
+      value: token,
       httpOnly: true,
       path: "/",
-      maxAge: 60 * 60 * 24, // expira em 24 horas
+      maxAge: 60 * 60 * 24,
     });
-    
-    cookieStore.set({
-  name: "timeoff_user_id",
-  value: usuario.id,   // o ID único do usuário no banco
-  httpOnly: true,
-  path: "/",
-  maxAge: 60 * 60 * 24,
-});
 
     return NextResponse.json(
       { message: "Login efetuado com sucesso!", role: usuario.role },
