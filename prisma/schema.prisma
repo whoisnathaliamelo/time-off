@@ -94,6 +94,9 @@ model User {
   // Isso NÃO vira uma coluna — é apenas uma referência virtual para fazer joins
   requests     TimeOffRequest[]
 
+  // Relação: um usuário pode ter várias sessões (login)
+  sessions     Session[]
+
   @@map("users") // nome real da tabela no banco de dados
 }
 
@@ -122,4 +125,17 @@ model TimeOffRequest {
   // "references: [id]" → qual coluna da tabela User ela aponta
 
   @@map("time_off_requests")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  role      String   // "ADMIN" ou "EMPLOYEE"
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("sessions")
 }
