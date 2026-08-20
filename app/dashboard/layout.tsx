@@ -41,7 +41,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
     }
-  }
+}
 
 
   return (
