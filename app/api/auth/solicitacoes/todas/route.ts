@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getSession } from "../../../../../lib/session";
 import { prisma } from "../../../../../lib/prisma";
 
 export async function GET() {
   try {
     const cookieStore = await cookies();
-    const session = cookieStore.get("timeoff_session")?.value;
+    const token = cookieStore.get("timeoff_session")?.value;
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+    const session = await getSession(token);
 
-    // Somente ADMIN pode ver todas as solicitações
-    if (session !== "ADMIN") {
-      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
-    }
+    if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
 
     // Busca todas as solicitações de todos os funcionários,
     // incluindo os dados do usuário (nome e departamento)
