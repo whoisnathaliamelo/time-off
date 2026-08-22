@@ -2,21 +2,20 @@
 
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getSession } from "../../../../lib/session";
 import { prisma } from "../../../../lib/prisma";
 
 export async function POST(request: Request) {
   try {
     // 1. Pega os cookies para saber quem está logado
     const cookieStore = await cookies();
-    const userId = cookieStore.get("timeoff_user_id")?.value;
+    const token = cookieStore.get("timeoff_session")?.value;
 
-    // Se não tiver cookie de usuário, não está logado
-    if (!userId) {
-      return NextResponse.json(
-        { error: "Não autorizado. Faça login primeiro." },
-        { status: 401 }
-      );
-    }
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+
+    const session = await getSession(token);
+
+    if (!session) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
 
     // 2. Pega os dados enviados pelo modal
     const body = await request.json();
@@ -44,7 +43,7 @@ export async function POST(request: Request) {
         days:      dias,
         note:      observacao || null,   // observação é opcional
         status:    "PENDENTE",           // sempre começa pendente
-        userId:    userId,               // ID do funcionário logado
+        userId:    session.userId,               // ID do funcionário logado
       },
     });
 
