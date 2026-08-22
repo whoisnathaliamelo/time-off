@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getSession } from "../../../../../lib/session";
 import { prisma } from "../../../../../lib/prisma";
 
 export async function PATCH(
@@ -9,13 +10,13 @@ export async function PATCH(
   const { id } = await params;
   try {
     const cookieStore = await cookies();
-    const session = cookieStore.get("timeoff_session")?.value;
-
-    // Somente ADMIN pode aprovar/recusar
-    if (session !== "ADMIN") {
-      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
-    }
-
+    const token = cookieStore.get("timeoff_session")?.value;
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+    
+    const session = await getSession(token);
+    
+    if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
+    
     const { status } = await request.json(); // "APROVADA" ou "RECUSADA"
 
     if (!["APROVADA", "RECUSADA"].includes(status)) {
