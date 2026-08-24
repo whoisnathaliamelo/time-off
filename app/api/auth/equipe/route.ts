@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { prisma } from "../../../../lib/prisma"
-import bcrypt from "bcryptjs";  
+import { prisma } from "@/lib/prisma"
+import { getSession } from "@/lib/session";
+import bcrypt from "bcryptjs"; 
 
 export async function GET() {
   try {
     const cookieStore = await cookies();
-    const session = cookieStore.get("timeoff_session")?.value;
+    const token = cookieStore.get("timeoff_session")?.value;
 
-    // Somente ADMIN pode ver todas as solicitações
-    if (session !== "ADMIN") {
-      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
-    }
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+
+    const session = await getSession(token);
+
+    if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
 
     // Busca todas as solicitações de todos os funcionários,
     // incluindo os dados do usuário (nome e departamento)
@@ -41,11 +43,14 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const cookieStore = await cookies();
-    const session = cookieStore.get("timeoff_session")?.value;
+    const token = cookieStore.get("timeoff_session")?.value;
 
-    if (session !== "ADMIN") {
-      return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
-    }
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+
+    const session = await getSession(token);
+
+    if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
+
       const body = await request.json();
       const { name, email, department, cargo, password } = body;
       const hash = await bcrypt.hash(password, 10);
