@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getSession } from "@/lib/session";
+import { cookies } from "next/headers";
+
 export async function GET() {
     try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("timeoff_session")?.value;
+
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+
+    const session = await getSession(token);
+
+    if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
+        
     const funcionariosAtivos = await prisma.user.count({
         where: {
             active: true,
