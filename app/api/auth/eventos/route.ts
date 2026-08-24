@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { prisma } from "../../../../lib/prisma";
+import { prisma } from "@/lib/prisma";
+import { getSession } from "@/lib/session";
 
 export async function GET() {
   try {
     const cookieStore = await cookies();
-    const userId = cookieStore.get("timeoff_user_id")?.value;
+    const token = cookieStore.get("timeoff_session")?.value;
 
-    if (!userId) {
+    if (!token) return NextResponse.json({ error: "Não autorizado." }, { status: 401 })
+
+    const session = await getSession(token);
+
+    if (!session) {
       return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
     }
 
