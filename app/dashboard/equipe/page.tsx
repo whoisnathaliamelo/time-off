@@ -163,7 +163,7 @@ export default function EquipePage() {
       email: f.email,
       cargo: f.cargo ?? "",   // ?? "" = se vier null, usa string vazia
       departamento: f.department ?? "",  // "department" → "departamento"
-      status: "Ativo" as const,          // fixo por enquanto
+      status: (f.status ?? "Ativo") as Funcionario["status"],
     }));
 
     setFuncionarios(lista);

@@ -17,22 +17,39 @@ export async function GET() {
 
     // Busca todas as solicitações de todos os funcionários,
     // incluindo os dados do usuário (nome e departamento)
+    const hoje = new Date();
     const funcionarios = await prisma.user.findMany({
       orderBy: { createdAt: "desc" },
+      where: { active: true },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        cargo: true,
+        department: true,
+        role: true,
+        requests: {
         where: {
-            active: true 
+          status: "APROVADA",
+          startDate: { lte: hoje },
+          endDate:   { gte: hoje },
+        },
+          select: { type: true },
       },
-        select: {
-            id: true,
-            name: true,
-            email: true,
-            cargo: true,
-            department: true,
-            role: true
-      }
+    },
+    });
+    
+    const resultado = funcionarios.map((f) => {
+    const solAtiva = f.requests[0]; // só pode ter 1 aprovada ao mesmo tempo
+    const status = solAtiva?.type === "FERIAS"
+      ? "Férias"
+      : solAtiva?.type === "FOLGA"
+      ? "Folga"
+      : "Ativo";
+    return { ...f, status };
     });
 
-    return NextResponse.json({ funcionarios }, { status: 200 });
+    return NextResponse.json({ funcionarios: resultado }, { status: 200 });
 
   } catch (error) {
     console.error("Erro ao buscar funcionarios:", error);
