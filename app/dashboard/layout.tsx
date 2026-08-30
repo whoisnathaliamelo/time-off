@@ -1,12 +1,11 @@
 "use client";
-
+import { useState, useEffect } from "react";
 import "./dashboard.css";
 import { useDarkMode } from "../../hooks/useDarkMode";
 // Hook do Next.js para descobrir em qual URL o usuário está agora (ex: "/dashboard/equipe").
 import { usePathname, useRouter } from "next/navigation";
 // O Link substitui a tag <a> do HTML para fazer a navegação ser instantânea.
 import Link from "next/link"; 
-// Importando ícones da biblioteca lucide-react.
 import {
   LayoutDashboard,
   FileText,
@@ -33,6 +32,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const { darkMode, toggleDark } = useDarkMode();
   const router = useRouter();
+  const [nomeUsuario, setNomeUsuario] = useState("Usuário");
+
+    async function fetchUsuario() {
+      try {
+        const response = await fetch("/api/auth/me");
+        if (!response.ok) {
+          throw new Error("Erro ao buscar usuário");
+        }
+        const data = await response.json();
+        setNomeUsuario(data.name);
+      } catch (error) {
+        console.error("Erro ao buscar usuário:", error);
+      }
+    }
+      
+    useEffect(() => {
+    fetchUsuario();
+    }, []); 
 
   async function handleLogout() {
     try {
@@ -74,7 +91,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="main-area">
         {/* CABEÇALHO (Topbar) */}
         <header className="topbar">
-  <p className="topbar-greeting">Olá, Admin 👋</p>
+  <p className="topbar-greeting">Olá, {nomeUsuario} 👋</p>
   <div className="topbar-actions">
     <button className="theme-toggle" onClick={toggleDark} title="Alternar tema">
       {darkMode ? <Sun size={18} /> : <Moon size={18} />}
