@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import "../dashboard/dashboard.css";
 
 import { Moon, Sun, LogOut } from "lucide-react";
@@ -8,6 +9,24 @@ import { useDarkMode } from "../../hooks/useDarkMode";
 export default function PainelLayout({ children }: { children: React.ReactNode }) {
   const { darkMode, toggleDark } = useDarkMode();
   const router = useRouter();
+  const [nomeUsuario, setNomeUsuario] = useState("Usuário");
+
+  async function fetchUsuario() {
+    try {
+      const response = await fetch("/api/auth/me");
+
+      if (!response.ok) throw new Error("Erro ao buscar usuário")
+
+      const data = await response.json();
+      setNomeUsuario(data.name)
+    } catch (error) {
+      console.error("Erro ao buscar usuário:", error);
+    }
+  }
+
+  useEffect(() => {
+    fetchUsuario()
+  }, [])
 
   async function handleLogout() {
     try {
@@ -22,7 +41,7 @@ export default function PainelLayout({ children }: { children: React.ReactNode }
     <div className="app-shell">
       <div className="main-area">
         <header className="topbar">
-  <p className="topbar-greeting">Olá! 👋</p>
+  <p className="topbar-greeting">Olá, {nomeUsuario} 👋</p>
   <div className="topbar-actions">
     <button className="theme-toggle" onClick={toggleDark} title="Alternar tema">
       {darkMode ? <Sun size={18} /> : <Moon size={18} />}
