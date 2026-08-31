@@ -53,6 +53,7 @@ export default function SolicitacoesPage() {
   const [filtro, setFiltro] = useState<
     "todas" | "pendente" | "aprovada" | "recusada"
   >("todas");
+  const [processingId, setProcessingId] = useState<string | null>(null);
 
   // ---- BUSCAR DADOS DO BANCO ----
   async function buscarSolicitacoes() {
@@ -74,6 +75,7 @@ export default function SolicitacoesPage() {
 
   // ---- APROVAR / RECUSAR (chama a API e recarrega a lista) ----
   async function atualizarStatus(id: string, novoStatus: "APROVADA" | "RECUSADA") {
+    setProcessingId(`${id}-${novoStatus}`);
     try {
     const res = await fetch(`/api/auth/solicitacoes/${id}`, {
       method: "PATCH",
@@ -89,7 +91,9 @@ export default function SolicitacoesPage() {
   } catch(error) {
     console.error("Erro de rede ao atualizar status.", error)
     
-  }
+  } finally {
+      setProcessingId(null);
+    }
   }
 
   // ---- DADOS DERIVADOS ----
@@ -187,17 +191,20 @@ export default function SolicitacoesPage() {
                           className="btn-approve"
                           onClick={() => atualizarStatus(s.id, "APROVADA")}
                           title="Aprovar"
+                          disabled={processingId !== null}
                         >
-                          <Check size={15} />
-                          Aprovar
+                          {processingId === `${s.id}-APROVADA` ? "Aguarde..." : <><Check size={15} /> Aprovar</>}
+
+                          
                         </button>
                         <button
                           className="btn-reject"
                           onClick={() => atualizarStatus(s.id, "RECUSADA")}
                           title="Recusar"
+                          disabled={processingId !== null}
                         >
-                          <X size={15} />
-                          Recusar
+                          {processingId === `${s.id}-RECUSADA` ? "Aguarde..." : <><X size={15} /> Recusar</>}
+
                         </button>
                       </div>
                     ) : (

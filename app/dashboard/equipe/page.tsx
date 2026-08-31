@@ -43,6 +43,7 @@ export default function EquipePage() {
 
   // Referência para fechar o dropdown ao clicar fora
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [processingId, setProcessingId] = useState<string | null>(null);
 
   // ---- FECHAR DROPDOWN AO CLICAR FORA ----
   useEffect(() => {
@@ -95,6 +96,7 @@ export default function EquipePage() {
 
   // Confirma a exclusão e remove da lista
   async function deleteEmployee(employeeId: string) {
+    setProcessingId(employeeId);
     try {
     //chamar api para deletar funcionario
     const res = await
@@ -108,6 +110,8 @@ export default function EquipePage() {
       }
   } catch (error) {
     console.error("Erro ao deletar funcionário", error)
+  } finally {
+    setProcessingId(null);
   }
   }
 
@@ -284,7 +288,7 @@ export default function EquipePage() {
                           <button
                             className="dropdown-item dropdown-item--danger"
                             onClick={() => handlePedirExclusao(func)}
-                          >
+                          >    
                             <Trash2 size={14} />
                             Excluir
                           </button>
@@ -324,15 +328,16 @@ export default function EquipePage() {
               <button
                 className="btn-secondary"
                 onClick={() => setExcluindoFunc(null)}
+                disabled={processingId !== null}
               >
                 Cancelar
               </button>
               <button
                 className="btn-danger"
                 onClick={() => deleteEmployee(excluindoFunc.id)}
+                disabled={processingId !== null}
               >
-                <Trash2 size={14} />
-                Excluir
+                {processingId ? "Excluindo..." : <><Trash2 size={14} /> Excluir</>}
               </button>
             </div>
           </div>

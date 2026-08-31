@@ -58,6 +58,7 @@ export default function DashboardPage() {
   const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
+  const [processingId, setProcessingId] = useState<string | null>(null);
   
   async function
     fetchSolicitacoesPendentes() {
@@ -111,6 +112,7 @@ export default function DashboardPage() {
 
 
   async function handleApprove(id: string) {
+    setProcessingId(`${id}-approve`);
     try {
       await fetch(`/api/auth/solicitacoes/${id}`, {
         method: "PATCH",
@@ -122,10 +124,13 @@ export default function DashboardPage() {
       fetchSolicitacoesPendentes().then(setRequests);
     } catch(error) {
       console.error("Erro ao aprovar solicitação", error)
+    } finally {
+      setProcessingId(null);
     }
   }
 
   async function handleReject(id: string) {
+    setProcessingId(`${id}-reject`);
     try {
       await fetch(`/api/auth/solicitacoes/${id}`, {
         method: "PATCH",
@@ -137,6 +142,8 @@ export default function DashboardPage() {
       fetchSolicitacoesPendentes().then(setRequests);
     }catch(error) {
       console.error("Erro ao recusar solicitação", error)
+    } finally {
+      setProcessingId(null);
     }
   }
 
@@ -290,17 +297,17 @@ export default function DashboardPage() {
                         className="btn-approve"
                         onClick={() => handleApprove(r.id)}
                         title="Aprovar"
+                        disabled={processingId !== null}
                       >
-                        <Check size={15} />
-                        Aprovar
+                        {processingId === `${r.id}-approve` ? "Aguarde..." : <><Check size={15} /> Aprovar</>}
                       </button>
                       <button
                         className="btn-reject"
                         onClick={() => handleReject(r.id)}
                         title="Recusar"
+                        disabled={processingId !== null}
                       >
-                        <X size={15} />
-                        Recusar
+                        {processingId === `${r.id}-reject` ? "Aguarde..." : <><X size={15} /> Recusar</>}
                       </button>
                     </div>
                   </td>
