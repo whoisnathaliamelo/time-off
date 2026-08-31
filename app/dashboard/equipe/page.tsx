@@ -137,7 +137,12 @@ export default function EquipePage() {
         const res = await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(dados),
+          body: JSON.stringify({
+            name: dados.nome,
+            email: dados.email,
+            cargo: dados.cargo,
+            department: dados.departamento,
+            }),
         });
         if (res.ok) {
           buscarFuncionarios();
