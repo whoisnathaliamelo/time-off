@@ -5,6 +5,8 @@ import "../dashboard-content.css";
 
 import { useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
+import { Toast } from "@/components/Toast";
+
 
 // ============================================================
 // TIPO — Define a "forma" de cada solicitação vinda do banco
@@ -54,6 +56,8 @@ export default function SolicitacoesPage() {
     "todas" | "pendente" | "aprovada" | "recusada"
   >("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
+
 
   // ---- BUSCAR DADOS DO BANCO ----
   async function buscarSolicitacoes() {
@@ -84,12 +88,15 @@ export default function SolicitacoesPage() {
     });
 
     if (res.ok) {
-      buscarSolicitacoes(); // recarrega a lista atualizada do banco
+      buscarSolicitacoes();
+      setToast({ message: novoStatus === "APROVADA" ? "Solicitação aprovada!" : "Solicitação recusada.", type: "success" }) 
     } else {
       console.error("Erro HTTP ao atualizar status:", res.status)
+      setToast({ message: "Erro ao atualizar status. Tente novamente.", type: "error" })
     }
   } catch(error) {
-    console.error("Erro de rede ao atualizar status.", error)
+      console.error("Erro de rede ao atualizar status.", error)
+      setToast({ message: "Erro de conexão. Tente novamente.", type: "error" })
     
   } finally {
       setProcessingId(null);
@@ -212,11 +219,19 @@ export default function SolicitacoesPage() {
                     )}
                   </td>
                 </tr>
+                
               ))}
             </tbody>
-          </table>
+              </table>
         )}
       </div>
+      {toast && (
+                  <Toast
+                      message={toast.message}
+                      type={toast.type}
+                      onClose={() => setToast(null)}
+                  />
+              )}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import "./dashboard-content.css";
 import { useState, useEffect } from "react";
 import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
+import { Toast } from "@/components/Toast";
 import {
   BarChart,
   Bar,
@@ -59,6 +60,8 @@ export default function DashboardPage() {
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
+
   
   async function
     fetchSolicitacoesPendentes() {
@@ -109,21 +112,23 @@ export default function DashboardPage() {
   carregarDados();
 }, []);
 
-
-
   async function handleApprove(id: string) {
     setProcessingId(`${id}-approve`);
     try {
-      await fetch(`/api/auth/solicitacoes/${id}`, {
+      const res = await fetch(`/api/auth/solicitacoes/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: "APROVADA"
-        }),
+        body: JSON.stringify({ status: "APROVADA" }),
       });
-      fetchSolicitacoesPendentes().then(setRequests);
+      if (res.ok) {
+        fetchSolicitacoesPendentes().then(setRequests);
+        setToast({ message: "Solicitação aprovada!", type: "success" })
+      } else {
+        setToast({ message: "Erro ao aprovar. Tente novamente.", type: "error" })
+      }
     } catch(error) {
       console.error("Erro ao aprovar solicitação", error)
+      setToast({ message: "Erro de conexão. Tente novamente.", type: "error" })
     } finally {
       setProcessingId(null);
     }
@@ -132,20 +137,24 @@ export default function DashboardPage() {
   async function handleReject(id: string) {
     setProcessingId(`${id}-reject`);
     try {
-      await fetch(`/api/auth/solicitacoes/${id}`, {
+      const res = await fetch(`/api/auth/solicitacoes/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: "RECUSADA"
-        }),
+        body: JSON.stringify({ status: "RECUSADA" }),
       });
-      fetchSolicitacoesPendentes().then(setRequests);
-    }catch(error) {
+      if (res.ok) {
+        fetchSolicitacoesPendentes().then(setRequests);
+        setToast({ message: "Solicitação recusada.", type: "success" })
+      } else {
+        setToast({ message: "Erro ao recusar. Tente novamente.", type: "error" })
+      }
+    } catch(error) {
       console.error("Erro ao recusar solicitação", error)
+      setToast({ message: "Erro de conexão. Tente novamente.", type: "error" })
     } finally {
-      setProcessingId(null);
-    }
+    setProcessingId(null);
   }
+}
 
   return (
     <div className="dashboard">
@@ -317,6 +326,13 @@ export default function DashboardPage() {
           </table>
         )}
       </div>
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }

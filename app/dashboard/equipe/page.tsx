@@ -5,6 +5,8 @@ import "../dashboard-content.css";
 
 import { useState, useRef, useEffect } from "react";
 import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
+import { Toast } from "@/components/Toast";
+
 
 // ============================================================
 // TIPOS
@@ -44,6 +46,8 @@ export default function EquipePage() {
   // Referência para fechar o dropdown ao clicar fora
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
+
 
   // ---- FECHAR DROPDOWN AO CLICAR FORA ----
   useEffect(() => {
@@ -107,9 +111,13 @@ export default function EquipePage() {
     if(res.ok) {
         setFuncionarios((prev) => prev.filter((f) => f.id !== employeeId));
         setExcluindoFunc(null);
+        setToast({ message: "Funcionário removido com sucesso!", type: "success" })
+      } else {
+        setToast({ message: "Erro ao remover funcionário. Tente novamente.", type: "error" })
       }
   } catch (error) {
-    console.error("Erro ao deletar funcionário", error)
+    console.error("Erro ao remover funcionário", error)
+    setToast({ message: "Erro de conexão. Tente novamente.", type: "error" })
   } finally {
     setProcessingId(null);
   }
@@ -124,34 +132,45 @@ export default function EquipePage() {
   // Salva os dados do modal (adicionar ou editar)
   async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string }) {
     try {
-    if (editandoFunc) {
-      // EDITANDO — atualiza o funcionário existente
-      await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados),
-      });
-      buscarFuncionarios();
-    } else {
-      // ADICIONANDO — cria novo funcionário com senha
-      await fetch("/api/auth/equipe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: dados.nome,
-          email: dados.email,
-          password: dados.senha,
-          cargo: dados.cargo,
-          department: dados.departamento,
-        }),
-      });
-      buscarFuncionarios();
+      if (editandoFunc) {
+        // EDITANDO — atualiza o funcionário existente
+        const res = await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dados),
+        });
+        if (res.ok) {
+          buscarFuncionarios();
+          setToast({ message: "Funcionário atualizado com sucesso!", type: "success" })
+        } else {
+          setToast({ message: "Erro ao atualizar funcionário. Tente novamente.", type: "error" })
+        }
+      } else {
+        // ADICIONANDO — cria novo funcionário com senha
+        const res = await fetch("/api/auth/equipe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: dados.nome,
+            email: dados.email,
+            password: dados.senha,
+            cargo: dados.cargo,
+            department: dados.departamento,
+          }),
+        });
+        if (res.ok) {
+          buscarFuncionarios();
+          setToast({ message: "Funcionário adicionado com sucesso!", type: "success" })
+        } else {
+          setToast({ message: "Erro ao adicionar funcionário. Tente novamente.", type: "error" })
+        }
+      }
+      setModalAberto(false);
+      setEditandoFunc(null);
+    } catch(error) {
+      console.error("Erro ao salvar funcionário", error)
+      setToast({ message: "Erro de conexão. Tente novamente.", type: "error" })
     }
-    setModalAberto(false);
-    setEditandoFunc(null);
-  }catch(error) {
-    console.error("Erro ao salvar funcionário", error)
-  }
   }
 
   async function buscarFuncionarios() {
@@ -342,6 +361,13 @@ export default function EquipePage() {
             </div>
           </div>
         </div>
+      )}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
       )}
     </div>
   );
