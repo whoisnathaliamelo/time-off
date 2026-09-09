@@ -3,6 +3,8 @@ import "./dashboard-content.css";
 import { useState, useEffect } from "react";
 import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
+import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
+
 import {
   BarChart,
   Bar,
@@ -54,16 +56,6 @@ type AusenciasPorMes = {
   ausencias: number;
 }
 
-type SocilitacoesAPI = {
-  id: string;
-  status: string;
-  type: string;
-  startDate: string;
-  endDate: string;
-  days: number;
-  user?: {name?: string, department?: string}
-}
-
 type FolgasFeriasAPI = {
   id: string;
   type: string;
@@ -89,15 +81,8 @@ export default function DashboardPage() {
       const res = await fetch("/api/auth/solicitacoes/todas");
       const data = await res.json();
       const pendentes = data.solicitacoes
-        .filter((s: SocilitacoesAPI) => s.status === "PENDENTE")
-        .map((s: SocilitacoesAPI) => ({
-          id: s.id,
-          nome: s.user?.name ?? "—",
-          cargo: s.user?.department ?? "—",
-          inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
-          fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
-          dias: s.days,
-        }));
+        .filter((s: SolicitacaoAPI) => s.status === "PENDENTE")
+        .map(formatarSolicitacaoParaUI);
       return pendentes;
     } catch(error) {
       console.error("Erro ao buscar solicitações pendentes", error)

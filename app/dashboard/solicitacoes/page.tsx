@@ -4,6 +4,7 @@ import "./solicitacoes.css";
 import "../dashboard-content.css";
 
 import { useEffect, useState } from "react";
+import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 
@@ -22,36 +23,6 @@ type Solicitacao = {
   dias: number;
   status: "pendente" | "aprovada" | "recusada";
 };
-
-type SolicitacoesAPI = {
-  id: string;
-  status: string;
-  type: string;
-  startDate: string;
-  endDate: string;
-  days: number;
-  user?: {name?: string, department?: string}
-}
-
-// Converte do formato do banco para o formato do componente
-function formatarSolicitacao(s: SolicitacoesAPI): Solicitacao {
-  return {
-    id: s.id,
-    nome: s.user?.name ?? "—",
-    cargo: s.user?.department ?? "—",
-    tipo: s.type === "FERIAS" ? "Férias" : "Folga",
-    inicio: new Date(s.startDate).toLocaleDateString("pt-BR"),
-    fim: new Date(s.endDate).toLocaleDateString("pt-BR"),
-    dias: s.days,
-    status:
-      s.status === "PENDENTE"
-        ? "pendente"
-        : s.status === "APROVADA"
-        ? "aprovada"
-        : "recusada",
-  };
-}
-
 
 // ============================================================
 // COMPONENTE PRINCIPAL
@@ -75,7 +46,7 @@ export default function SolicitacoesPage() {
     try {
       const res = await fetch("/api/auth/solicitacoes/todas");
       const data = await res.json();
-      setSolicitacoes(data.solicitacoes.map(formatarSolicitacao));
+      setSolicitacoes(data.solicitacoes.map(formatarSolicitacaoParaUI));
     } catch {
       console.error("Erro ao carregar solicitações.");
     } finally {
