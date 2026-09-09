@@ -18,7 +18,7 @@ export async function PATCH(
 
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
 
-    const { name, email, department, cargo } = await request.json(); // "APROVADA" ou "RECUSADA"
+    const { name, email, department, cargo } = await request.json(); 
 
     const funcionario = await prisma.user.update({
       where: { id },
