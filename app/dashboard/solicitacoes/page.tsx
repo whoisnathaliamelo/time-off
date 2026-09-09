@@ -23,9 +23,18 @@ type Solicitacao = {
   status: "pendente" | "aprovada" | "recusada";
 };
 
+type SolicitacoesAPI = {
+  id: string;
+  status: string;
+  type: string;
+  startDate: string;
+  endDate: string;
+  days: number;
+  user?: {name?: string, department?: string}
+}
+
 // Converte do formato do banco para o formato do componente
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function formatarSolicitacao(s: any): Solicitacao {
+function formatarSolicitacao(s: SolicitacoesAPI): Solicitacao {
   return {
     id: s.id,
     nome: s.user?.name ?? "—",
