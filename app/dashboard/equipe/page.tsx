@@ -47,7 +47,11 @@ export default function EquipePage() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
-
+  
+  // Paginação
+  const [pagina, setPagina] = useState(1);
+  const itensPorPagina = 10;
+  
 
   // ---- FECHAR DROPDOWN AO CLICAR FORA ----
   useEffect(() => {
@@ -82,6 +86,12 @@ export default function EquipePage() {
       f.departamento.toLowerCase().includes(termo)
     );
   });
+
+  const totalPaginas = Math.ceil(funcionariosFiltrados.length / itensPorPagina);
+  const funcionariosPaginados = funcionariosFiltrados.slice(
+    (pagina - 1) * itensPorPagina,
+    pagina * itensPorPagina
+  );
 
   // ---- FUNÇÕES DE AÇÃO ----
 
@@ -247,7 +257,7 @@ export default function EquipePage() {
               className="search-input"
               placeholder="Buscar por nome, cargo ou departamento..."
               value={busca}
-              onChange={(e) => setBusca(e.target.value)}
+              onChange={(e) => { setBusca(e.target.value); setPagina(1); }}
             />
           </div>
         </div>
@@ -267,7 +277,7 @@ export default function EquipePage() {
               </tr>
             </thead>
             <tbody>
-              {funcionariosFiltrados.map((func) => (
+              {funcionariosPaginados.map((func) => (
                 <tr key={func.id}>
                   {/* Coluna com Avatar + Nome + Email */}
                   <td>
@@ -323,7 +333,28 @@ export default function EquipePage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+        )}
+        {totalPaginas > 1 && (
+            <div className="pagination">
+                <button
+                className="pagination-btn"
+                onClick={() => setPagina((p) => p - 1)}
+                disabled={pagina === 1}
+                >
+                ← Anterior
+                </button>
+                <span className="pagination-info">
+                    Página {pagina} de {totalPaginas}
+                </span>
+                <button
+                    className="pagination-btn"
+                    onClick={() => setPagina((p) => p + 1)}
+                    disabled={pagina === totalPaginas}
+                >
+                    Próxima →
+                </button>
+            </div>
         )}
       </div>
 

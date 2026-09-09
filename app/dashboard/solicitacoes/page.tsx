@@ -57,7 +57,8 @@ export default function SolicitacoesPage() {
   >("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
-
+  const [pagina, setPagina] = useState(1);
+  const itensPorPagina = 10;
 
   // ---- BUSCAR DADOS DO BANCO ----
   async function buscarSolicitacoes() {
@@ -112,6 +113,12 @@ export default function SolicitacoesPage() {
   const pendentes = solicitacoes.filter((s) => s.status === "pendente").length;
   const aprovadas = solicitacoes.filter((s) => s.status === "aprovada").length;
   const recusadas = solicitacoes.filter((s) => s.status === "recusada").length;
+  const totalPaginas = Math.ceil(solicitacoesFiltradas.length / itensPorPagina);
+
+  const solicitacoesPaginadas = solicitacoesFiltradas.slice(
+    (pagina - 1) * itensPorPagina,
+    pagina * itensPorPagina
+  );
 
   // ---- RENDERIZAÇÃO ----
   return (
@@ -140,7 +147,7 @@ export default function SolicitacoesPage() {
           <button
             key={f}
             className={`filter-tab ${filtro === f ? "filter-tab--active" : ""}`}
-            onClick={() => setFiltro(f)}
+            onClick={() => {setFiltro(f); setPagina(1)}}
           >
             {f === "todas"
               ? "Todas"
@@ -170,7 +177,7 @@ export default function SolicitacoesPage() {
               </tr>
             </thead>
             <tbody>
-              {solicitacoesFiltradas.map((s) => (
+              {solicitacoesPaginadas.map((s) => (
                 <tr key={s.id}>
                   <td>{s.nome}</td>
                   <td>{s.cargo}</td>
@@ -224,14 +231,37 @@ export default function SolicitacoesPage() {
             </tbody>
               </table>
         )}
+
+        {totalPaginas > 1 && (
+          <div className="pagination">
+            <button
+              className="pagination-btn"
+              onClick={() => setPagina((p) => p - 1)}
+              disabled={pagina === 1}
+            >
+              ← Anterior
+            </button>
+            <span className="pagination-info">
+              Página {pagina} de {totalPaginas}
+            </span>
+            <button
+              className="pagination-btn"
+              onClick={() => setPagina((p) => p + 1)}
+              disabled={pagina === totalPaginas}
+            >
+              Próxima →
+            </button>
+          </div>
+        )}
       </div>
+
       {toast && (
-                  <Toast
-                      message={toast.message}
-                      type={toast.type}
-                      onClose={() => setToast(null)}
-                  />
-              )}
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }
