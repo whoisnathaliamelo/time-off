@@ -14,12 +14,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-async function fetchDashboardMetrics() {
-  const response = await fetch('/api/auth/dashboard')
-  const data = await response.json()
-  return data
-}
-
 type FolgaOuFerias = {
   id: string;
   nome: string;
@@ -69,11 +63,17 @@ export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [ausenciasPorMes, setAusenciasPorMes] = useState<AusenciasPorMes[]>([]);
   const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
+
   const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
   const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
 
+  async function fetchDashboardMetrics() {
+  const response = await fetch('/api/auth/dashboard')
+  const data = await response.json()
+  return data
+}
   
   async function
     fetchSolicitacoesPendentes() {
