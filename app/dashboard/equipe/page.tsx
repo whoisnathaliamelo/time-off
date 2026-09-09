@@ -21,6 +21,14 @@ type Funcionario = {
   status: "Ativo" | "Férias" | "Folga";
 };
 
+type FuncionarioAPI = {
+  id: string;
+  name: string;
+  email: string;
+  cargo: string | null;
+  department: string | null;
+  status: string;
+};
 
 // ============================================================
 // COMPONENTE PRINCIPAL
@@ -195,7 +203,7 @@ export default function EquipePage() {
     const data = await res.json();
 
     // Converte cada item do banco para o formato da UI
-    const lista = data.funcionarios.map((f: any) => ({
+    const lista = data.funcionarios.map((f: FuncionarioAPI) => ({
       id: f.id,               // string (cuid do banco)
       nome: f.name,           // "name" do banco → "nome" da UI
       email: f.email,
