@@ -400,6 +400,15 @@ function FuncionarioModal({
   const [departamento, setDepartamento] = useState(funcionario?.departamento ?? "");
   const [status, setStatus] = useState<Funcionario["status"]>(funcionario?.status ?? "Ativo");
 
+  useEffect(() => {
+    setNome(funcionario?.nome ?? "")
+    setEmail(funcionario?.email ?? "")
+    setSenha("")
+    setCargo(funcionario?.cargo ?? "")
+    setDepartamento(funcionario?.departamento ?? "")
+    setStatus(funcionario?.status ?? "Ativo")
+  }, [funcionario])
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     // Validação simples — garante que os campos obrigatórios estão preenchidos
