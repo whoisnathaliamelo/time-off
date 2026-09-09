@@ -21,9 +21,18 @@ type Solicitacao = {
   enviadaEm: string;
 };
 
+type SolicitacaoAPI = {
+  id: string;
+  status: string;
+  type: string;
+  startDate: string;
+  endDate: string;
+  days: number;
+  createdAt: string;
+};
+
 // Converte o formato que vem do banco para o formato que o componente usa
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function formatarSolicitacao(s: any): Solicitacao {
+function formatarSolicitacao(s: SolicitacaoAPI): Solicitacao {
   return {
     id: s.id,
     tipo: s.type === "FERIAS" ? "Férias" : "Folga",
