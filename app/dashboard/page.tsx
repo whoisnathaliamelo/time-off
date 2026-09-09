@@ -53,6 +53,26 @@ type AusenciasPorMes = {
   mes: string;
   ausencias: number;
 }
+
+type SocilitacoesAPI = {
+  id: string;
+  status: string;
+  type: string;
+  startDate: string;
+  endDate: string;
+  days: number;
+  user?: {name?: string, department?: string}
+}
+
+type FolgasFeriasAPI = {
+  id: string;
+  type: string;
+  startDate: string;
+  endDate: string;
+  user?: {name?: string, department?: string}
+}
+
+
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [ausenciasPorMes, setAusenciasPorMes] = useState<AusenciasPorMes[]>([]);
@@ -69,8 +89,8 @@ export default function DashboardPage() {
       const res = await fetch("/api/auth/solicitacoes/todas");
       const data = await res.json();
       const pendentes = data.solicitacoes
-        .filter((s: any) => s.status === "PENDENTE")
-        .map((s: any) => ({
+        .filter((s: SocilitacoesAPI) => s.status === "PENDENTE")
+        .map((s: SocilitacoesAPI) => ({
           id: s.id,
           nome: s.user?.name ?? "—",
           cargo: s.user?.department ?? "—",
@@ -93,7 +113,7 @@ export default function DashboardPage() {
       setAusenciasPorMes(data.ausenciasPorMes ?? []);
       setAniversariantes(data.aniversariantesDoMes);
       setFolgasEFerias(
-        data.folgasEFeriasDoMes.map((f: any) => ({
+        data.folgasEFeriasDoMes.map((f: FolgasFeriasAPI) => ({
           id: f.id,
           nome: f.user?.name ?? "—",
           tipo: f.type === "FERIAS" ? "Férias" : "Folga",
