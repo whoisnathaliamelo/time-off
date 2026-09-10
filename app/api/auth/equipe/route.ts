@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma"
+import { Prisma } from "@/app/generated/prisma/client"
 import { getSession } from "@/lib/session";
 import bcrypt from "bcryptjs"; 
 
@@ -83,7 +84,13 @@ export async function POST(request: Request) {
       return NextResponse.json({novoFuncionario}, { status: 201 });
     
   } catch (error) {
-    console.error("Erro no login:", error);
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002"){
+      return NextResponse.json(
+        { error: "Email ja cadastrado." },
+        { status: 409 }
+      );
+    } 
+    console.error("Erro ao adicionar funcionario:", error);
     return NextResponse.json(
       { error: "Erro interno no servidor" },
       { status: 500 }
