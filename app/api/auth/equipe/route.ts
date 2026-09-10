@@ -68,10 +68,15 @@ export async function POST(request: Request) {
 
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
 
-      const body = await request.json();
-      const { name, email, department, cargo, password } = body;
-      const hash = await bcrypt.hash(password, 10);
-      const novoFuncionario = await prisma.user.create({
+    const body = await request.json();
+    const { name, email, department, cargo, password } = body;
+    
+    if (!name?.trim() || !email?.trim() || !department?.trim() || !cargo?.trim() || !password?.trim()) {
+      return NextResponse.json({ error: "Dados incompletos." }, { status: 400 })
+    }
+  
+    const hash = await bcrypt.hash(password, 10);
+    const novoFuncionario = await prisma.user.create({
         data:{ name, email, department, cargo, passwordHash: hash
         }
       }) 
