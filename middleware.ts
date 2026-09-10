@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // O valor do cookie agora é o papel: "ADMIN" ou "EMPLOYEE"
-  const role = sessionCookie?.value
+  const role = request.cookies.get('timeoff_role')?.value
 
   // ---- Rotas protegidas: sem cookie → login ----
   if ((pathname.startsWith("/dashboard") || pathname.startsWith("/painel")) && !sessionCookie) {

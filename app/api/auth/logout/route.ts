@@ -14,6 +14,7 @@ export async function POST() {
 
     // Deleta os cookies
     cookieStore.delete("timeoff_session");
+    cookieStore.delete("timeoff_role");
 
     return NextResponse.json(
       { message: "Logout efetuado com sucesso." },

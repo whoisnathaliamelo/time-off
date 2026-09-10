@@ -54,14 +54,22 @@ export async function POST(request: Request) {
       },
     });
 
-    // 4. Guarda só o token no cookie (não o papel!)
     cookieStore.set({
       name: "timeoff_session",
-      value: token,
+      value: token,       
       httpOnly: true,
       path: "/",
       maxAge: 60 * 60 * 24,
     });
+
+    cookieStore.set({
+      name: "timeoff_role",
+      value: usuario.role, 
+      httpOnly: false,
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
+
 
     return NextResponse.json(
       { message: "Login efetuado com sucesso!", role: usuario.role },
