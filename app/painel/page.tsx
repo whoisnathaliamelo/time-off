@@ -66,7 +66,7 @@ export default function PainelPage() {
     try {
       const res = await fetch("/api/auth/solicitacoes/minhas");
       const data = await res.json();
-      setSolicitacoes(data.solicitacoes.map(formatarSolicitacao));
+      setSolicitacoes((data.solicitacoes ?? []).map(formatarSolicitacao));
     } catch {
       console.error("Erro ao carregar solicitações.");
     } finally {
