@@ -27,8 +27,8 @@ export async function GET() {
       orderBy: { startDate: "asc" },
     });
 
-    const eventos = requests.map((r, i) => ({
-      id: i + 1,
+    const eventos = requests.map((r) => ({
+      id: r.id,
       nome: r.user.name,
       departamento: r.user.department ?? "Sem departamento",
       tipo: r.type === "FERIAS" ? "Férias" : "Folga",
