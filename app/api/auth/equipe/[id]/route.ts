@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/app/generated/prisma/client"
 import { getSession } from "@/lib/session";
 
 export async function PATCH(
@@ -28,6 +29,12 @@ export async function PATCH(
     return NextResponse.json({ funcionario }, { status: 200 });
 
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        return NextResponse.json(
+            { error: "Este email já está cadastrado." },
+            { status: 400 }
+        );
+    }
     console.error("Erro ao atualizar funcionario:", error);
     return NextResponse.json({ error: "Erro interno." }, { status: 500 });
   }
