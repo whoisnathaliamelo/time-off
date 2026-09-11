@@ -21,6 +21,8 @@ export async function PATCH(
 
     const { name, email, department, cargo } = await request.json(); 
 
+    if (!name?.trim() || !email?.trim() || !department?.trim() || !cargo?.trim()) return NextResponse.json({ error: "Todos os campos são obrigatórios." }, { status: 400 })
+
     const funcionario = await prisma.user.update({
       where: { id },
       data: { name, email, department, cargo },
