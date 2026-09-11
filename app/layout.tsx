@@ -29,7 +29,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Script bloqueante: aplica o tema ANTES da hidratação para evitar flash */}
         <script
           dangerouslySetInnerHTML={{
             __html: `

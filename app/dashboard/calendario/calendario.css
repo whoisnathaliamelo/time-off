@@ -1,9 +1,3 @@
-/* ============================================================
-   Gantt Calendar — classes gantt-*
-   Compartilhado com painel/calendario via import
-   ============================================================ */
-
-/* ---- Título da página ---- */
 .page-title {
   font-size: 1.4rem;
   font-weight: 700;
@@ -11,13 +5,10 @@
   margin: 0 0 20px 0;
 }
 
-/* ---- Card container ---- */
 .gantt-card {
   padding: 20px 24px;
   overflow: hidden;
 }
-
-/* ---- Controles (filtro + navegação) ---- */
 .gantt-controls {
   display: flex;
   align-items: center;
@@ -51,7 +42,6 @@
   gap: 12px;
 }
 
-/* Botões de seta — reutiliza .calendar-nav-btn de dashboard-content.css */
 .calendar-nav-btn {
   display: flex;
   align-items: center;
@@ -78,14 +68,12 @@
   text-align: center;
 }
 
-/* ---- Wrapper de scroll horizontal ---- */
 .gantt-scroll-wrapper {
   overflow-x: auto;
   margin: 0 -4px;
   padding: 0 4px;
 }
 
-/* ---- Tabela do Gantt ---- */
 .gantt-table {
   min-width: 640px;
   border: 1px solid var(--border);
@@ -94,7 +82,6 @@
   margin-bottom: 16px;
 }
 
-/* ---- Linha base ---- */
 .gantt-row {
   display: flex;
   align-items: stretch;
@@ -104,12 +91,9 @@
   border-bottom: none;
 }
 
-/* ---- Linha de cabeçalho ---- */
 .gantt-row--header {
   background-color: var(--bg-page);
 }
-
-/* ---- Célula de rótulo (coluna esquerda) ---- */
 .gantt-label-cell {
   width: 200px;
   flex-shrink: 0;
@@ -128,7 +112,6 @@
   color: var(--text-muted);
 }
 
-/* ---- Célula de trilha (coluna direita, onde ficam as barras) ---- */
 .gantt-track-cell {
   flex: 1;
   position: relative;
@@ -139,7 +122,6 @@
   height: 36px;
 }
 
-/* ---- Números dos dias no cabeçalho ---- */
 .gantt-day-header {
   position: absolute;
   top: 0;
@@ -162,7 +144,6 @@
   color: var(--accent);
 }
 
-/* ---- Colunas de fundo (fim de semana e hoje) ---- */
 .gantt-col-weekend {
   position: absolute;
   top: 0;
@@ -181,7 +162,6 @@
   pointer-events: none;
 }
 
-/* ---- Avatar da pessoa ---- */
 .gantt-avatar {
   width: 32px;
   height: 32px;
@@ -218,8 +198,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* ---- Barras de evento ---- */
 .gantt-bar {
   position: absolute;
   top: 50%;
@@ -271,7 +249,6 @@
   color: #0f2b1a;
 }
 
-/* ---- Estado vazio ---- */
 .gantt-empty {
   padding: 32px;
   text-align: center;
@@ -280,7 +257,6 @@
   margin: 0;
 }
 
-/* ---- Legenda ---- */
 .calendar-legend {
   display: flex;
   align-items: center;

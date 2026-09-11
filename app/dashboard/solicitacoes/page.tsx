@@ -1,35 +1,24 @@
 "use client";
-
 import "./solicitacoes.css";
 import "../dashboard-content.css";
-
 import { useEffect, useState } from "react";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 
-
-// ============================================================
-// TIPO — Define a "forma" de cada solicitação vinda do banco
-// ============================================================
-
 type Solicitacao = {
-  id: string;             // ID do banco (string, não number)
+  id: string;             
   nome: string;
   cargo: string;
   tipo: "Férias" | "Folga";
-  inicio: string;         // "DD/MM/YYYY"
-  fim: string;            // "DD/MM/YYYY"
+  inicio: string;         
+  fim: string;           
   dias: number;
   status: "pendente" | "aprovada" | "recusada";
 };
 
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
 
 export default function SolicitacoesPage() {
-  // ---- ESTADOS ----
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [filtro, setFiltro] = useState<
@@ -40,8 +29,7 @@ export default function SolicitacoesPage() {
   const [pagina, setPagina] = useState(1);
   const itensPorPagina = 10;
 
-  // ---- BUSCAR DADOS DO BANCO ----
-  async function buscarSolicitacoes() {
+    async function buscarSolicitacoes() {
     setCarregando(true);
     try {
       const res = await fetch("/api/auth/solicitacoes/todas");
@@ -58,7 +46,7 @@ export default function SolicitacoesPage() {
     buscarSolicitacoes();
   }, []);
 
-  // ---- APROVAR / RECUSAR (chama a API e recarrega a lista) ----
+  
   async function atualizarStatus(id: string, novoStatus: "APROVADA" | "RECUSADA") {
     setProcessingId(`${id}-${novoStatus}`);
     try {
@@ -84,7 +72,7 @@ export default function SolicitacoesPage() {
     }
   }
 
-  // ---- DADOS DERIVADOS ----
+  
   const solicitacoesFiltradas =
     filtro === "todas"
       ? solicitacoes
@@ -100,12 +88,11 @@ export default function SolicitacoesPage() {
     pagina * itensPorPagina
   );
 
-  // ---- RENDERIZAÇÃO ----
+  
   return (
     <div>
       <h1 className="page-title">Solicitações de Férias</h1>
 
-      {/* Cards de resumo */}
       <div className="summary-grid">
         <div className="card summary-card summary-card--pending">
           <p className="summary-value">{pendentes}</p>
@@ -121,7 +108,6 @@ export default function SolicitacoesPage() {
         </div>
       </div>
 
-      {/* Abas de filtro */}
       <div className="filter-tabs">
         {(["todas", "pendente", "aprovada", "recusada"] as const).map((f) => (
           <button
@@ -135,8 +121,6 @@ export default function SolicitacoesPage() {
           </button>
         ))}
       </div>
-
-      {/* Tabela */}
       <div className="card">
         {carregando ? (
           <p className="empty-state">Carregando...</p>

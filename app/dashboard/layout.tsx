@@ -2,9 +2,7 @@
 import { useState, useEffect } from "react";
 import "./dashboard.css";
 import { useDarkMode } from "../../hooks/useDarkMode";
-// Hook do Next.js para descobrir em qual URL o usuário está agora (ex: "/dashboard/equipe").
 import { usePathname, useRouter } from "next/navigation";
-// O Link substitui a tag <a> do HTML para fazer a navegação ser instantânea.
 import Link from "next/link"; 
 import {
   LayoutDashboard,
@@ -17,8 +15,6 @@ import {
   LogOut, 
 } from "lucide-react";
 
-// Criamos uma lista (array) com as informações do nosso menu.
-// Isso evita repetição de código no HTML lá embaixo.
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/solicitacoes", label: "Solicitações", icon: FileText },
@@ -26,8 +22,6 @@ const navItems = [
   { href: "/dashboard/equipe", label: "Equipe", icon: Users },
 ];
 
-// O Layout recebe uma propriedade especial chamada "children" (filhos).
-// O "children" é a página específica que o usuário quer ver no momento.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { darkMode, toggleDark } = useDarkMode();
@@ -71,13 +65,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
 
         <nav className="sidebar-nav">
-          {/* O ".map" percorre nossa lista "navItems" e cria um Link para cada item */}
           {navItems.map(({ href, label, icon: Icon }) => (
             <Link
-              key={href} // O React exige uma chave única para itens gerados em lista
+              key={href} 
               href={href}
-              // Aqui tem um truque: Se a URL atual (pathname) for igual ao link (href), 
-              // ele adiciona a classe CSS "nav-item--active" para deixar o botão aceso.
               className={`nav-item ${pathname === href ? "nav-item--active" : ""}`}
             >
               <Icon size={18} />
@@ -87,9 +78,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
       </aside>
 
-      {/* ÁREA PRINCIPAL DA TELA */}
       <div className="main-area">
-        {/* CABEÇALHO (Topbar) */}
         <header className="topbar">
   <p className="topbar-greeting">Olá, {nomeUsuario} 👋</p>
   <div className="topbar-actions">
@@ -102,9 +91,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   </div>
 </header>
 
-        {/* PÁGINA ATUAL */}
         <main className="page-content">
-          {/* É AQUI que o Next.js injeta o conteúdo da página que o usuário clicou! */}
           {children}
         </main>
       </div>

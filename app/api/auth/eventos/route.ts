@@ -16,7 +16,6 @@ export async function GET() {
       return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
     }
 
-    // Busca somente as aprovadas (para exibir no Gantt)
     const requests = await prisma.timeOffRequest.findMany({
       where: { status: "APROVADA" },
       include: {

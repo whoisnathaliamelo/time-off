@@ -1,36 +1,24 @@
 "use client";
 import "./solicitacao-ferias-modal.css";
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { X, CalendarRange, Send } from "lucide-react";
-
-// ---- Tipos ------------------------------------------------
 
 export type TipoSolicitacao = "ferias" | "folga";
 
 export interface DadosSolicitacao {
   tipo: TipoSolicitacao;
-  dataInicio: string; // "YYYY-MM-DD"
-  dataFim: string;    // "YYYY-MM-DD"
+  dataInicio: string; 
+  dataFim: string;    
   dias: number;
   observacao: string;
 }
 
 interface Props {
-  /** Controla visibilidade do modal */
   aberto: boolean;
-  /** Chamada ao fechar (botão ✕ ou clique no backdrop) */
   onFechar: () => void;
-  /**
-   * Chamada ao confirmar o envio.
-   * Recebe os dados preenchidos — implemente aqui o POST para a API.
-   */
   onEnviar: (dados: DadosSolicitacao) => void;
 }
 
-// ---- Helpers ----------------------------------------------
-
-/** Diferença em dias corridos entre duas datas (inclusive) */
 function calcularDias(inicio: string, fim: string): number {
   if (!inicio || !fim) return 0;
   const a = new Date(inicio);
@@ -39,12 +27,9 @@ function calcularDias(inicio: string, fim: string): number {
   return Math.round((b.getTime() - a.getTime()) / 86_400_000) + 1;
 }
 
-/** Data de hoje no formato "YYYY-MM-DD" para o atributo min */
 function hoje(): string {
   return new Date().toISOString().split("T")[0];
 }
-
-// ---- Componente -------------------------------------------
 
 export default function SolicitacaoFeriasModal({
   aberto,
@@ -60,13 +45,11 @@ export default function SolicitacaoFeriasModal({
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Abre / fecha o <dialog> nativo conforme a prop `aberto`
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (aberto) {
-      // Reseta o formulário ao abrir
       setTipo("ferias");
       setDataInicio("");
       setDataFim("");
@@ -79,7 +62,6 @@ export default function SolicitacaoFeriasModal({
     }
   }, [aberto]);
 
-  // Fecha ao pressionar Escape (comportamento nativo do <dialog>)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -114,7 +96,6 @@ setErro("");
 setEnviando(true);
 
 try {
-  // Chama a API que acabamos de criar
   const response = await fetch("/api/auth/solicitacoes", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -128,14 +109,12 @@ try {
   });
 
   if (!response.ok) {
-    // Se a API retornou erro, mostra a mensagem
     const data = await response.json();
     setErro(data.error || "Erro ao enviar solicitação.");
     setEnviando(false);
-    return; // para aqui, não fecha o modal
+    return; 
   }
 
-  // Sucesso! Avisa o componente pai (PainelPage) que deu certo
   onEnviar({ tipo, dataInicio, dataFim, dias: diasSelecionados, observacao });
 
 } catch {
@@ -146,8 +125,7 @@ try {
 
   }
 
-  // Fecha ao clicar no backdrop (área fora do dialog)
-  function handleBackdropClick(e: React.MouseEvent<HTMLDialogElement>) {
+   function handleBackdropClick(e: React.MouseEvent<HTMLDialogElement>) {
     if (e.target === dialogRef.current) onFechar();
   }
 
@@ -161,7 +139,6 @@ try {
       aria-label="Solicitar Férias"
     >
       <div className="sfm-panel">
-        {/* Cabeçalho */}
         <header className="sfm-header">
           <div className="sfm-header-title">
             <span className="sfm-header-icon">
@@ -178,10 +155,8 @@ try {
             <X size={18} />
           </button>
         </header>
-
-        {/* Formulário */}
         <form className="sfm-form" onSubmit={handleSubmit} noValidate>
-          {/* Tipo */}
+       
           <fieldset className="sfm-fieldset">
             <legend className="sfm-legend">Tipo de solicitação</legend>
             <div className="sfm-type-group">
@@ -250,14 +225,14 @@ try {
             </div>
           </div>
 
-          {/* Contador de dias */}
+         
           {diasSelecionados > 0 && (
             <div className="sfm-days-counter sfm-days-counter--ok">
               {diasSelecionados} dia{diasSelecionados > 1 ? "s" : ""} selecionado
               {diasSelecionados > 1 ? "s" : ""}
             </div>
           )}
-          {/* Observação */}
+          
           <div className="sfm-field">
             <label htmlFor="sfm-obs" className="sfm-label">
               Observação <span className="sfm-optional">(opcional)</span>
@@ -274,14 +249,14 @@ try {
             <span className="sfm-char-count">{observacao.length}/300</span>
           </div>
 
-          {/* Mensagem de erro */}
+          
           {erro && (
             <p className="sfm-error" role="alert">
               {erro}
             </p>
           )}
 
-          {/* Rodapé */}
+          
           <div className="sfm-footer">
             <button
               type="button"

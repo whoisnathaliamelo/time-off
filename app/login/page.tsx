@@ -1,11 +1,11 @@
-"use client"; // Deve estar sempre na primeira linha, ele ativa o recurso do react no navergador, sem ele o código é interpretado como html e não funciona
+"use client";
 import "./login.css";
 import { CalendarDays, LogIn } from "lucide-react";
-import { useState } from "react"; // É o gancho (hook) que permite o componente "lembrar" das informações que o usuário digita, ou seja, o estado do componente
+import { useState } from "react"; 
 import {useRouter} from 'next/navigation'
 export default function LoginPage() {
   const router = useRouter()
-  const [login, setLogin] = useState(""); // O estado do login, inicialmente vazio
+  const [login, setLogin] = useState(""); 
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +22,7 @@ export default function LoginPage() {
     }
 
     try {
-      // Chama a nossa API de autenticação
+      
       const response = await fetch('/api/auth', {
         method: 'POST',
         headers: {
@@ -33,14 +33,14 @@ export default function LoginPage() {
 
       if (response.ok) {
         const data = await response.json();
-        // Redireciona conforme o papel do usuário
+
         if (data.role === "ADMIN") {
           router.push('/dashboard');
         } else {
           router.push('/painel');
         }
       } else {
-        // Se a API retornou erro (ex: 401), pegamos a mensagem
+       
         const data = await response.json();
         setError(data.error || "Erro ao fazer login");
         setLoading(false);

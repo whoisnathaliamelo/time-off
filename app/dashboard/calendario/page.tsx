@@ -1,14 +1,9 @@
 "use client";
 import "../dashboard-content.css";
 import { useEffect, useState } from "react";
-
 import GanttChart, { type Evento } from "../../../components/GanttChart";
 
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
 export default function CalendarioPage() {
-  // --- estados ---
   const [eventos, setEventos] = useState<Evento[]>([]);
   const [carregando, setCarregando] = useState(true);
 

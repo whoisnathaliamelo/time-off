@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getSession } from "../../../../../lib/session";
-import { prisma } from "../../../../../lib/prisma";
+import { getSession } from "@/lib/session";
+import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
   request: Request,
@@ -17,7 +17,7 @@ export async function PATCH(
     
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
     
-    const { status } = await request.json(); // "APROVADA" ou "RECUSADA"
+    const { status } = await request.json();
 
     if (!["APROVADA", "RECUSADA"].includes(status)) {
       return NextResponse.json({ error: "Status inválido." }, { status: 400 });

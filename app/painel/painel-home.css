@@ -1,6 +1,4 @@
-/* ============================
-   Botão de ação rápida
-   ============================ */
+
 .painel-quick-actions {
   display: flex;
   gap: 12px;
@@ -25,7 +23,6 @@
   cursor: pointer;
 }
 
-/* Badge de status pendente */
 .badge--pending {
   background-color: #fffbeb;
   color: #b45309;

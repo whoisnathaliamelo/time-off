@@ -14,8 +14,8 @@ type StatusSolicitacao = "Pendente" | "Aprovada" | "Recusada";
 type Solicitacao = {
   id: string;
   tipo: "Férias" | "Folga";
-  inicio: string;   // "DD/MM/YYYY"
-  fim: string;      // "DD/MM/YYYY"
+  inicio: string;   
+  fim: string;      
   dias: number;
   status: StatusSolicitacao;
   enviadaEm: string;
@@ -31,7 +31,6 @@ type SolicitacaoAPI = {
   createdAt: string;
 };
 
-// Converte o formato que vem do banco para o formato que o componente usa
 function formatarSolicitacao(s: SolicitacaoAPI): Solicitacao {
   return {
     id: s.id,
@@ -49,19 +48,14 @@ function formatarSolicitacao(s: SolicitacaoAPI): Solicitacao {
   };
 }
 
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
-
 export default function PainelPage() {
-  // --- estados ---
+
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [modalAberto, setModalAberto] = useState(false);
   const [eventosGantt, setEventosGantt] = useState<Evento[]>([]);
 
-  // --- busca as solicitações do banco ao carregar a página ---
-  async function buscarSolicitacoes() {
+    async function buscarSolicitacoes() {
     setCarregando(true);
     try {
       const res = await fetch("/api/auth/solicitacoes/minhas");
@@ -74,8 +68,7 @@ export default function PainelPage() {
     }
   }
 
-  // --- busca os eventos aprovados para o Gantt ---
-  async function buscarEventos() {
+    async function buscarEventos() {
     try {
       const res = await fetch("/api/auth/eventos");
       const data = await res.json();
@@ -90,14 +83,12 @@ export default function PainelPage() {
     buscarEventos();
   }, []);
 
-  // --- chamada ao confirmar o modal ---
-  function handleEnviarSolicitacao(_dados: DadosSolicitacao) {
+   function handleEnviarSolicitacao(_dados: DadosSolicitacao) {
     setModalAberto(false);
-    // Recarrega a lista para a nova solicitação aparecer na tabela
     buscarSolicitacoes();
   }
 
-  // Solicitações pendentes do funcionário
+
   const solicitacoesPendentes = solicitacoes.filter(
     (s) => s.status === "Pendente"
   );
@@ -107,10 +98,6 @@ export default function PainelPage() {
   return (
     <div className="dashboard">
       <h1 className="dashboard-title">Meu Painel</h1>
-
-      {/* ======================================================
-          SEÇÃO 1 — Solicitar Férias
-      ====================================================== */}
 
       <div className="painel-quick-actions">
         <button
@@ -122,15 +109,7 @@ export default function PainelPage() {
           Solicitar Férias
         </button>
       </div>
-
-      {/* ======================================================
-          SEÇÃO 2 — Gantt da equipe
-      ====================================================== */}
       <GanttChart eventos={eventosGantt} />
-
-      {/* ======================================================
-          SEÇÃO 3 — Solicitações pendentes
-      ====================================================== */}
       <div className="card">
         <h2 className="card-title">
           <Clock size={16} style={{ display: "inline", marginRight: 6 }} />
@@ -168,8 +147,6 @@ export default function PainelPage() {
           </table>
         )}
       </div>
-
-      {/* Modal */}
       <SolicitacaoFeriasModal
         aberto={modalAberto}
         onFechar={() => setModalAberto(false)}

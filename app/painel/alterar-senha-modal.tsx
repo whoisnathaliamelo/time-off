@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { KeyRound, X } from "lucide-react";
-import "./solicitacao-ferias-modal.css"; // reutiliza os estilos sfm-*
+import "./solicitacao-ferias-modal.css";
 
 type Props = {
     aberto: boolean;
@@ -64,7 +64,7 @@ export default function AlterarSenhaModal({ aberto, onFechar }: Props) {
   return (
     <dialog ref={dialogRef} className="sfm-dialog" onClose={handleFechar}>
       <div className="sfm-panel">
-        {/* Cabeçalho */}
+      
         <div className="sfm-header">
           <div className="sfm-header-title">
             <div className="sfm-header-icon">
@@ -76,7 +76,6 @@ export default function AlterarSenhaModal({ aberto, onFechar }: Props) {
             <X size={16} />
           </button>
         </div>
-        {/* Corpo */}
         {sucesso ? (
           <div className="sfm-form">
             <p style={{ color: "var(--text-primary)", textAlign: "center", margin: "16px 0" }}>

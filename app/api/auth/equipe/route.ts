@@ -15,9 +15,7 @@ export async function GET() {
     const session = await getSession(token);
 
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
-
-    // Busca todas as solicitações de todos os funcionários,
-    // incluindo os dados do usuário (nome e departamento)
+    
     const hoje = new Date();
     const funcionarios = await prisma.user.findMany({
       orderBy: { createdAt: "desc" },
@@ -41,7 +39,7 @@ export async function GET() {
     });
     
     const resultado = funcionarios.map((f) => {
-    const solAtiva = f.requests[0]; // só pode ter 1 aprovada ao mesmo tempo
+    const solAtiva = f.requests[0]; 
     const status = solAtiva?.type === "FERIAS"
       ? "Férias"
       : solAtiva?.type === "FOLGA"

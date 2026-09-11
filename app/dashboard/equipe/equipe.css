@@ -1,13 +1,9 @@
-/* ============================
-   Cabeçalho da página (Título + Botão)
-   ============================ */
 .equipe-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* Botão "Novo Funcionário" */
 .btn-add-employee {
   display: inline-flex;
   align-items: center;
@@ -27,27 +23,19 @@
   opacity: 0.9;
 }
 
-/* ============================
-   Grid de resumo (4 cards no topo)
-   ============================ */
 .team-summary-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
-/* --- Cores dos cards de resumo (Light mode) --- */
 .summary-card--active .summary-value   { color: var(--accent); }
 .summary-card--vacation .summary-value { color: #16a34a; }
 .summary-card--dayoff .summary-value   { color: #ea6c00; }
 
-/* --- Cores dos cards de resumo (Dark mode) --- */
 [data-theme="dark"] .summary-card--vacation .summary-value { color: #4ade80; }
 [data-theme="dark"] .summary-card--dayoff .summary-value   { color: #f59e0b; }
 
-/* ============================
-   Barra de Ações (Pesquisa)
-   ============================ */
 .team-actions {
   display: flex;
   justify-content: space-between;
@@ -55,14 +43,12 @@
   margin-bottom: 20px;
 }
 
-/* Container do input de busca */
 .search-box {
   position: relative;
   width: 100%;
   max-width: 320px;
 }
 
-/* Ícone de lupa dentro do input */
 .search-icon {
   position: absolute;
   left: 12px;
@@ -72,7 +58,6 @@
   pointer-events: none;
 }
 
-/* O input em si */
 .search-input {
   width: 100%;
   padding: 10px 12px 10px 40px;
@@ -98,9 +83,6 @@
   box-shadow: 0 0 0 3px rgba(79, 124, 239, 0.2);
 }
 
-/* ============================
-   Tabela e Avatares
-   ============================ */
 .team-member {
   display: flex;
   align-items: center;
@@ -133,9 +115,6 @@
   margin: 2px 0 0 0;
 }
 
-/* ============================
-   Badges de Status da Equipe
-   ============================ */
 .team-status-badge {
   display: inline-block;
   padding: 4px 10px;
@@ -144,25 +123,21 @@
   font-weight: 600;
 }
 
-/* Ativo (Verde) */
 .team-status-badge--ativo {
   background-color: #f0fdf4;
   color: #16a34a;
 }
 
-/* Férias (Azul) */
 .team-status-badge--férias {
   background-color: #eff4ff;
   color: #1a56db;
 }
 
-/* Folga (Laranja) */
 .team-status-badge--folga {
   background-color: #fff7ed;
   color: #ea6c00;
 }
 
-/* --- Dark mode badges --- */
 [data-theme="dark"] .team-status-badge--ativo {
   background-color: #0f2b1a;
   color: #4ade80;
@@ -178,9 +153,6 @@
   color: #f59e0b;
 }
 
-/* ============================
-   Botão de ícone (3 pontinhos)
-   ============================ */
 .btn-icon {
   display: inline-flex;
   align-items: center;
@@ -201,9 +173,6 @@
   border-color: var(--accent);
 }
 
-/* ============================
-   Célula de ações + Dropdown
-   ============================ */
 .actions-cell {
   position: relative;
   display: inline-block;
@@ -264,9 +233,6 @@
   color: #f87171;
 }
 
-/* ============================
-   Modal Overlay + Box
-   ============================ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -331,9 +297,6 @@
   margin: 0 0 24px 0;
 }
 
-/* ============================
-   Formulário dentro do modal
-   ============================ */
 .modal-form {
   display: flex;
   flex-direction: column;
@@ -386,9 +349,6 @@
   box-shadow: 0 0 0 3px rgba(79, 124, 239, 0.2);
 }
 
-/* ============================
-   Botões do modal
-   ============================ */
 .modal-actions {
   display: flex;
   justify-content: flex-end;
@@ -448,7 +408,6 @@
   opacity: 0.9;
 }
 
-/* Paginação */
 .pagination {
   display: flex;
   align-items: center;

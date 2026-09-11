@@ -1,16 +1,9 @@
 "use client";
 import "./equipe.css";
-import "../dashboard-content.css";
-// Reaproveitamos .card, .simple-table, .empty-state do dashboard-content.css
-
+import "../dashboard-content.css"
 import { useState, useRef, useEffect } from "react";
 import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
-
-
-// ============================================================
-// TIPOS
-// ============================================================
 
 type Funcionario = {
   id: string;
@@ -30,38 +23,21 @@ type FuncionarioAPI = {
   status: string;
 };
 
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
-
 export default function EquipePage() {
-  // ---- ESTADOS ----
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [busca, setBusca] = useState("");
-
-  // Controla qual dropdown de ações está aberto (pelo id do funcionário)
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
-
-  // Controla o modal de adicionar/editar
   const [modalAberto, setModalAberto] = useState(false);
-  // Se editandoFunc for null, estamos adicionando. Se tiver um funcionário, estamos editando.
   const [editandoFunc, setEditandoFunc] = useState<Funcionario | null>(null);
-
-  // Controla o modal de confirmação de exclusão
   const [excluindoFunc, setExcluindoFunc] = useState<Funcionario | null>(null);
-
-  // Referência para fechar o dropdown ao clicar fora
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
-  
-  // Paginação
   const [pagina, setPagina] = useState(1);
   const itensPorPagina = 10;
   
 
-  // ---- FECHAR DROPDOWN AO CLICAR FORA ----
   useEffect(() => {
     function handleClickFora(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -74,18 +50,15 @@ export default function EquipePage() {
     return () => document.removeEventListener("mousedown", handleClickFora);
   }, [menuAbertoId]);
 
-  // ---- BUSCAR FUNCIONÁRIOS AO CARREGAR ----
   useEffect(() => {
     buscarFuncionarios();
   }, []);
 
-  // ---- CÁLCULO DAS MÉTRICAS ----
   const total = funcionarios.length;
   const ativos = funcionarios.filter((f) => f.status === "Ativo").length;
   const emFerias = funcionarios.filter((f) => f.status === "Férias").length;
   const deFolga = funcionarios.filter((f) => f.status === "Folga").length;
 
-  // ---- FILTRO DE BUSCA ----
   const funcionariosFiltrados = funcionarios.filter((f) => {
     const termo = busca.toLowerCase();
     return (
@@ -101,26 +74,21 @@ export default function EquipePage() {
     pagina * itensPorPagina
   );
 
-  // ---- FUNÇÕES DE AÇÃO ----
 
-  // Abre o modal para EDITAR um funcionário
   function handleEditar(func: Funcionario) {
     setEditandoFunc(func);
     setModalAberto(true);
-    setMenuAbertoId(null); // fecha o dropdown
+    setMenuAbertoId(null); 
   }
 
-  // Abre a confirmação de exclusão
   function handlePedirExclusao(func: Funcionario) {
     setExcluindoFunc(func);
-    setMenuAbertoId(null); // fecha o dropdown
+    setMenuAbertoId(null); 
   }
 
-  // Confirma a exclusão e remove da lista
   async function deleteEmployee(employeeId: string) {
     setProcessingId(employeeId);
     try {
-    //chamar api para deletar funcionario
     const res = await
     fetch(`/api/auth/equipe/${employeeId}`, {
       method: "DELETE",
@@ -141,17 +109,14 @@ export default function EquipePage() {
   }
   }
 
-  // Abre o modal para ADICIONAR um novo funcionário (sem dados pré-preenchidos)
   function handleNovoFuncionario() {
     setEditandoFunc(null);
     setModalAberto(true);
   }
 
-  // Salva os dados do modal (adicionar ou editar)
   async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string }) {
     try {
       if (editandoFunc) {
-        // EDITANDO — atualiza o funcionário existente
         const res = await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -169,7 +134,6 @@ export default function EquipePage() {
           setToast({ message: "Erro ao atualizar funcionário. Tente novamente.", type: "error" })
         }
       } else {
-        // ADICIONANDO — cria novo funcionário com senha
         const res = await fetch("/api/auth/equipe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -201,14 +165,12 @@ export default function EquipePage() {
   try {
     const res = await fetch("/api/auth/equipe");
     const data = await res.json();
-
-    // Converte cada item do banco para o formato da UI
     const lista = data.funcionarios.map((f: FuncionarioAPI) => ({
-      id: f.id,               // string (cuid do banco)
-      nome: f.name,           // "name" do banco → "nome" da UI
+      id: f.id,               
+      nome: f.name,           
       email: f.email,
-      cargo: f.cargo ?? "",   // ?? "" = se vier null, usa string vazia
-      departamento: f.department ?? "",  // "department" → "departamento"
+      cargo: f.cargo ?? "",   
+      departamento: f.department ?? "",  
       status: (f.status ?? "Ativo") as Funcionario["status"],
     }));
 
@@ -221,11 +183,8 @@ export default function EquipePage() {
 }
 
 
-  // ---- RENDERIZAÇÃO ----
-
   return (
     <div className="dashboard">
-      {/* ---- Cabeçalho com título + botão de adicionar ---- */}
       <div className="equipe-header">
         <h1 className="dashboard-title">Equipe</h1>
         <button className="btn-add-employee" onClick={handleNovoFuncionario}>
@@ -234,7 +193,6 @@ export default function EquipePage() {
         </button>
       </div>
 
-      {/* ---- Cards de Resumo ---- */}
       <div className="team-summary-grid">
         <div className="card summary-card">
           <p className="summary-value">{total}</p>
@@ -254,9 +212,7 @@ export default function EquipePage() {
         </div>
       </div>
 
-      {/* ---- Card da tabela ---- */}
       <div className="card">
-        {/* ---- Barra de Pesquisa ---- */}
         <div className="team-actions">
           <div className="search-box">
             <Search className="search-icon" size={18} />
@@ -270,7 +226,6 @@ export default function EquipePage() {
           </div>
         </div>
 
-        {/* ---- Tabela de Funcionários ---- */}
         {funcionariosFiltrados.length === 0 ? (
           <p className="empty-state">Nenhum funcionário encontrado.</p>
         ) : (
@@ -287,7 +242,6 @@ export default function EquipePage() {
             <tbody>
               {funcionariosPaginados.map((func) => (
                 <tr key={func.id}>
-                  {/* Coluna com Avatar + Nome + Email */}
                   <td>
                     <div className="team-member">
                       <div className="team-avatar">{func.nome[0]}</div>
@@ -304,7 +258,6 @@ export default function EquipePage() {
                       {func.status}
                     </span>
                   </td>
-                  {/* Coluna de ações com dropdown funcional */}
                   <td>
                     <div className="actions-cell" ref={menuAbertoId === func.id ? dropdownRef : null}>
                       <button
@@ -317,7 +270,6 @@ export default function EquipePage() {
                         <MoreHorizontal size={16} />
                       </button>
 
-                      {/* Dropdown de ações */}
                       {menuAbertoId === func.id && (
                         <div className="dropdown-menu">
                           <button
@@ -366,7 +318,6 @@ export default function EquipePage() {
         )}
       </div>
 
-      {/* ---- Modal de Adicionar / Editar ---- */}
       {modalAberto && (
         <FuncionarioModal
           funcionario={editandoFunc}
@@ -378,7 +329,6 @@ export default function EquipePage() {
         />
       )}
 
-      {/* ---- Modal de Confirmação de Exclusão ---- */}
       {excluindoFunc && (
         <div className="modal-overlay" onClick={() => setExcluindoFunc(null)}>
           <div className="modal-box modal-box--sm" onClick={(e) => e.stopPropagation()}>
@@ -417,12 +367,6 @@ export default function EquipePage() {
   );
 }
 
-// ============================================================
-// COMPONENTE: Modal para Adicionar / Editar Funcionário
-// ============================================================
-// Se recebe um "funcionario", preenche os campos (modo edição).
-// Se "funcionario" for null, os campos ficam vazios (modo adição).
-
 function FuncionarioModal({
   funcionario,
   onSalvar,
@@ -450,7 +394,6 @@ function FuncionarioModal({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Validação simples — garante que os campos obrigatórios estão preenchidos
     if (!nome.trim() || !email.trim() || !cargo.trim() || !departamento.trim()) return;
     if (!funcionario && !senha.trim()) return;
     onSalvar({ nome, email, cargo, departamento, status, senha });
@@ -458,7 +401,6 @@ function FuncionarioModal({
 
   return (
     <div className="modal-overlay" onClick={onFechar}>
-      {/* stopPropagation impede que o clique dentro do modal feche ele */}
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2 className="modal-title">

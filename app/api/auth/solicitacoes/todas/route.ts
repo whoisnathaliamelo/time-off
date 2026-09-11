@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getSession } from "../../../../../lib/session";
-import { prisma } from "../../../../../lib/prisma";
+import { getSession } from "@/lib/session";
+import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
@@ -12,8 +12,6 @@ export async function GET() {
 
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
 
-    // Busca todas as solicitações de todos os funcionários,
-    // incluindo os dados do usuário (nome e departamento)
     const solicitacoes = await prisma.timeOffRequest.findMany({
       orderBy: { createdAt: "desc" },
       include: {
