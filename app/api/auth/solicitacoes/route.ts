@@ -1,9 +1,7 @@
-// app/api/solicitacoes/route.ts
-
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getSession } from "../../../../lib/session";
-import { prisma } from "../../../../lib/prisma";
+import { getSession } from "@/lib/session";
+import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   try {

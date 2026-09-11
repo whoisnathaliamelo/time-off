@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { prisma } from "../../../lib/prisma"; // importa o singleton que criamos
-import bcrypt from "bcryptjs";               // para comparar a senha com o hash
-
+import { prisma } from "@/lib/prisma"; 
+import bcrypt from "bcryptjs";              
 export async function POST(request: Request) {
   try {
     const body = await request.json();
