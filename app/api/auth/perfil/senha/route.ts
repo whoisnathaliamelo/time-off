@@ -26,6 +26,8 @@ export async function PATCH(request: Request) {
         const senhaCorreta = await bcrypt.compare(senhaAtual, usuario.passwordHash)
 
         if (!senhaCorreta) return NextResponse.json({ error: "Senha atual incorreta!" }, { status: 400 })
+        
+        if (novaSenha.trim().length < 6) return NextResponse.json({ error: "A senha deve ter pelo menos 6 caracteres." }, { status: 400 })
 
         const novoHash = await bcrypt.hash(novaSenha, 10);
         await prisma.user.update({

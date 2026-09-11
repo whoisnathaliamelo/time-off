@@ -75,6 +75,8 @@ export async function POST(request: Request) {
     if (!name?.trim() || !email?.trim() || !department?.trim() || !cargo?.trim() || !password?.trim()) {
       return NextResponse.json({ error: "Dados incompletos." }, { status: 400 })
     }
+
+    if (password.trim().length < 6) return NextResponse.json({ error: "A senha deve ter pelo menos 6 caracteres." }, { status: 400 })
   
     const hash = await bcrypt.hash(password, 10);
     const novoFuncionario = await prisma.user.create({
