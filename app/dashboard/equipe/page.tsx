@@ -501,6 +501,19 @@ function FuncionarioModal({
             </select>
           </div>
 
+          <div className="form-group">
+            <label className="form-label" htmlFor="campo-aniversario">
+              Aniversário <span style={{ fontWeight: 400, opacity: 0.6 }}>(opcional)</span>
+            </label>
+            <input
+              id="campo-aniversario"
+              className="form-input"
+              type="date"
+              value={aniversario}
+              onChange={(e) => setAniversario(e.target.value)}
+            />
+          </div>
+
           <div className="modal-actions">
             <button type="button" className="btn-secondary" onClick={onFechar}>
               Cancelar
