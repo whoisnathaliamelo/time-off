@@ -19,13 +19,13 @@ export async function PATCH(
 
     if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Acesso negado." }, { status: 403 })
 
-    const { name, email, department, cargo } = await request.json(); 
+    const { name, email, department, cargo, birthday } = await request.json(); 
 
     if (!name?.trim() || !email?.trim() || !department?.trim() || !cargo?.trim()) return NextResponse.json({ error: "Todos os campos são obrigatórios." }, { status: 400 })
 
     const funcionario = await prisma.user.update({
       where: { id },
-      data: { name, email, department, cargo },
+      data: { name, email, department, cargo, birthday: birthday ? new Date(birthday) : null },
     });
 
     return NextResponse.json({ funcionario }, { status: 200 });

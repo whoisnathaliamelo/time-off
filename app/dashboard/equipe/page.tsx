@@ -12,6 +12,7 @@ type Funcionario = {
   cargo: string;
   departamento: string;
   status: "Ativo" | "Férias" | "Folga";
+  aniversario?: string;
 };
 
 type FuncionarioAPI = {
@@ -21,6 +22,7 @@ type FuncionarioAPI = {
   cargo: string | null;
   department: string | null;
   status: string;
+  birthday?: string | null;
 };
 
 export default function EquipePage() {
@@ -114,7 +116,7 @@ export default function EquipePage() {
     setModalAberto(true);
   }
 
-  async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string }) {
+  async function handleSalvar(dados: Omit<Funcionario, "id"> & { senha?: string; aniversario?: string}) {
     try {
       if (editandoFunc) {
         const res = await fetch(`/api/auth/equipe/${editandoFunc.id}`, {
@@ -125,6 +127,7 @@ export default function EquipePage() {
             email: dados.email,
             cargo: dados.cargo,
             department: dados.departamento,
+            birthday: dados.aniversario || null,
             }),
         });
         if (res.ok) {
@@ -143,6 +146,7 @@ export default function EquipePage() {
             password: dados.senha,
             cargo: dados.cargo,
             department: dados.departamento,
+            birthday: dados.aniversario || null,
           }),
         });
         if (res.ok) {
@@ -172,6 +176,7 @@ export default function EquipePage() {
       cargo: f.cargo ?? "",   
       departamento: f.department ?? "",  
       status: (f.status ?? "Ativo") as Funcionario["status"],
+      aniversario: f.birthday ? f.birthday.slice(0, 10) : "",
     }));
 
     setFuncionarios(lista);
@@ -382,6 +387,7 @@ function FuncionarioModal({
   const [cargo, setCargo] = useState(funcionario?.cargo ?? "");
   const [departamento, setDepartamento] = useState(funcionario?.departamento ?? "");
   const [status, setStatus] = useState<Funcionario["status"]>(funcionario?.status ?? "Ativo");
+  const [aniversario, setAniversario] = useState(funcionario?.aniversario ?? "");
 
   useEffect(() => {
     setNome(funcionario?.nome ?? "")
@@ -390,13 +396,14 @@ function FuncionarioModal({
     setCargo(funcionario?.cargo ?? "")
     setDepartamento(funcionario?.departamento ?? "")
     setStatus(funcionario?.status ?? "Ativo")
+    setAniversario(funcionario?.aniversario ?? "")
   }, [funcionario])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!nome.trim() || !email.trim() || !cargo.trim() || !departamento.trim()) return;
     if (!funcionario && !senha.trim()) return;
-    onSalvar({ nome, email, cargo, departamento, status, senha });
+    onSalvar({ nome, email, cargo, departamento, status, senha, aniversario});
   }
 
   return (
