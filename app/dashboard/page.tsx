@@ -254,81 +254,84 @@ export default function DashboardPage() {
       {/* ---- Folgas e Férias do Mês ---- */}
       <div className="card">
         <h2 className="card-title">Folgas e Férias do Mês</h2>
-        <table className="simple-table">
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Tipo</th>
-              <th>Início</th>
-              <th>Fim</th>
-            </tr>
-          </thead>
-          <tbody>
-            {folgasEFerias.map((f) => (
-              <tr key={f.id}>
-                <td>{f.nome}</td>
-                <td>
-                  <span className={`badge badge--${f.tipo === "Férias" ? "vacation" : "day-off"}`}>
-                    {f.tipo}
-                  </span>
-                </td>
-                <td>{f.inicio}</td>
-                <td>{f.fim}</td>
+        <div className="table-scroll">
+          <table className="simple-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Início</th>
+                <th>Fim</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {folgasEFerias.map((f) => (
+                <tr key={f.id}>
+                  <td>{f.nome}</td>
+                  <td>
+                    <span className={`badge badge--${f.tipo === "Férias" ? "vacation" : "day-off"}`}>
+                      {f.tipo}
+                    </span>
+                  </td>
+                  <td>{f.inicio}</td>
+                  <td>{f.fim}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      {/* ---- Solicitações de Férias ---- */}
       <div className="card">
         <h2 className="card-title">Solicitações de Férias</h2>
         {requests.length === 0 ? (
           <p className="empty-state">Nenhuma solicitação pendente.</p>
         ) : (
-          <table className="simple-table">
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Cargo</th>
-                <th>Início</th>
-                <th>Fim</th>
-                <th>Dias</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {requests.map((r) => (
-                <tr key={r.id}>
-                  <td>{r.nome}</td>
-                  <td>{r.cargo}</td>
-                  <td>{r.inicio}</td>
-                  <td>{r.fim}</td>
-                  <td>{r.dias} dias</td>
-                  <td>
-                    <div className="action-buttons">
-                      <button
-                        className="btn-approve"
-                        onClick={() => handleApprove(r.id)}
-                        title="Aprovar"
-                        disabled={processingId !== null}
-                      >
-                        {processingId === `${r.id}-approve` ? "Aguarde..." : <><Check size={15} /> Aprovar</>}
-                      </button>
-                      <button
-                        className="btn-reject"
-                        onClick={() => handleReject(r.id)}
-                        title="Recusar"
-                        disabled={processingId !== null}
-                      >
-                        {processingId === `${r.id}-reject` ? "Aguarde..." : <><X size={15} /> Recusar</>}
-                      </button>
-                    </div>
-                  </td>
+          <div className="table-scroll">
+            <table className="simple-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Cargo</th>
+                  <th>Início</th>
+                  <th>Fim</th>
+                  <th>Dias</th>
+                  <th>Ações</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {requests.map((r) => (
+                  <tr key={r.id}>
+                    <td>{r.nome}</td>
+                    <td>{r.cargo}</td>
+                    <td>{r.inicio}</td>
+                    <td>{r.fim}</td>
+                    <td>{r.dias} dias</td>
+                    <td>
+                      <div className="action-buttons">
+                        <button
+                          className="btn-approve"
+                          onClick={() => handleApprove(r.id)}
+                          title="Aprovar"
+                          disabled={processingId !== null}
+                        >
+                          {processingId === `${r.id}-approve` ? "Aguarde..." : <><Check size={15} /> Aprovar</>}
+                        </button>
+                        <button
+                          className="btn-reject"
+                          onClick={() => handleReject(r.id)}
+                          title="Recusar"
+                          disabled={processingId !== null}
+                        >
+                          {processingId === `${r.id}-reject` ? "Aguarde..." : <><X size={15} /> Recusar</>}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
       {toast && (
@@ -341,10 +344,6 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-// ============================================================
-// COMPONENTE: Card de métrica
-// ============================================================
 
 function MetricCard({
   icon,
