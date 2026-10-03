@@ -37,7 +37,7 @@ export default function EquipePage() {
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
   const [pagina, setPagina] = useState(1);
-  const itensPorPagina = 10;
+  const itensPorPagina = 5;
   
 
   useEffect(() => {
@@ -234,6 +234,7 @@ export default function EquipePage() {
         {funcionariosFiltrados.length === 0 ? (
           <p className="empty-state">Nenhum funcionário encontrado.</p>
         ) : (
+          <div className="table-scroll">
           <table className="simple-table">
             <thead>
               <tr>
@@ -299,6 +300,7 @@ export default function EquipePage() {
               ))}
             </tbody>
             </table>
+          </div>
         )}
         {totalPaginas > 1 && (
             <div className="pagination">

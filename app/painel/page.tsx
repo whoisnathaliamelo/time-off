@@ -121,30 +121,32 @@ export default function PainelPage() {
         ) : solicitacoesPendentes.length === 0 ? (
           <p className="empty-state">Nenhuma solicitação pendente no momento.</p>
         ) : (
-          <table className="simple-table">
-            <thead>
-              <tr>
-                <th>Tipo</th>
-                <th>Período</th>
-                <th>Dias</th>
-                <th>Enviada em</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {solicitacoesPendentes.map((s) => (
-                <tr key={s.id}>
-                  <td>{s.tipo}</td>
-                  <td>{s.inicio} → {s.fim}</td>
-                  <td>{s.dias}</td>
-                  <td>{s.enviadaEm}</td>
-                  <td>
-                    <span className="badge badge--pending">{s.status}</span>
-                  </td>
+          <div className="table-scroll">
+            <table className="simple-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Período</th>
+                  <th>Dias</th>
+                  <th>Enviada em</th>
+                  <th>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {solicitacoesPendentes.map((s) => (
+                  <tr key={s.id}>
+                    <td>{s.tipo}</td>
+                    <td>{s.inicio} → {s.fim}</td>
+                    <td>{s.dias}</td>
+                    <td>{s.enviadaEm}</td>
+                    <td>
+                      <span className="badge badge--pending">{s.status}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
       <SolicitacaoFeriasModal
