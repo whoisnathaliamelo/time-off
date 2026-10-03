@@ -58,7 +58,6 @@ type FolgasFeriasAPI = {
   user?: {name?: string, department?: string}
 }
 
-
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [ausenciasPorMes, setAusenciasPorMes] = useState<AusenciasPorMes[]>([]);
@@ -163,10 +162,8 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard">
-      {/* ---- Título ---- */}
       <h1 className="dashboard-title">Dashboard</h1>
 
-      {/* ---- Métricas ---- */}
       <div className="metrics-grid">
         <MetricCard
           icon={<Users size={20} />}
@@ -194,9 +191,7 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* ---- Gráfico + Aniversariantes ---- */}
       <div className="middle-row">
-        {/* Gráfico de ausências por mês */}
         <div className="card chart-card">
           <h2 className="card-title">Ausências por Mês</h2>
           <ResponsiveContainer width="100%" height={220}>
@@ -232,7 +227,6 @@ export default function DashboardPage() {
           </ResponsiveContainer>
         </div>
 
-        {/* Aniversariantes do mês */}
         <div className="card birthdays-card">
           <h2 className="card-title">🎂 Aniversariantes do Mês</h2>
           <ul className="birthday-list">
@@ -251,7 +245,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* ---- Folgas e Férias do Mês ---- */}
       <div className="card">
         <h2 className="card-title">Folgas e Férias do Mês</h2>
         <div className="table-scroll">

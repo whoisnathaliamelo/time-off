@@ -4,31 +4,19 @@ import "../app/dashboard/calendario/calendario.css";
 import { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// ============================================================
-// TIPO exportado — importe onde precisar declarar eventos
-// ============================================================
-
 export type Evento = {
   id: number;
   nome: string;
   departamento: string;
   tipo: "Férias" | "Folga";
-  inicio: string; // "YYYY-MM-DD"
-  fim: string;    // "YYYY-MM-DD"
+  inicio: string;
+  fim: string;
 };
-
-// ============================================================
-// CONSTANTES
-// ============================================================
 
 const MESES = [
   "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
   "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro",
 ];
-
-// ============================================================
-// HELPERS
-// ============================================================
 
 function diasNoMes(ano: number, mes: number): number {
   return new Date(ano, mes + 1, 0).getDate();
@@ -65,10 +53,6 @@ function calcularBarra(
     width: ((fimVisivel.getDate() - inicioVisivel.getDate() + 1) / totalDias) * 100,
   };
 }
-
-// ============================================================
-// COMPONENTE
-// ============================================================
 
 interface GanttChartProps {
   eventos: Evento[];
@@ -126,7 +110,6 @@ export default function GanttChart({ eventos }: GanttChartProps) {
 
   return (
     <div className="card gantt-card">
-      {/* ---- Controles ---- */}
       <div className="gantt-controls">
         <select
           id="filtro-departamento"
@@ -153,10 +136,8 @@ export default function GanttChart({ eventos }: GanttChartProps) {
         </div>
       </div>
 
-      {/* ---- Tabela Gantt ---- */}
       <div className="gantt-scroll-wrapper">
         <div className="gantt-table">
-          {/* Cabeçalho de dias */}
           <div className="gantt-row gantt-row--header">
             <div className="gantt-label-cell gantt-label-cell--header">Pessoa</div>
             <div className="gantt-track-cell">
@@ -179,12 +160,10 @@ export default function GanttChart({ eventos }: GanttChartProps) {
             </div>
           </div>
 
-          {/* Estado vazio */}
           {linhas.length === 0 && (
             <p className="gantt-empty">Nenhuma férias ou folga aprovada neste período.</p>
           )}
 
-          {/* Linhas por pessoa */}
           {linhas.map(linha => (
             <div key={linha.nome} className="gantt-row">
               <div className="gantt-label-cell">
@@ -236,7 +215,6 @@ export default function GanttChart({ eventos }: GanttChartProps) {
         </div>
       </div>
 
-      {/* ---- Legenda ---- */}
       <div className="calendar-legend">
         <div className="legend-item">
           <span className="legend-dot legend-dot--vacation" />Férias

@@ -1,4 +1,3 @@
-// Tipo bruto que vem da API /api/auth/solicitacoes/todas
 export type SolicitacaoAPI = {
   id: string;
   status: string;
@@ -10,7 +9,6 @@ export type SolicitacaoAPI = {
   user?: { name?: string; department?: string };
 };
 
-// Formata para o formato da UI (usado em dashboard e solicitacoes)
 export function formatarSolicitacaoParaUI(s: SolicitacaoAPI) {
   return {
     id: s.id,

@@ -54,10 +54,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
 }
 
-
   return (
     <div className="app-shell">
-      {/* BARRA LATERAL (Sidebar) */}
       <aside className="sidebar">
         <div className="sidebar-logo">
           <CalendarDays size={22} />

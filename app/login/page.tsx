@@ -77,7 +77,7 @@ export default function LoginPage() {
               id="login"
               value={login}
               placeholder="seu@email.com"
-              onChange={(e) => setLogin(e.target.value)} // Atualiza o estado do login quando o usuário digita
+              onChange={(e) => setLogin(e.target.value)}
             />
           </div>
           <div className="form-group">
@@ -87,7 +87,7 @@ export default function LoginPage() {
               id="password"
               value={password}
               placeholder="••••••••"
-              onChange={(e) => setPassword(e.target.value)} // Atualiza o estado da senha quando o usuário digita
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
           {error && <p className="login-error">{error}</p>} 

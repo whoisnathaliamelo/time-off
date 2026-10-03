@@ -187,7 +187,6 @@ try {
             </div>
           </fieldset>
 
-          {/* Datas */}
           <div className="sfm-dates-row">
             <div className="sfm-field">
               <label htmlFor="sfm-inicio" className="sfm-label">

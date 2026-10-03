@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
 
-/**
- * Hook que gerencia o dark mode com persistência em localStorage.
- * Substitui o código duplicado em dashboard/layout.tsx e painel/layout.tsx.
- */
 export function useDarkMode() {
   const [darkMode, setDarkMode] = useState(false);
 
