@@ -374,6 +374,8 @@ export default function EquipePage() {
   );
 }
 
+const CARGOS = ["DEV", "QA"];
+
 function FuncionarioModal({
   funcionario,
   onSalvar,
@@ -450,15 +452,19 @@ function FuncionarioModal({
           <div className="form-row">
             <div className="form-group">
               <label className="form-label" htmlFor="campo-cargo">Cargo</label>
-              <input
+              <select
                 id="campo-cargo"
                 className="form-input"
-                type="text"
-                placeholder="Ex: Dev Frontend"
                 value={cargo}
                 onChange={(e) => setCargo(e.target.value)}
                 required
-              />
+              >
+                <option value="" disabled>Selecione...</option>
+                {cargo && !CARGOS.includes(cargo) && <option value={cargo}>{cargo}</option>}
+                {CARGOS.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="campo-departamento">Departamento</label>
@@ -466,7 +472,7 @@ function FuncionarioModal({
                 id="campo-departamento"
                 className="form-input"
                 type="text"
-                placeholder="Ex: Engenharia"
+                placeholder="Ex: Ponto"
                 value={departamento}
                 onChange={(e) => setDepartamento(e.target.value)}
                 required
