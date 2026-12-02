@@ -4,26 +4,7 @@ import "../dashboard-content.css"
 import { useState, useRef, useEffect } from "react";
 import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
-
-type Funcionario = {
-  id: string;
-  nome: string;
-  email: string;
-  cargo: string;
-  departamento: string;
-  status: "Ativo" | "Férias" | "Folga";
-  aniversario?: string;
-};
-
-type FuncionarioAPI = {
-  id: string;
-  name: string;
-  email: string;
-  cargo: string | null;
-  department: string | null;
-  status: string;
-  birthday?: string | null;
-};
+import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
