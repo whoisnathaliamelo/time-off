@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
+import { FolgaOuFerias, SolicitacaoPendente, DashboardMetrics, Aniversariante, AusenciasPorMes, FolgasFeriasAPI } from "@/types/dashboard";
 
 import {
   BarChart,
@@ -14,49 +15,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-type FolgaOuFerias = {
-  id: string;
-  nome: string;
-  tipo: string;
-  inicio: string;
-  fim: string;
-}
-
-type SolicitacaoPendente = {
-  id: string;
-  nome: string;
-  cargo: string;
-  inicio: string;
-  fim: string;
-  dias: number;
-}
-
-type DashboardMetrics = {
-  funcionariosAtivos: number;
-  funcionariosInativos: number;
-  totalFuncionarios: number;
-  ausenciasHoje: number;
-  qasInativos: number;
-  devsInativos: number;
-}
-type Aniversariante = {
-  nome: string;
-  data: string;
-  cargo: string;
-}
-
-type AusenciasPorMes = {
-  mes: string;
-  ausencias: number;
-}
-
-type FolgasFeriasAPI = {
-  id: string;
-  type: string;
-  startDate: string;
-  endDate: string;
-  user?: {name?: string, department?: string}
-}
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
