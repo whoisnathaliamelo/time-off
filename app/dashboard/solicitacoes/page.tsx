@@ -2,28 +2,15 @@
 import "./solicitacoes.css";
 import "../dashboard-content.css";
 import { useEffect, useState } from "react";
-import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
+import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
-
-type Solicitacao = {
-  id: string;             
-  nome: string;
-  cargo: string;
-  tipo: "Férias" | "Folga";
-  inicio: string;         
-  fim: string;           
-  dias: number;
-  status: "pendente" | "aprovada" | "recusada";
-};
-
+import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [carregando, setCarregando] = useState(true);
-  const [filtro, setFiltro] = useState<
-    "todas" | "pendente" | "aprovada" | "recusada"
-  >("todas");
+  const [filtro, setFiltro] = useState<FiltroSolicitacao>("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
   const [pagina, setPagina] = useState(1);
