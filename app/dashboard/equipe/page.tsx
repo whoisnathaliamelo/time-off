@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
+import { Pagination } from "@/components/Pagination";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -283,27 +284,11 @@ export default function EquipePage() {
             </table>
           </div>
         )}
-        {totalPaginas > 1 && (
-            <div className="pagination">
-                <button
-                className="pagination-btn"
-                onClick={() => setPagina((p) => p - 1)}
-                disabled={pagina === 1}
-                >
-                ← Anterior
-                </button>
-                <span className="pagination-info">
-                    Página {pagina} de {totalPaginas}
-                </span>
-                <button
-                    className="pagination-btn"
-                    onClick={() => setPagina((p) => p + 1)}
-                    disabled={pagina === totalPaginas}
-                >
-                    Próxima →
-                </button>
-            </div>
-        )}
+        <Pagination
+          pagina={pagina}
+          totalPaginas={totalPaginas}
+          onMudarPagina={setPagina}
+        />
       </div>
 
       {modalAberto && (

@@ -6,6 +6,7 @@ import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
+import { Pagination } from "@/components/Pagination";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
@@ -182,28 +183,11 @@ export default function SolicitacoesPage() {
             </tbody>
               </table>
         )}
-
-        {totalPaginas > 1 && (
-          <div className="pagination">
-            <button
-              className="pagination-btn"
-              onClick={() => setPagina((p) => p - 1)}
-              disabled={pagina === 1}
-            >
-              ← Anterior
-            </button>
-            <span className="pagination-info">
-              Página {pagina} de {totalPaginas}
-            </span>
-            <button
-              className="pagination-btn"
-              onClick={() => setPagina((p) => p + 1)}
-              disabled={pagina === totalPaginas}
-            >
-              Próxima →
-            </button>
-          </div>
-        )}
+        <Pagination
+          pagina={pagina}
+          totalPaginas={totalPaginas}
+          onMudarPagina={setPagina}
+        />
       </div>
 
       {toast && (
