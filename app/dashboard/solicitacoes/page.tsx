@@ -3,12 +3,12 @@ import "./solicitacoes.css";
 import "../dashboard-content.css";
 import { useEffect, useState } from "react";
 import { formatarSolicitacaoParaUI } from "@/lib/mappers";
-import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
 import { Pagination } from "@/components/Pagination";
 import { SolicitacoesCards } from "@/components/solicitacoes/SolicitacoesCards";
 import { SolicitacoesFiltros } from "@/components/solicitacoes/SolicitacoesFiltros";
+import { SolicitacoesTable } from "@/components/solicitacoes/SolicitacoesTable";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
@@ -95,79 +95,12 @@ export default function SolicitacoesPage() {
         }}
       />
       <div className="card">
-        {carregando ? (
-          <p className="empty-state">Carregando...</p>
-        ) : solicitacoesFiltradas.length === 0 ? (
-          <p className="empty-state">Nenhuma solicitação encontrada.</p>
-        ) : (
-          <table className="simple-table">
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Cargo</th>
-                <th>Tipo</th>
-                <th>Início</th>
-                <th>Fim</th>
-                <th>Dias</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {solicitacoesPaginadas.map((s) => (
-                <tr key={s.id}>
-                  <td>{s.nome}</td>
-                  <td>{s.cargo}</td>
-                  <td>
-                    <span
-                      className={`badge badge--${
-                        s.tipo === "Férias" ? "vacation" : "day-off"
-                      }`}
-                    >
-                      {s.tipo}
-                    </span>
-                  </td>
-                  <td>{s.inicio}</td>
-                  <td>{s.fim}</td>
-                  <td>{s.dias} dias</td>
-                  <td>
-                    <span className={`status-badge status-badge--${s.status}`}>
-                      {s.status.charAt(0).toUpperCase() + s.status.slice(1)}
-                    </span>
-                  </td>
-                  <td>
-                    {s.status === "pendente" ? (
-                      <div className="action-buttons">
-                        <button
-                          className="btn-approve"
-                          onClick={() => atualizarStatus(s.id, "APROVADA")}
-                          title="Aprovar"
-                          disabled={processingId !== null}
-                        >
-                          {processingId === `${s.id}-APROVADA` ? "Aguarde..." : <><Check size={15} /> Aprovar</>}
-
-                          
-                        </button>
-                        <button
-                          className="btn-reject"
-                          onClick={() => atualizarStatus(s.id, "RECUSADA")}
-                          title="Recusar"
-                          disabled={processingId !== null}
-                        >
-                          {processingId === `${s.id}-RECUSADA` ? "Aguarde..." : <><X size={15} /> Recusar</>}
-
-                        </button>
-                      </div>
-                    ) : (
-                      <span className="no-action">—</span>
-                    )}
-                  </td>
-                </tr>
-                
-              ))}
-            </tbody>
-              </table>
-        )}
+        <SolicitacoesTable
+          solicitacoes={solicitacoesPaginadas}
+          carregando={carregando}
+          processingId={processingId}
+          onAtualizarStatus={atualizarStatus}
+        />
         <Pagination
           pagina={pagina}
           totalPaginas={totalPaginas}
