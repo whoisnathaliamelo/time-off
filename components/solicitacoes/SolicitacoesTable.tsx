@@ -1,7 +1,6 @@
 "use client"
 import { Solicitacao } from "@/types/solicitacao";
-import { Check } from "lucide-react";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 type SolicitacoesTableProps = {
     solicitacoes: Solicitacao[];
@@ -20,10 +19,11 @@ export function SolicitacoesTable({
     return (
           <p className="empty-state">Carregando...</p>
         ) 
-    if (solicitacoes.length === 0 ?)
+    if (solicitacoes.length === 0)
         return(
           <p className="empty-state">Nenhuma solicitação encontrada.</p>
-        )  (
+        )
+    return (
           <table className="simple-table">
             <thead>
               <tr>
