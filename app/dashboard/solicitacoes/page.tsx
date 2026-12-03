@@ -7,6 +7,7 @@ import { Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
 import { Pagination } from "@/components/Pagination";
+import { SolicitacoesCards } from "@/components/solicitacoes/SolicitacoesCards";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
@@ -80,22 +81,11 @@ export default function SolicitacoesPage() {
   return (
     <div>
       <h1 className="page-title">Solicitações de Férias</h1>
-
-      <div className="summary-grid">
-        <div className="card summary-card summary-card--pending">
-          <p className="summary-value">{pendentes}</p>
-          <p className="summary-label">Pendentes</p>
-        </div>
-        <div className="card summary-card summary-card--approved">
-          <p className="summary-value">{aprovadas}</p>
-          <p className="summary-label">Aprovadas</p>
-        </div>
-        <div className="card summary-card summary-card--rejected">
-          <p className="summary-value">{recusadas}</p>
-          <p className="summary-label">Recusadas</p>
-        </div>
-      </div>
-
+      <SolicitacoesCards
+        pendentes={pendentes}
+        aprovadas={aprovadas}
+        recusadas={recusadas}
+      />
       <div className="filter-tabs">
         {(["todas", "pendente", "aprovada", "recusada"] as const).map((f) => (
           <button
