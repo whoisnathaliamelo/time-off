@@ -8,6 +8,7 @@ import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
 import { Pagination } from "@/components/Pagination";
 import { SolicitacoesCards } from "@/components/solicitacoes/SolicitacoesCards";
+import { SolicitacoesFiltros } from "@/components/solicitacoes/SolicitacoesFiltros";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
@@ -86,19 +87,13 @@ export default function SolicitacoesPage() {
         aprovadas={aprovadas}
         recusadas={recusadas}
       />
-      <div className="filter-tabs">
-        {(["todas", "pendente", "aprovada", "recusada"] as const).map((f) => (
-          <button
-            key={f}
-            className={`filter-tab ${filtro === f ? "filter-tab--active" : ""}`}
-            onClick={() => {setFiltro(f); setPagina(1)}}
-          >
-            {f === "todas"
-              ? "Todas"
-              : f.charAt(0).toUpperCase() + f.slice(1) + "s"}
-          </button>
-        ))}
-      </div>
+      <SolicitacoesFiltros
+        filtro={filtro}
+        onMudarFiltro={(novoFiltro) => {
+          setFiltro(novoFiltro)
+          setPagina(1)
+        }}
+      />
       <div className="card">
         {carregando ? (
           <p className="empty-state">Carregando...</p>
