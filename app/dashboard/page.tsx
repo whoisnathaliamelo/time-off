@@ -15,6 +15,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { AniversariantesCard } from "@/components/dashboard/AniversariantesCard";
 
 
 export default function DashboardPage() {
@@ -185,23 +186,9 @@ export default function DashboardPage() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-
-        <div className="card birthdays-card">
-          <h2 className="card-title">🎂 Aniversariantes do Mês</h2>
-          <ul className="birthday-list">
-            {aniversariantes.map((a) => (
-              <li key={a.nome} className="birthday-item">
-                <div className="birthday-avatar">{a.nome[0]}</div>
-                <div>
-                  <p className="birthday-name">{a.nome}</p>
-                  <p className="birthday-meta">
-                    {a.cargo} · {a.data}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <AniversariantesCard
+        aniversariantes={aniversariantes}
+        />
       </div>
 
       <div className="card">
