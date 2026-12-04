@@ -16,6 +16,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { AniversariantesCard } from "@/components/dashboard/AniversariantesCard";
+import { FolgaOuFeriasCard } from "@/components/dashboard/FolgaOuFeriasCard";
 
 
 export default function DashboardPage() {
@@ -190,9 +191,9 @@ export default function DashboardPage() {
         aniversariantes={aniversariantes}
         />
       </div>
-
-
-
+      <FolgaOuFeriasCard
+        folgaOuFerias={folgasEFerias}
+      />
       <div className="card">
         <h2 className="card-title">Solicitações de Férias</h2>
         {requests.length === 0 ? (
