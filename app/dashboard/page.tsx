@@ -5,6 +5,7 @@ import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { FolgaOuFerias, SolicitacaoPendente, DashboardMetrics, Aniversariante, AusenciasPorMes, FolgasFeriasAPI } from "@/types/dashboard";
+import { MetricCard } from "@/components/dashboard/MetricCard";
 
 import {
   BarChart,
@@ -292,28 +293,6 @@ export default function DashboardPage() {
           onClose={() => setToast(null)}
         />
       )}
-    </div>
-  );
-}
-
-function MetricCard({
-  icon,
-  label,
-  value,
-  color,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: number;
-  color: "blue" | "orange" | "purple" | "green";
-}) {
-  return (
-    <div className={`card metric-card metric-card--${color}`}>
-      <div className="metric-icon">{icon}</div>
-      <div>
-        <p className="metric-value">{value}</p>
-        <p className="metric-label">{label}</p>
-      </div>
     </div>
   );
 }
