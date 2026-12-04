@@ -1,0 +1,3 @@
+type AniverariantesCardProps = {
+    aniversariantes: aniversariantes[];
+}
