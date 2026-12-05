@@ -9,6 +9,7 @@ import { MetricCard } from "@/components/dashboard/MetricCard";
 import { AniversariantesCard } from "@/components/dashboard/AniversariantesCard";
 import { FolgaOuFeriasCard } from "@/components/dashboard/FolgaOuFeriasCard";
 import { AusenciasChart } from "@/components/dashboard/AusenciasChart"
+import { SolicitacoesPendentesCard } from "@/components/dashboard/SolicitacoesPendentesCard"
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
@@ -153,7 +154,12 @@ export default function DashboardPage() {
       <FolgaOuFeriasCard
         folgaOuFerias={folgasEFerias}
       />
-      
+      <SolicitacoesPendentesCard
+        solicitacoes={requests}
+        processingId={processingId}
+        onApprove={handleApprove}
+        onReject={handleReject}
+      />
       {toast && (
         <Toast
           message={toast.message}
