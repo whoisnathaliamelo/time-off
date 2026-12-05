@@ -4,9 +4,12 @@ import { Check, X } from "lucide-react"
 
 type SolicitacoesPendentesProps = {
     solicitacoes: SolicitacaoPendente[]
+    processingId: string | null
+    onApprove: (id: string) => void
+    onReject: (id: string) => void
 } 
 
-export function SolicitacoesPendentesCard({solicitacoes}: SolicitacoesPendentesProps) {
+export function SolicitacoesPendentesCard({solicitacoes, processingId, onApprove, onReject}: SolicitacoesPendentesProps) {
     return (
         <div className="card">
         <h2 className="card-title">Solicitações de Férias</h2>
@@ -37,7 +40,7 @@ export function SolicitacoesPendentesCard({solicitacoes}: SolicitacoesPendentesP
                       <div className="action-buttons">
                         <button
                           className="btn-approve"
-                          onClick={() => handleApprove(r.id)}
+                          onClick={() => onApprove(r.id)}
                           title="Aprovar"
                           disabled={processingId !== null}
                         >
@@ -45,7 +48,7 @@ export function SolicitacoesPendentesCard({solicitacoes}: SolicitacoesPendentesP
                         </button>
                         <button
                           className="btn-reject"
-                          onClick={() => handleReject(r.id)}
+                          onClick={() => onReject(r.id)}
                           title="Recusar"
                           disabled={processingId !== null}
                         >
