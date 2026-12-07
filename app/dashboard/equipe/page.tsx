@@ -6,6 +6,7 @@ import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-reac
 import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 import { Pagination } from "@/components/Pagination";
+import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -339,5 +340,4 @@ export default function EquipePage() {
     </div>
   );
 }
-
 

@@ -5,7 +5,7 @@ import type { Funcionario } from "@/types/funcionario"
 
 const CARGOS = ["DEV", "QA"];
 
-function FuncionarioModal({
+export function FuncionarioModal({
   funcionario,
   onSalvar,
   onFechar,
