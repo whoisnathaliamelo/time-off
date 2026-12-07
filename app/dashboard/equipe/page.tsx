@@ -2,7 +2,7 @@
 import "./equipe.css";
 import "../dashboard-content.css"
 import { useState, useRef, useEffect } from "react";
-import { Search, MoreHorizontal, UserPlus, Pencil, Trash2, X } from "lucide-react";
+import { Search, MoreHorizontal, UserPlus, Pencil, Trash2 } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 import { Pagination } from "@/components/Pagination";
