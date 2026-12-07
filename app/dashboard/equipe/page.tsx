@@ -7,6 +7,7 @@ import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 import { Pagination } from "@/components/Pagination";
 import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
+import { FuncionarioGrid } from "@/components/equipe/FuncionarioGrid";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -180,9 +181,11 @@ export default function EquipePage() {
           Novo Funcionário
         </button>
       </div>
-
-
-
+        <FuncionarioGrid
+        total={total}
+        ativos={ativos}
+        emFerias={emFerias}
+        deFolga={deFolga} />
       <div className="card">
         <div className="team-actions">
           <div className="search-box">
