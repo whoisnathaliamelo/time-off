@@ -1,6 +1,7 @@
 type FuncionarioGridProps = {
-    total:
-    ativos:
-    emFerias:
-    deFolga:
+    total: number;
+    ativos: number;
+    emFerias: number;
+    deFolga: number;
 }
+
