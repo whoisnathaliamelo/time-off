@@ -1,4 +1,7 @@
 "use client"
+import { useState, useEffect } from "react"
+import { X } from "lucide-react"
+import type { Funcionario } from "@/types/funcionario"
 
 const CARGOS = ["DEV", "QA"];
 
