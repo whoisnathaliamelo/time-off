@@ -1,10 +1,11 @@
 "use client"
+import { Funcionario } from "@/types/funcionario"
 
 type ConfirmarExclusaoModalProps = {
-    funcionario: 
-    processingId:
-    onCancelar:
-    onConfirmar:
+    funcionario: Funcionario
+    processingId: number | null
+    onCancelar: () => void
+    onConfirmar: () => void
 }
 
 export function ConfirmarExclusaoModal({
