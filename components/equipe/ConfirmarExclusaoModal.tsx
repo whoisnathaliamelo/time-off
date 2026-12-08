@@ -7,7 +7,12 @@ type ConfirmarExclusaoModalProps = {
     onConfirmar:
 }
 
-export function ConfirmarExclusaoModal() {
+export function ConfirmarExclusaoModal({
+    funcionario,
+    processingId,
+    onCancelar,
+    onConfirmar
+}: ConfirmarExclusaoModalProps) {
     return (
                 <div className="modal-overlay" onClick={() => setExcluindoFunc(null)}>
           <div className="modal-box modal-box--sm" onClick={(e) => e.stopPropagation()}>
