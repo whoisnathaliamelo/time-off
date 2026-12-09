@@ -8,6 +8,7 @@ import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 import { Pagination } from "@/components/Pagination";
 import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
 import { FuncionarioGrid } from "@/components/equipe/FuncionarioGrid";
+import { ConfirmarExclusaoModal } from "@/components/equipe/ConfirmarExclusaoModal";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -290,7 +291,12 @@ export default function EquipePage() {
       )}
 
       {excluindoFunc && (
-
+        <ConfirmarExclusaoModal
+          funcionario={excluindoFunc}
+          processingId={processingId}
+          onCancelar={() => setExcluindoFunc(null)}
+          onConfirmar={() => deleteEmployee(excluindoFunc.id)}
+        />
       )}
       {toast && (
         <Toast

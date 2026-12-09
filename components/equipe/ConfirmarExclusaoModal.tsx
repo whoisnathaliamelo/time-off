@@ -4,7 +4,7 @@ import { Trash2 } from "lucide-react"
 
 type ConfirmarExclusaoModalProps = {
     funcionario: Funcionario
-    processingId: string
+    processingId: string | null
     onCancelar: () => void
     onConfirmar: () => void
 }
