@@ -1,5 +1,8 @@
 "use client"
 
+const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
+const dropdownRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     function handleClickFora(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {

@@ -14,19 +14,14 @@ export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [busca, setBusca] = useState("");
-  const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
   const [modalAberto, setModalAberto] = useState(false);
   const [editandoFunc, setEditandoFunc] = useState<Funcionario | null>(null);
   const [excluindoFunc, setExcluindoFunc] = useState<Funcionario | null>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
   const [pagina, setPagina] = useState(1);
   const itensPorPagina = 5;
   
-
-
-
   useEffect(() => {
     buscarFuncionarios();
   }, []);
