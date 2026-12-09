@@ -1,9 +1,10 @@
 "use client"
 import { Funcionario } from "@/types/funcionario"
+import { Trash2 } from "lucide-react"
 
 type ConfirmarExclusaoModalProps = {
     funcionario: Funcionario
-    processingId: number | null
+    processingId: string
     onCancelar: () => void
     onConfirmar: () => void
 }
