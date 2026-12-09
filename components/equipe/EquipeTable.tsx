@@ -1,5 +1,7 @@
 "use client"
 import { useState, useRef, useEffect } from "react"
+import { Funcionario } from "@/types/funcionario";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
 const dropdownRef = useRef<HTMLDivElement>(null);
@@ -15,3 +17,5 @@ const dropdownRef = useRef<HTMLDivElement>(null);
     }
     return () => document.removeEventListener("mousedown", handleClickFora);
   }, [menuAbertoId]);
+
+  
