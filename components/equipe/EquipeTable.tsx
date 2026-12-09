@@ -1,1 +1,13 @@
 "use client"
+
+  useEffect(() => {
+    function handleClickFora(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setMenuAbertoId(null);
+      }
+    }
+    if (menuAbertoId !== null) {
+      document.addEventListener("mousedown", handleClickFora);
+    }
+    return () => document.removeEventListener("mousedown", handleClickFora);
+  }, [menuAbertoId]);
