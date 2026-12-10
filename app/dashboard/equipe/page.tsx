@@ -200,77 +200,7 @@ export default function EquipePage() {
                 <th>Ações</th>
               </tr>
             </thead>
-            <tbody>
-              {funcionariosPaginados.map((func) => (
-                <tr key={func.id}>
-                  <td>
-                    <div className="team-member">
-                      <div className="team-avatar">{func.nome[0]}</div>
-                      <div>
-                        <p className="team-name">{func.nome}</p>
-                        <p className="team-email">{func.email}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>{func.cargo}</td>
-                  <td>{func.departamento}</td>
-                  <td>
-                    <span className={`team-status-badge team-status-badge--${func.status.toLowerCase()}`}>
-                      {func.status}
-                    </span>
-                  </td>
-                  <td>
-                    <div className="actions-cell" ref={menuAbertoId === func.id ? dropdownRef : null}>
-                      <button
-                        className="btn-icon"
-                        title="Opções"
-                        onClick={() =>
-                          setMenuAbertoId(menuAbertoId === func.id ? null : func.id)
-                        }
-                      >
-                        <MoreHorizontal size={16} />
-                      </button>
 
-                      {menuAbertoId === func.id && (
-                        <div className="dropdown-menu">
-                          <button
-                            className="dropdown-item"
-                            onClick={() => handleEditar(func)}
-                          >
-                            <Pencil size={14} />
-                            Editar
-                          </button>
-                          <button
-                            className="dropdown-item dropdown-item--danger"
-                            onClick={() => handlePedirExclusao(func)}
-                          >    
-                            <Trash2 size={14} />
-                            Excluir
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            </table>
-          </div>
-        )}
-        <Pagination
-          pagina={pagina}
-          totalPaginas={totalPaginas}
-          onMudarPagina={setPagina}
-        />
-      </div>
-
-      {modalAberto && (
-        <FuncionarioModal
-          funcionario={editandoFunc}
-          onSalvar={handleSalvar}
-          onFechar={() => {
-            setModalAberto(false);
-            setEditandoFunc(null);
           }}
         />
       )}
