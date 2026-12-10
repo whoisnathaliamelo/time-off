@@ -48,7 +48,7 @@ export function EquipeTable({ funcionarios, onEditar, onExcluir }: EquipeTablePr
               </tr>
             </thead>
             <tbody>
-              {funcionariosPaginados.map((func) => (
+              {funcionarios.map((func) => (
                 <tr key={func.id}>
                   <td>
                     <div className="team-member">
@@ -82,14 +82,20 @@ export function EquipeTable({ funcionarios, onEditar, onExcluir }: EquipeTablePr
                         <div className="dropdown-menu">
                           <button
                             className="dropdown-item"
-                            onClick={() => handleEditar(func)}
+                            onClick={() => {
+                              setMenuAbertoId(null)
+                              onEditar(func)
+                            }}
                           >
                             <Pencil size={14} />
                             Editar
                           </button>
                           <button
-                            className="dropdown-item dropdown-item--danger"
-                            onClick={() => handlePedirExclusao(func)}
+                          className="dropdown-item dropdown-item--danger"
+                            onClick={() => {
+                            setMenuAbertoId(null)
+                            onExcluir(func)
+                            }}
                           >    
                             <Trash2 size={14} />
                             Excluir
