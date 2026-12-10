@@ -36,6 +36,17 @@ export function EquipeTable({ funcionarios, onEditar, onExcluir }: EquipeTablePr
     }
     return (
 
+          <div className="table-scroll">
+          <table className="simple-table">
+            <thead>
+              <tr>
+                <th>Funcionário</th>
+                <th>Cargo</th>
+                <th>Departamento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
             <tbody>
               {funcionariosPaginados.map((func) => (
                 <tr key={func.id}>
@@ -92,22 +103,7 @@ export function EquipeTable({ funcionarios, onEditar, onExcluir }: EquipeTablePr
             </tbody>
             </table>
           </div>
-        )}
-        <Pagination
-          pagina={pagina}
-          totalPaginas={totalPaginas}
-          onMudarPagina={setPagina}
-        />
-      </div>
-
-      {modalAberto && (
-        <FuncionarioModal
-          funcionario={editandoFunc}
-          onSalvar={handleSalvar}
-          onFechar={() => {
-            setModalAberto(false);
-            setEditandoFunc(null);
-
+        
     )
 
 }

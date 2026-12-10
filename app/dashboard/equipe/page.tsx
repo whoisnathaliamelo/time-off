@@ -189,18 +189,22 @@ export default function EquipePage() {
         {funcionariosFiltrados.length === 0 ? (
           <p className="empty-state">Nenhum funcionário encontrado.</p>
         ) : (
-          <div className="table-scroll">
-          <table className="simple-table">
-            <thead>
-              <tr>
-                <th>Funcionário</th>
-                <th>Cargo</th>
-                <th>Departamento</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
 
+        )}
+        <Pagination
+          pagina={pagina}
+          totalPaginas={totalPaginas}
+          onMudarPagina={setPagina}
+        />
+      </div>
+
+      {modalAberto && (
+        <FuncionarioModal
+          funcionario={editandoFunc}
+          onSalvar={handleSalvar}
+          onFechar={() => {
+            setModalAberto(false);
+            setEditandoFunc(null);
           }}
         />
       )}
