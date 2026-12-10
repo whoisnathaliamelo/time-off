@@ -1,14 +1,15 @@
 "use client";
 import "./equipe.css";
 import "../dashboard-content.css"
-import { useState, useRef, useEffect } from "react";
-import { Search, MoreHorizontal, UserPlus, Pencil, Trash2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Search, UserPlus } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
 import { Pagination } from "@/components/Pagination";
 import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
 import { FuncionarioGrid } from "@/components/equipe/FuncionarioGrid";
 import { ConfirmarExclusaoModal } from "@/components/equipe/ConfirmarExclusaoModal";
+import { EquipeTable } from "@/components/equipe/EquipeTable";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -189,7 +190,11 @@ export default function EquipePage() {
         {funcionariosFiltrados.length === 0 ? (
           <p className="empty-state">Nenhum funcionário encontrado.</p>
         ) : (
-
+            <EquipeTable
+              funcionarios={funcionariosPaginados}
+              onEditar={handleEditar}
+              onExcluir={handlePedirExclusao}
+            />
         )}
         <Pagination
           pagina={pagina}
