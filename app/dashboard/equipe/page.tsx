@@ -51,12 +51,10 @@ export default function EquipePage() {
   function handleEditar(func: Funcionario) {
     setEditandoFunc(func);
     setModalAberto(true);
-    setMenuAbertoId(null); 
   }
 
   function handlePedirExclusao(func: Funcionario) {
     setExcluindoFunc(func);
-    setMenuAbertoId(null); 
   }
 
   async function deleteEmployee(employeeId: string) {
