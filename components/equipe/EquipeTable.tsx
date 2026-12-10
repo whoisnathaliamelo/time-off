@@ -20,11 +20,23 @@ export function EquipeTable({ funcionarios, onEditar, onExcluir }: EquipeTablePr
             if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
                 setMenuAbertoId(null);
             }
+
         }
+
         if (menuAbertoId !== null) {
             document.addEventListener("mousedown", handleClickFora);
         }
         return () => document.removeEventListener("mousedown", handleClickFora);
     }, [menuAbertoId]);
+
+    if (funcionarios.length === 0) {
+                return (
+                    <p className="empty-state">Nenhum funcionário encontrado.</p>
+                )
+    }
+    return (
+
+        
+    )
 
 }
