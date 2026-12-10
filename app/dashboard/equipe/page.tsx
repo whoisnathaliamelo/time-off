@@ -184,16 +184,11 @@ export default function EquipePage() {
             />
           </div>
         </div>
-
-        {funcionariosFiltrados.length === 0 ? (
-          <p className="empty-state">Nenhum funcionário encontrado.</p>
-        ) : (
             <EquipeTable
               funcionarios={funcionariosPaginados}
               onEditar={handleEditar}
               onExcluir={handlePedirExclusao}
             />
-        )}
         <Pagination
           pagina={pagina}
           totalPaginas={totalPaginas}
