@@ -1,5 +1,5 @@
 "use client"
-import { Solicitacao } from "@/types/solicitacao";
+import { Solicitacao } from "@/types/request";
 import { Check, X } from "lucide-react";
 
 type SolicitacoesTableProps = {

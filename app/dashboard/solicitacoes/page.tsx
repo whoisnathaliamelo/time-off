@@ -4,7 +4,7 @@ import "../dashboard-content.css";
 import { useEffect, useState } from "react";
 import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Toast } from "@/components/Toast";
-import { Solicitacao, FiltroSolicitacao } from "@/types/solicitacao"
+import { Solicitacao, FiltroSolicitacao } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
 import { SolicitacoesCards } from "@/components/solicitacoes/SolicitacoesCards";
 import { SolicitacoesFiltros } from "@/components/solicitacoes/SolicitacoesFiltros";

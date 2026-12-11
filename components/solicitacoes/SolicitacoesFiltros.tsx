@@ -1,5 +1,5 @@
 "use client"
-import { FiltroSolicitacao } from "@/types/solicitacao"
+import { FiltroSolicitacao } from "@/types/request"
 
 type SolicitacoesFiltrosProps = {
     filtro: FiltroSolicitacao
