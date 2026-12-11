@@ -1,18 +1,18 @@
 "use client"
 
 type PaginationProps = {
-    totalPaginas: number;
+    totalPages: number;
     page: number;
-    onMudarPagina: (novaPage: number) => void;
+    onPageChange: (newPage: number) => void;
 }
 
-export function Pagination({page, totalPages, onMudarPage}: PaginationProps){
+export function Pagination({page, totalPages, onPageChange}: PaginationProps){
     if (totalPages <= 1) return null;
     return (
         <div className="pagination">
                 <button
                 className="pagination-btn"
-                onClick={() => onMudarPage(page - 1)}
+                onClick={() => onPageChange(page - 1)}
                 disabled={page === 1}
                 >
                 ← Anterior
@@ -22,7 +22,7 @@ export function Pagination({page, totalPages, onMudarPage}: PaginationProps){
                 </span>
                 <button
                     className="pagination-btn"
-                    onClick={() => onMudarPagina(page + 1)}
+                    onClick={() => onPageChange(page + 1)}
                     disabled={page === totalPages}
                 >
                     Próxima →
