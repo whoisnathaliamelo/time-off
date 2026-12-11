@@ -1,15 +1,15 @@
-export type StatusSolicitacao = "pendente" | "aprovada" | "recusada";
-export type TipoSolicitacao = "Férias" | "Folga";
+export type RequestStatus = "pendente" | "aprovada" | "recusada";
+export type RequestType = "Férias" | "Folga";
 
-export type Solicitacao = {
+export type TimeOffRequest = {
   id: string;
   nome: string;
   cargo: string;
-  tipo: TipoSolicitacao;
+  tipo: RequestType;
   inicio: string;
   fim: string;
   dias: number;
-  status: StatusSolicitacao;
+  status: RequestStatus;
 };
 
-export type FiltroSolicitacao = "todas" | StatusSolicitacao;
+export type RequestFilter = "todas" | RequestStatus;
