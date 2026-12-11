@@ -2,28 +2,28 @@
 
 type PaginationProps = {
     totalPaginas: number;
-    pagina: number;
-    onMudarPagina: (novaPagina: number) => void;
+    page: number;
+    onMudarPagina: (novaPage: number) => void;
 }
 
-export function Pagination({pagina, totalPaginas, onMudarPagina}: PaginationProps){
-    if (totalPaginas <= 1) return null;
+export function Pagination({page, totalPages, onMudarPage}: PaginationProps){
+    if (totalPages <= 1) return null;
     return (
         <div className="pagination">
                 <button
                 className="pagination-btn"
-                onClick={() => onMudarPagina(pagina - 1)}
-                disabled={pagina === 1}
+                onClick={() => onMudarPage(page - 1)}
+                disabled={page === 1}
                 >
                 ← Anterior
                 </button>
                 <span className="pagination-info">
-                    Página {pagina} de {totalPaginas}
+                    Página {page} de {totalPages}
                 </span>
                 <button
                     className="pagination-btn"
-                    onClick={() => onMudarPagina(pagina + 1)}
-                    disabled={pagina === totalPaginas}
+                    onClick={() => onMudarPagina(page + 1)}
+                    disabled={page === totalPages}
                 >
                     Próxima →
                 </button>
