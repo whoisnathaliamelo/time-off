@@ -1,16 +1,16 @@
-export type StatusFuncionario = "Ativo" | "Férias" | "Folga";
+export type EmployeeStatus = "Ativo" | "Férias" | "Folga";
 
-export type Funcionario = {
+export type Employee = {
   id: string;
   nome: string;
   email: string;
   cargo: string;
   departamento: string;
-  status: StatusFuncionario;
+  status: EmployeeStatus;
   aniversario?: string;
 };
 
-export type FuncionarioAPI = {
+export type EmployeeAPI = {
   id: string;
   name: string;
   email: string;
