@@ -1,4 +1,4 @@
-export type FolgaOuFerias = {
+export type UpcomingTimeOff = {
   id: string;
   nome: string;
   tipo: string;
@@ -6,7 +6,7 @@ export type FolgaOuFerias = {
   fim: string;
 }
 
-export type SolicitacaoPendente = {
+export type PendingRequest = {
   id: string;
   nome: string;
   cargo: string;
@@ -23,18 +23,18 @@ export type DashboardMetrics = {
   qasInativos: number;
   devsInativos: number;
 }
-export type Aniversariante = {
+export type Birthday = {
   nome: string;
   data: string;
   cargo: string;
 }
 
-export type AusenciasPorMes = {
+export type MonthlyAbsences = {
   mes: string;
   ausencias: number;
 }
 
-export type FolgasFeriasAPI = {
+export type TimeOffAPI = {
   id: string;
   type: string;
   startDate: string;
