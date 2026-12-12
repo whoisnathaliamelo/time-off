@@ -6,7 +6,7 @@ import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
-import { SolicitacoesCards } from "@/components/requests/SolicitacoesCards";
+import { SolicitacoesCards } from "@/components/requests/RequestsCards";
 import { SolicitacoesFiltros } from "@/components/requests/SolicitacoesFiltros";
 import { SolicitacoesTable } from "@/components/requests/SolicitacoesTable";
 
