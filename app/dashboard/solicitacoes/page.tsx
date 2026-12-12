@@ -8,7 +8,7 @@ import { Solicitacao, FiltroSolicitacao } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
 import { SolicitacoesCards } from "@/components/requests/RequestsCards";
 import { SolicitacoesFiltros } from "@/components/requests/RequestsFilters";
-import { SolicitacoesTable } from "@/components/requests/SolicitacoesTable";
+import { SolicitacoesTable } from "@/components/requests/RequestsTable";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);

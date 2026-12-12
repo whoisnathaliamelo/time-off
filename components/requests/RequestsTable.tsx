@@ -1,25 +1,25 @@
 "use client"
-import { Solicitacao } from "@/types/request";
+import { TimeOffRequest } from "@/types/request";
 import { Check, X } from "lucide-react";
 
 type SolicitacoesTableProps = {
-    solicitacoes: Solicitacao[];
-    carregando: boolean;
+    requests: TimeOffRequest[];
+    loading: boolean;
     processingId: string | null;
-    onAtualizarStatus: (id:string, novoStatus: "APROVADA" | "RECUSADA") => void;
+    onUpdateStatus: (id:string, novoStatus: "APROVADA" | "RECUSADA") => void;
 }
 
 export function SolicitacoesTable({
-    solicitacoes,
-    carregando,
+    requests,
+    loading,
     processingId,
-    onAtualizarStatus,
+    onUpdateStatus,
 }: SolicitacoesTableProps) {
-    if (carregando)
+    if (loading)
     return (
           <p className="empty-state">Carregando...</p>
         ) 
-    if (solicitacoes.length === 0)
+    if (requests.length === 0)
         return(
           <p className="empty-state">Nenhuma solicitação encontrada.</p>
         )
@@ -64,7 +64,7 @@ export function SolicitacoesTable({
                       <div className="action-buttons">
                         <button
                           className="btn-approve"
-                          onClick={() => onAtualizarStatus(s.id, "APROVADA")}
+                          onClick={() => onUpdateStatus(s.id, "APROVADA")}
                           title="Aprovar"
                           disabled={processingId !== null}
                         >
@@ -72,7 +72,7 @@ export function SolicitacoesTable({
                         </button>
                         <button
                           className="btn-reject"
-                          onClick={() => onAtualizarStatus(s.id, "RECUSADA")}
+                          onClick={() => onUpdateStatus(s.id, "RECUSADA")}
                           title="Recusar"
                           disabled={processingId !== null}
                         >
