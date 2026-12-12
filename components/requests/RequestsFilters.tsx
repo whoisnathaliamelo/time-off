@@ -1,19 +1,19 @@
 "use client"
-import { FiltroSolicitacao } from "@/types/request"
+import { RequestFilter } from "@/types/request"
 
 type SolicitacoesFiltrosProps = {
-    filtro: FiltroSolicitacao
-    onMudarFiltro: (novoFiltro: FiltroSolicitacao) => void;
+    filter: RequestFilter
+    onFilterChange: (novoFiltro: RequestFilter) => void;
 }
 
-export function SolicitacoesFiltros({filtro, onMudarFiltro}: SolicitacoesFiltrosProps) {
+export function SolicitacoesFiltros({filter, onFilterChange}: SolicitacoesFiltrosProps) {
     return (
         <div className="filter-tabs">
         {(["todas", "pendente", "aprovada", "recusada"] as const).map((f) => (
           <button
             key={f}
-            className={`filter-tab ${filtro === f ? "filter-tab--active" : ""}`}
-            onClick={() => {onMudarFiltro(f)}}
+            className={`filter-tab ${filter === f ? "filter-tab--active" : ""}`}
+            onClick={() => {onFilterChange(f)}}
           >
             {f === "todas"
               ? "Todas"

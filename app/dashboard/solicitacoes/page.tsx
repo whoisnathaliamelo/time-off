@@ -7,7 +7,7 @@ import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
 import { SolicitacoesCards } from "@/components/requests/RequestsCards";
-import { SolicitacoesFiltros } from "@/components/requests/SolicitacoesFiltros";
+import { SolicitacoesFiltros } from "@/components/requests/RequestsFilters";
 import { SolicitacoesTable } from "@/components/requests/SolicitacoesTable";
 
 export default function SolicitacoesPage() {
