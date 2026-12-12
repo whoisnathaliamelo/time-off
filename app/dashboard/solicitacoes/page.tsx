@@ -6,9 +6,9 @@ import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Toast } from "@/components/Toast";
 import { Solicitacao, FiltroSolicitacao } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
-import { SolicitacoesCards } from "@/components/solicitacoes/SolicitacoesCards";
-import { SolicitacoesFiltros } from "@/components/solicitacoes/SolicitacoesFiltros";
-import { SolicitacoesTable } from "@/components/solicitacoes/SolicitacoesTable";
+import { SolicitacoesCards } from "@/components/requests/SolicitacoesCards";
+import { SolicitacoesFiltros } from "@/components/requests/SolicitacoesFiltros";
+import { SolicitacoesTable } from "@/components/requests/SolicitacoesTable";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
