@@ -1,5 +1,5 @@
 "use client"
-import { Funcionario } from "@/types/funcionario"
+import { Funcionario } from "@/types/employee"
 import { Trash2 } from "lucide-react"
 
 type ConfirmarExclusaoModalProps = {

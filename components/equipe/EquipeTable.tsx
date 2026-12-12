@@ -1,6 +1,6 @@
 "use client"
 import { useState, useRef, useEffect } from "react"
-import { Funcionario } from "@/types/funcionario";
+import { Funcionario } from "@/types/employee";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 type EquipeTableProps = {

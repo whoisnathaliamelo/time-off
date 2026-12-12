@@ -4,7 +4,7 @@ import "../dashboard-content.css"
 import { useState, useEffect } from "react";
 import { Search, UserPlus } from "lucide-react";
 import { Toast } from "@/components/Toast";
-import { Funcionario, FuncionarioAPI } from "@/types/funcionario"
+import { Funcionario, FuncionarioAPI } from "@/types/employee"
 import { Pagination } from "@/components/Pagination";
 import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
 import { FuncionarioGrid } from "@/components/equipe/FuncionarioGrid";
