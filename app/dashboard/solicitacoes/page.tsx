@@ -6,14 +6,14 @@ import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Toast } from "@/components/Toast";
 import { TimeOffRequest, RequestFilter, RequestStatus } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
-import { SolicitacoesCards } from "@/components/requests/RequestsCards";
-import { SolicitacoesFiltros } from "@/components/requests/RequestsFilters";
-import { SolicitacoesTable } from "@/components/requests/RequestsTable";
+import { RequestsCards } from "@/components/requests/RequestsCards";
+import { RequestsFilters } from "@/components/requests/RequestsFilters";
+import { RequestsTable } from "@/components/requests/RequestsTable";
 
 export default function SolicitacoesPage() {
-  const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
+  const [solicitacoes, setSolicitacoes] = useState<TimeOffRequest[]>([]);
   const [carregando, setCarregando] = useState(true);
-  const [filtro, setFiltro] = useState<FiltroSolicitacao>("todas");
+  const [filtro, setFiltro] = useState<RequestFilter>("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
   const [pagina, setPagina] = useState(1);
@@ -95,7 +95,7 @@ export default function SolicitacoesPage() {
         }}
       />
       <div className="card">
-        <SolicitacoesTable
+        <RequestsTable
           solicitacoes={solicitacoesPaginadas}
           carregando={carregando}
           processingId={processingId}
