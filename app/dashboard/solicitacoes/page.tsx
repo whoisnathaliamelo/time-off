@@ -99,7 +99,7 @@ export default function SolicitacoesPage() {
           requests={solicitacoesPaginadas}
           loading={loading}
           processingId={processingId}
-          onAtualizarStatus={atualizarStatus}
+          onUpdateStatus={atualizarStatus}
         />
         <Pagination
           page={page}
