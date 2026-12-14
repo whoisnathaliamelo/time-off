@@ -2,19 +2,19 @@
 import { TimeOffRequest } from "@/types/request";
 import { Check, X } from "lucide-react";
 
-type SolicitacoesTableProps = {
+type RequestsTableProps = {
     requests: TimeOffRequest[];
     loading: boolean;
     processingId: string | null;
     onUpdateStatus: (id:string, novoStatus: "APROVADA" | "RECUSADA") => void;
 }
 
-export function SolicitacoesTable({
+export function RequestsTable({
     requests,
     loading,
     processingId,
     onUpdateStatus,
-}: SolicitacoesTableProps) {
+}: RequestsTableProps) {
     if (loading)
     return (
           <p className="empty-state">Carregando...</p>
@@ -38,7 +38,7 @@ export function SolicitacoesTable({
               </tr>
             </thead>
             <tbody>
-              {solicitacoes.map((s) => (
+              {requests.map((s) => (
                 <tr key={s.id}>
                   <td>{s.nome}</td>
                   <td>{s.cargo}</td>
