@@ -12,7 +12,7 @@ import { RequestsTable } from "@/components/requests/RequestsTable";
 
 export default function SolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<TimeOffRequest[]>([]);
-  const [carregando, setCarregando] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [filtro, setFiltro] = useState<RequestFilter>("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
@@ -20,7 +20,7 @@ export default function SolicitacoesPage() {
   const itensPorPagina = 10;
 
     async function buscarSolicitacoes() {
-    setCarregando(true);
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/solicitacoes/todas");
       const data = await res.json();
@@ -28,7 +28,7 @@ export default function SolicitacoesPage() {
     } catch {
       console.error("Erro ao carregar solicitações.");
     } finally {
-      setCarregando(false);
+      setLoading(false);
     }
   }
 
@@ -82,22 +82,22 @@ export default function SolicitacoesPage() {
   return (
     <div>
       <h1 className="page-title">Solicitações de Férias</h1>
-      <SolicitacoesCards
-        pendentes={pendentes}
-        aprovadas={aprovadas}
-        recusadas={recusadas}
+      <RequestsCards
+        pending={pendentes}
+        approved={aprovadas}
+        rejected={recusadas}
       />
-      <SolicitacoesFiltros
-        filtro={filtro}
-        onMudarFiltro={(novoFiltro) => {
+      <RequestsFilters
+        filter={filtro}
+        onFilterChange={(novoFiltro) => {
           setFiltro(novoFiltro)
           setPagina(1)
         }}
       />
       <div className="card">
         <RequestsTable
-          solicitacoes={solicitacoesPaginadas}
-          carregando={carregando}
+          requests={solicitacoesPaginadas}
+          loading={loading}
           processingId={processingId}
           onAtualizarStatus={atualizarStatus}
         />
