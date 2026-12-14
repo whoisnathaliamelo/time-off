@@ -102,9 +102,9 @@ export default function SolicitacoesPage() {
           onAtualizarStatus={atualizarStatus}
         />
         <Pagination
-          pagina={pagina}
-          totalPaginas={totalPaginas}
-          onMudarPagina={setPagina}
+          page={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
         />
       </div>
 
