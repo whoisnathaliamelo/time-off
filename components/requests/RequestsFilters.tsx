@@ -1,12 +1,12 @@
 "use client"
 import { RequestFilter } from "@/types/request"
 
-type SolicitacoesFiltrosProps = {
+type RequestsFiltersProps = {
     filter: RequestFilter
     onFilterChange: (novoFiltro: RequestFilter) => void;
 }
 
-export function SolicitacoesFiltros({filter, onFilterChange}: SolicitacoesFiltrosProps) {
+export function RequestsFilters({filter, onFilterChange}: RequestsFiltersProps) {
     return (
         <div className="filter-tabs">
         {(["todas", "pendente", "aprovada", "recusada"] as const).map((f) => (
