@@ -11,13 +11,13 @@ import { RequestsFilters } from "@/components/requests/RequestsFilters";
 import { RequestsTable } from "@/components/requests/RequestsTable";
 
 export default function SolicitacoesPage() {
-  const [solicitacoes, setSolicitacoes] = useState<TimeOffRequest[]>([]);
+  const [requests, setRequests] = useState<TimeOffRequest[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filtro, setFiltro] = useState<RequestFilter>("todas");
+  const [filter, setFilter] = useState<RequestFilter>("todas");
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
-  const [pagina, setPagina] = useState(1);
-  const itensPorPagina = 10;
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 10;
 
     async function buscarSolicitacoes() {
     setLoading(true);
@@ -74,8 +74,8 @@ export default function SolicitacoesPage() {
   const totalPaginas = Math.ceil(solicitacoesFiltradas.length / itensPorPagina);
 
   const solicitacoesPaginadas = solicitacoesFiltradas.slice(
-    (pagina - 1) * itensPorPagina,
-    pagina * itensPorPagina
+    (page - 1) * itensPorPagina,
+    page * itensPorPagina
   );
 
   
@@ -91,7 +91,7 @@ export default function SolicitacoesPage() {
         filter={filtro}
         onFilterChange={(novoFiltro) => {
           setFiltro(novoFiltro)
-          setPagina(1)
+          setPage(1)
         }}
       />
       <div className="card">
