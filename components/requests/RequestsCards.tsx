@@ -1,10 +1,10 @@
-type SolicitacoesCardsProps = {
+type RequestCardsProps = {
     pending: number;
     approved: number;
     rejected: number;
 }
 
-export function SolicitacoesCards({pending, approved, rejected}: SolicitacoesCardsProps) {
+export function RequestsCards({pending, approved, rejected}: RequestCardsProps) {
     return (
          <div className="summary-grid">
         <div className="card summary-card summary-card--pending">
