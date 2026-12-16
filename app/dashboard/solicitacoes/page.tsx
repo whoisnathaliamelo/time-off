@@ -24,7 +24,7 @@ export default function SolicitacoesPage() {
     try {
       const res = await fetch("/api/auth/solicitacoes/todas");
       const data = await res.json();
-      setSolicitacoes(data.solicitacoes.map(formatarSolicitacaoParaUI));
+      setRequests(data.requests.map(formatarSolicitacaoParaUI));
     } catch {
       console.error("Erro ao carregar solicitações.");
     } finally {
