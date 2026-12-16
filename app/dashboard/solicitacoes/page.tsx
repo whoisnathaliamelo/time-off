@@ -65,17 +65,17 @@ export default function SolicitacoesPage() {
   
   const solicitacoesFiltradas =
     filtro === "todas"
-      ? solicitacoes
-      : solicitacoes.filter((s) => s.status === filtro);
+      ? requests
+      : requests.filter((s) => s.status === filtro);
 
-  const pendentes = solicitacoes.filter((s) => s.status === "pendente").length;
-  const aprovadas = solicitacoes.filter((s) => s.status === "aprovada").length;
-  const recusadas = solicitacoes.filter((s) => s.status === "recusada").length;
-  const totalPaginas = Math.ceil(solicitacoesFiltradas.length / itensPorPagina);
+  const pendentes = requests.filter((s) => s.status === "pendente").length;
+  const aprovadas = requests.filter((s) => s.status === "aprovada").length;
+  const recusadas = requests.filter((s) => s.status === "recusada").length;
+  const totalPaginas = Math.ceil(solicitacoesFiltradas.length / itemsPerPage);
 
   const solicitacoesPaginadas = solicitacoesFiltradas.slice(
-    (page - 1) * itensPorPagina,
-    page * itensPorPagina
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
   );
 
   
