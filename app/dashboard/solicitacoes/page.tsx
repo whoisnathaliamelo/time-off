@@ -66,7 +66,7 @@ export default function SolicitacoesPage() {
   const solicitacoesFiltradas =
     filtro === "todas"
       ? requests
-      : requests.filter((s) => s.status === filtro);
+      : requests.filter((s) => s.status === filter);
 
   const pendentes = requests.filter((s) => s.status === "pendente").length;
   const aprovadas = requests.filter((s) => s.status === "aprovada").length;
@@ -88,9 +88,9 @@ export default function SolicitacoesPage() {
         rejected={recusadas}
       />
       <RequestsFilters
-        filter={filtro}
+        filter={filter}
         onFilterChange={(novoFiltro) => {
-          setFiltro(novoFiltro)
+          setFilter(novoFiltro)
           setPage(1)
         }}
       />
