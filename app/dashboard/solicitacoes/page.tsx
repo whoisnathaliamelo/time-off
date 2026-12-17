@@ -64,7 +64,7 @@ export default function SolicitacoesPage() {
 
   
   const solicitacoesFiltradas =
-    filtro === "todas"
+    filter === "todas"
       ? requests
       : requests.filter((s) => s.status === filter);
 
