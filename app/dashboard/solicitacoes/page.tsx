@@ -83,9 +83,9 @@ export default function SolicitacoesPage() {
     <div>
       <h1 className="page-title">Solicitações de Férias</h1>
       <RequestsCards
-        pending={pendentes}
-        approved={aprovadas}
-        rejected={recusadas}
+        pending={pending}
+        approved={approved}
+        rejected={rejected}
       />
       <RequestsFilters
         filter={filter}
