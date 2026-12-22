@@ -4,7 +4,7 @@ import "../dashboard-content.css";
 import { useEffect, useState } from "react";
 import { formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { Toast } from "@/components/Toast";
-import { TimeOffRequest, RequestFilter, RequestStatus } from "@/types/request"
+import { TimeOffRequest, RequestFilter } from "@/types/request"
 import { Pagination } from "@/components/Pagination";
 import { RequestsCards } from "@/components/requests/RequestsCards";
 import { RequestsFilters } from "@/components/requests/RequestsFilters";
