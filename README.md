@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TimeOff
 
-## Getting Started
+> Sistema de gestão de férias e folgas para equipes, com painel do colaborador e dashboard do gestor.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma_7-2D3748?style=flat&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Sobre o projeto
+
+O **TimeOff** centraliza as solicitações de férias e folgas de uma empresa. O colaborador faz o pedido pelo seu painel, e o gestor aprova ou recusa pelo dashboard, onde também acompanha métricas e o calendário de ausências da equipe.
+
+É uma aplicação **fullstack** em Next.js (App Router): o front-end, as rotas de API e o acesso ao banco PostgreSQL via Prisma ficam no mesmo projeto.
+
+## Funcionalidades
+
+### Colaborador (`/painel`)
+- Solicitar férias ou folga, com período e observação
+- Acompanhar o status das solicitações (pendente, aprovada, recusada)
+- Alterar a própria senha
+
+### Gestor (`/dashboard`)
+- Métricas da equipe e gráfico de ausências
+- Aprovar ou recusar solicitações pendentes
+- Ver quem está de férias ou de folga e os aniversariantes do mês
+- Calendário de ausências
+- Gestão da equipe (cadastro, edição e remoção de colaboradores)
+
+### Geral
+- Autenticação com senha criptografada (bcrypt) e sessão via cookie
+- Controle de acesso por perfil (`ADMIN` / `EMPLOYEE`) com middleware
+- Modo escuro
+
+## Tecnologias
+
+| Camada | Tecnologias |
+|---|---|
+| Front-end | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Recharts, Lucide |
+| Back-end | Next.js Route Handlers (API REST), bcryptjs |
+| Banco de dados | PostgreSQL + Prisma ORM 7 |
+
+## Modelo de dados
+
+```
+User ──< TimeOffRequest
+User ──< Session
+
+Role:          ADMIN | EMPLOYEE
+RequestType:   FERIAS | FOLGA
+RequestStatus: PENDENTE | APROVADA | RECUSADA
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Principais rotas da API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Método | Rota | Descrição |
+|---|---|---|
+| `POST` | `/api/auth` | Login |
+| `POST` | `/api/auth/logout` | Logout |
+| `GET` | `/api/auth/me` | Usuário autenticado |
+| `GET` | `/api/auth/dashboard` | Métricas do dashboard |
+| `POST` | `/api/auth/solicitacoes` | Criar solicitação |
+| `GET` | `/api/auth/solicitacoes/minhas` | Solicitações do colaborador |
+| `GET` | `/api/auth/solicitacoes/todas` | Todas as solicitações (gestor) |
+| `PATCH` | `/api/auth/solicitacoes/:id` | Aprovar / recusar |
+| `GET` / `POST` | `/api/auth/equipe` | Listar / cadastrar colaboradores |
+| `PATCH` / `DELETE` | `/api/auth/equipe/:id` | Editar / remover colaborador |
+| `GET` | `/api/auth/eventos` | Eventos do calendário |
+| `PATCH` | `/api/auth/perfil/senha` | Alterar senha |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como rodar
 
-## Learn More
+**Pré-requisitos:** Node.js 20+ e um banco PostgreSQL.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone https://github.com/whoisnathaliamelo/time-off.git
+cd time-off
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Crie um arquivo `.env` na raiz:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/timeoff"
+```
 
-## Deploy on Vercel
+Crie as tabelas, popule o banco e suba o servidor:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx prisma migrate dev
+npx prisma db seed
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Acesse http://localhost:3000.
+
+**Usuários de teste (criados pelo seed):**
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Gestor | `supervisor@timeoff.com` | `12345` |
+| Colaborador | `funcionario@timeoff.com` | `123456` |
+
+---
+
+Desenvolvido por [Nathalia Melo](https://github.com/whoisnathaliamelo).
