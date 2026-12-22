@@ -19,7 +19,7 @@ export default function SolicitacoesPage() {
   const [page, setPage] = useState(1);
   const itemsPerPage = 10;
 
-    async function buscarSolicitacoes() {
+    async function fetchRequests() {
     setLoading(true);
     try {
       const res = await fetch("/api/auth/solicitacoes/todas");
@@ -33,7 +33,7 @@ export default function SolicitacoesPage() {
   }
 
   useEffect(() => {
-    buscarSolicitacoes();
+    fetchRequests();
   }, []);
 
   
@@ -47,7 +47,7 @@ export default function SolicitacoesPage() {
     });
 
     if (res.ok) {
-      buscarSolicitacoes();
+      fetchRequests();
       setToast({ message: novoStatus === "APROVADA" ? "Solicitação aprovada!" : "Solicitação recusada.", type: "success" }) 
     } else {
       console.error("Erro HTTP ao atualizar status:", res.status)
