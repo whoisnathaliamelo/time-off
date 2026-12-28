@@ -6,10 +6,10 @@ import { Search, UserPlus } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { Funcionario, FuncionarioAPI } from "@/types/employee"
 import { Pagination } from "@/components/Pagination";
-import { FuncionarioModal } from "@/components/equipe/FuncionarioModal";
-import { FuncionarioGrid } from "@/components/equipe/FuncionarioGrid";
-import { ConfirmarExclusaoModal } from "@/components/equipe/ConfirmarExclusaoModal";
-import { EquipeTable } from "@/components/equipe/EquipeTable";
+import { FuncionarioModal } from "@/components/team/EmployeeModal";
+import { FuncionarioGrid } from "@/components/team/TeamSummaryCards";
+import { ConfirmarExclusaoModal } from "@/components/team/DeleteConfirmModal";
+import { EquipeTable } from "@/components/team/EquipeTable";
 
 export default function EquipePage() {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
