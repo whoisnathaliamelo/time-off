@@ -1,11 +1,11 @@
-import { FolgaOuFerias } from "@/types/dashboard";
+import { UpcomingTimeOff } from "@/types/dashboard";
 
-type FolgaOuFeriasCardProps = {
-    folgaOuFerias: FolgaOuFerias[];
+type TimeOffListCardProps = {
+    upcomingTimeOff: UpcomingTimeOff[];
 }
 
-export function FolgaOuFeriasCard({folgaOuFerias
-}: FolgaOuFeriasCardProps) {
+export function TimeOffListCard({upcomingTimeOff
+}: TimeOffListCardProps) {
     return (
         <div className="card">
         <h2 className="card-title">Folgas e Férias do Mês</h2>
@@ -20,7 +20,7 @@ export function FolgaOuFeriasCard({folgaOuFerias
               </tr>
             </thead>
             <tbody>
-              {folgaOuFerias.map((f) => (
+              {upcomingTimeOff.map((f) => (
                 <tr key={f.id}>
                   <td>{f.nome}</td>
                   <td>

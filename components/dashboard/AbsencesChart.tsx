@@ -8,18 +8,18 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { AusenciasPorMes } from "@/types/dashboard"
+import { MonthlyAbsences } from "@/types/dashboard"
 
-type AusenciasChartProps = {
-    ausencias: AusenciasPorMes[];
+type AbsencesChartProps = {
+    absences: MonthlyAbsences[];
 }
 
-export function AusenciasChart ({ausencias}: AusenciasChartProps) {
+export function AbsencesChart ({absences}: AbsencesChartProps) {
     return (
                 <div className="card chart-card">
                   <h2 className="card-title">Ausências por Mês</h2>
                   <ResponsiveContainer width="100%" height={220}>
-                    <BarChart data={ausencias} barSize={20}>
+                    <BarChart data={absences} barSize={20}>
                       <XAxis
                         dataKey="mes"
                         tick={{ fontSize: 12 }}
