@@ -63,7 +63,7 @@ export default function RequestsPage() {
   }
 
   
-  const solicitacoesFiltradas =
+  const paginatedRequests =
     filter === "todas"
       ? requests
       : requests.filter((s) => s.status === filter);
@@ -71,9 +71,9 @@ export default function RequestsPage() {
   const pending = requests.filter((s) => s.status === "pendente").length;
   const approved = requests.filter((s) => s.status === "aprovada").length;
   const rejected = requests.filter((s) => s.status === "recusada").length;
-  const totalPages = Math.ceil(solicitacoesFiltradas.length / itemsPerPage);
+  const totalPages = Math.ceil(paginatedRequests.length / itemsPerPage);
 
-  const solicitacoesPaginadas = solicitacoesFiltradas.slice(
+  const solicitacoesPaginadas = paginatedRequests.slice(
     (page - 1) * itemsPerPage,
     page * itemsPerPage
   );
@@ -89,8 +89,8 @@ export default function RequestsPage() {
       />
       <RequestsFilters
         filter={filter}
-        onFilterChange={(novoFiltro) => {
-          setFilter(novoFiltro)
+        onFilterChange={(newFilter) => {
+          setFilter(newFilter)
           setPage(1)
         }}
       />
