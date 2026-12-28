@@ -10,7 +10,7 @@ import { RequestsCards } from "@/components/requests/RequestsCards";
 import { RequestsFilters } from "@/components/requests/RequestsFilters";
 import { RequestsTable } from "@/components/requests/RequestsTable";
 
-export default function SolicitacoesPage() {
+export default function RequestsPage() {
   const [requests, setRequests] = useState<TimeOffRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<RequestFilter>("todas");
@@ -37,18 +37,18 @@ export default function SolicitacoesPage() {
   }, []);
 
   
-  async function atualizarStatus(id: string, novoStatus: "APROVADA" | "RECUSADA") {
-    setProcessingId(`${id}-${novoStatus}`);
+  async function UpdateStatus(id: string, newStatus: "APROVADA" | "RECUSADA") {
+    setProcessingId(`${id}-${newStatus}`);
     try {
     const res = await fetch(`/api/auth/solicitacoes/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: novoStatus }),
+      body: JSON.stringify({ status: newStatus }),
     });
 
     if (res.ok) {
       fetchRequests();
-      setToast({ message: novoStatus === "APROVADA" ? "Solicitação aprovada!" : "Solicitação recusada.", type: "success" }) 
+      setToast({ message: newStatus === "APROVADA" ? "Solicitação aprovada!" : "Solicitação recusada.", type: "success" }) 
     } else {
       console.error("Erro HTTP ao atualizar status:", res.status)
       setToast({ message: "Erro ao atualizar status. Tente novamente.", type: "error" })
@@ -99,7 +99,7 @@ export default function SolicitacoesPage() {
           requests={solicitacoesPaginadas}
           loading={loading}
           processingId={processingId}
-          onUpdateStatus={atualizarStatus}
+          onUpdateStatus={UpdateStatus}
         />
         <Pagination
           page={page}
