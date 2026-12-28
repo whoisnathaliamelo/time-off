@@ -1,18 +1,18 @@
-import { Aniversariante } from "@/types/dashboard" 
+import { Birthday } from "@/types/dashboard" 
 
 
-type AniversariantesCardProps = {
-    aniversariantes: Aniversariante[];
+type BirthdaysCardProps = {
+    birthdays: Birthday[];
 }
 
-export function AniversariantesCard({
-    aniversariantes
-}: AniversariantesCardProps){
+export function BirthdaysCard({
+    birthdays
+}: BirthdaysCardProps){
     return (
       <div className="card birthdays-card">
         <h2 className="card-title">🎂 Aniversariantes do Mês</h2>
           <ul className="birthday-list">
-            {aniversariantes.map((a) => (
+            {birthdays.map((a) => (
               <li key={a.nome} className="birthday-item">
                 <div className="birthday-avatar">{a.nome[0]}</div>
                 <div>

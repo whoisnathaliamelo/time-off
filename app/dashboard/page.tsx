@@ -6,7 +6,7 @@ import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { FolgaOuFerias, SolicitacaoPendente, DashboardMetrics, Aniversariante, AusenciasPorMes, FolgasFeriasAPI } from "@/types/dashboard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
-import { AniversariantesCard } from "@/components/dashboard/AniversariantesCard";
+import { AniversariantesCard } from "@/components/dashboard/BirthdaysCard";
 import { FolgaOuFeriasCard } from "@/components/dashboard/FolgaOuFeriasCard";
 import { AusenciasChart } from "@/components/dashboard/AusenciasChart"
 import { SolicitacoesPendentesCard } from "@/components/dashboard/SolicitacoesPendentesCard"

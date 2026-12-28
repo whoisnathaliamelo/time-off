@@ -6,7 +6,7 @@ type RequestsTableProps = {
     requests: TimeOffRequest[];
     loading: boolean;
     processingId: string | null;
-    onUpdateStatus: (id:string, novoStatus: "APROVADA" | "RECUSADA") => void;
+    onUpdateStatus: (id:string, newStatus: "APROVADA" | "RECUSADA") => void;
 }
 
 export function RequestsTable({
