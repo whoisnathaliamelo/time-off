@@ -152,7 +152,7 @@ export default function DashboardPage() {
         />
       </div>
       <TimeOffListCard
-        folgaOuFerias={folgasEFerias}
+        upcomingTimeOff={folgasEFerias}
       />
       <PendingRequestsCard
         requests={requests}
