@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
-import { FolgaOuFerias, SolicitacaoPendente, DashboardMetrics, Aniversariante, AusenciasPorMes, FolgasFeriasAPI } from "@/types/dashboard";
+import { UpcomingTimeOff, SolicitacaoPendente, DashboardMetrics, birthdays, monthlyAbsences, fetchPendingRequests } from "@/types/dashboard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { AniversariantesCard } from "@/components/dashboard/BirthdaysCard";
 import { FolgaOuFeriasCard } from "@/components/dashboard/TimeOffListCard";
