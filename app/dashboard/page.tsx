@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import { Users, UserMinus, Umbrella, Code, Check, X } from "lucide-react";
 import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
-import { UpcomingTimeOff, SolicitacaoPendente, DashboardMetrics, birthdays, monthlyAbsences, fetchPendingRequests } from "@/types/dashboard";
+import { UpcomingTimeOff, PendingRequest, DashboardMetrics, birthdays, monthlyAbsences, fetchPendingRequests } from "@/types/dashboard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { AniversariantesCard } from "@/components/dashboard/BirthdaysCard";
-import { FolgaOuFeriasCard } from "@/components/dashboard/TimeOffListCard";
+import { TimeOffListCard } from "@/components/dashboard/TimeOffListCard";
 import { AusenciasChart } from "@/components/dashboard/AbsencesChart"
-import { SolicitacoesPendentesCard } from "@/components/dashboard/PendingRequestCard"
+import { PendingRequestsCard } from "@/components/dashboard/PendingRequestCard"
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
@@ -151,11 +151,11 @@ export default function DashboardPage() {
         aniversariantes={aniversariantes}
         />
       </div>
-      <FolgaOuFeriasCard
+      <TimeOffListCard
         folgaOuFerias={folgasEFerias}
       />
-      <SolicitacoesPendentesCard
-        solicitacoes={requests}
+      <PendingRequestsCard
+        requests={requests}
         processingId={processingId}
         onApprove={handleApprove}
         onReject={handleReject}
