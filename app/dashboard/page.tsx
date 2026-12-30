@@ -9,7 +9,7 @@ import { MetricCard } from "@/components/dashboard/MetricCard";
 import { AniversariantesCard } from "@/components/dashboard/BirthdaysCard";
 import { FolgaOuFeriasCard } from "@/components/dashboard/TimeOffListCard";
 import { AusenciasChart } from "@/components/dashboard/AbsencesChart"
-import { SolicitacoesPendentesCard } from "@/components/dashboard/SolicitacoesPendentesCard"
+import { SolicitacoesPendentesCard } from "@/components/dashboard/PendingRequestCard"
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);

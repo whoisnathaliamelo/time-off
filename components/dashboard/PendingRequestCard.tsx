@@ -1,19 +1,19 @@
 "use client"
-import { SolicitacaoPendente } from "@/types/dashboard"
+import { PendingRequest } from "@/types/dashboard"
 import { Check, X } from "lucide-react"
 
-type SolicitacoesPendentesProps = {
-    solicitacoes: SolicitacaoPendente[]
+type PendingRequestsCardProps = {
+    requests: PendingRequest[]
     processingId: string | null
     onApprove: (id: string) => void
     onReject: (id: string) => void
 } 
 
-export function SolicitacoesPendentesCard({solicitacoes, processingId, onApprove, onReject}: SolicitacoesPendentesProps) {
+export function PendingRequestsCard({requests, processingId, onApprove, onReject}: PendingRequestsCardProps) {
     return (
         <div className="card">
         <h2 className="card-title">Solicitações de Férias</h2>
-        {solicitacoes.length === 0 ? (
+        {requests.length === 0 ? (
           <p className="empty-state">Nenhuma solicitação pendente.</p>
         ) : (
           <div className="table-scroll">
@@ -29,7 +29,7 @@ export function SolicitacoesPendentesCard({solicitacoes, processingId, onApprove
                 </tr>
               </thead>
               <tbody>
-                {solicitacoes.map((r) => (
+                {requests.map((r) => (
                   <tr key={r.id}>
                     <td>{r.nome}</td>
                     <td>{r.cargo}</td>
