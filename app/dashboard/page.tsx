@@ -6,18 +6,18 @@ import { Toast } from "@/components/Toast";
 import { type SolicitacaoAPI, formatarSolicitacaoParaUI } from "@/lib/mappers";
 import { UpcomingTimeOff, PendingRequest, DashboardMetrics, birthdays, monthlyAbsences, fetchPendingRequests } from "@/types/dashboard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
-import { AniversariantesCard } from "@/components/dashboard/BirthdaysCard";
+import { BirthdaysCard } from "@/components/dashboard/BirthdaysCard";
 import { TimeOffListCard } from "@/components/dashboard/TimeOffListCard";
-import { AusenciasChart } from "@/components/dashboard/AbsencesChart"
+import { AbsencesChart } from "@/components/dashboard/AbsencesChart"
 import { PendingRequestsCard } from "@/components/dashboard/PendingRequestCard"
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
-  const [ausenciasPorMes, setAusenciasPorMes] = useState<AusenciasPorMes[]>([]);
-  const [requests, setRequests] = useState<SolicitacaoPendente[]>([]);
+  const [ausenciasPorMes, setAusenciasPorMes] = useState<monthlyAbsences[]>([]);
+  const [requests, setRequests] = useState<PendingRequest[]>([]);
 
-  const [folgasEFerias, setFolgasEFerias] = useState<FolgaOuFerias[]>([]);
-  const [aniversariantes, setAniversariantes] = useState<Aniversariante[]>([]);
+  const [folgasEFerias, setFolgasEFerias] = useState<UpcomingTimeOff[]>([]);
+  const [aniversariantes, setAniversariantes] = useState<birthdays[]>([]);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
 
