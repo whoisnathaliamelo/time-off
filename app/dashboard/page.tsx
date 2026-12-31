@@ -147,8 +147,8 @@ export default function DashboardPage() {
       <div className="middle-row">
         <AusenciasChart
           ausencias={ausenciasPorMes} />
-        <AniversariantesCard
-        aniversariantes={aniversariantes}
+        <BirthdaysCard
+        birthdays={aniversariantes}
         />
       </div>
       <TimeOffListCard
