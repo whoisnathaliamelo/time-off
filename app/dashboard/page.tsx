@@ -13,11 +13,11 @@ import { PendingRequestsCard } from "@/components/dashboard/PendingRequestCard"
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
-  const [ausenciasPorMes, setAusenciasPorMes] = useState<monthlyAbsences[]>([]);
+  const [monthlyAbsences, setmonthlyAbsences] = useState<monthlyAbsences[]>([]);
   const [requests, setRequests] = useState<PendingRequest[]>([]);
 
-  const [folgasEFerias, setFolgasEFerias] = useState<UpcomingTimeOff[]>([]);
-  const [aniversariantes, setAniversariantes] = useState<birthdays[]>([]);
+  const [UpcomingTimeOff, setUpcomingTimeOff] = useState<UpcomingTimeOff[]>([]);
+  const [birthdays, setbirthdays] = useState<birthdays[]>([]);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
 
@@ -47,9 +47,9 @@ export default function DashboardPage() {
     try {
       const data = await fetchDashboardMetrics();
       setMetrics(data);
-      setAusenciasPorMes(data.ausenciasPorMes ?? []);
-      setAniversariantes(data.aniversariantesDoMes);
-      setFolgasEFerias(
+      setmonthlyAbsences(data.ausenciasPorMes ?? []);
+      setbirthdays(data.aniversariantesDoMes);
+      setUpcomingTimeOff(
         data.folgasEFeriasDoMes.map((f: FolgasFeriasAPI) => ({
           id: f.id,
           nome: f.user?.name ?? "—",
@@ -148,7 +148,7 @@ export default function DashboardPage() {
         <AusenciasChart
           ausencias={ausenciasPorMes} />
         <BirthdaysCard
-        birthdays={aniversariantes}
+        birthdays={birthdays}
         />
       </div>
       <TimeOffListCard
