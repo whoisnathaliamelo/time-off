@@ -1,15 +1,15 @@
 "use client"
-import { Funcionario } from "@/types/employee"
+import { Employee } from "@/types/employee"
 import { Trash2 } from "lucide-react"
 
-type ConfirmarExclusaoModalProps = {
+type DeleteConfirmModalProps = {
     funcionario: Funcionario
     processingId: string | null
     onCancelar: () => void
     onConfirmar: () => void
 }
 
-export function ConfirmarExclusaoModal({
+export function DeleteConfirmModal({
     funcionario,
     processingId,
     onCancelar,
