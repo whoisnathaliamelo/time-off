@@ -3,10 +3,10 @@ import { Employee } from "@/types/employee"
 import { Trash2 } from "lucide-react"
 
 type DeleteConfirmModalProps = {
-    funcionario: Funcionario
+    employee: Employee
     processingId: string | null
-    onCancelar: () => void
-    onConfirmar: () => void
+    onCancel: () => void
+    onConfirm: () => void
 }
 
 export function DeleteConfirmModal({
@@ -14,7 +14,8 @@ export function DeleteConfirmModal({
     processingId,
     onCancelar,
     onConfirmar
-}: ConfirmarExclusaoModalProps) {
+}:  DeleteConfirmModalProps = {
+) {
     return (
                 <div className="modal-overlay" onClick={() => onCancelar()}>
           <div className="modal-box modal-box--sm" onClick={(e) => e.stopPropagation()}>
